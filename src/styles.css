@@ -645,6 +645,10 @@ svg {
   pointer-events: none;
 }
 
+.face.front.photo.fill img {
+  object-fit: cover;
+}
+
 .label {
   font-weight: 800;
   font-size: max(11px, calc(var(--card-w, 100px) * 0.11));

@@ -223,6 +223,390 @@
       "artist": "NASA",
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg"
+    },
+    {
+      "file": "whale-1.jpg",
+      "object": "whale",
+      "title": "Humpback whale (Megaptera novaeangliae) calf Moorea 2",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Humpback_whale_(Megaptera_novaeangliae)_calf_Moorea_2.jpg"
+    },
+    {
+      "file": "whale-2.jpg",
+      "object": "whale",
+      "title": "001 Humpback whale breaching in Ballena Marine National Park Photo by Giles Laurent",
+      "artist": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:001_Humpback_whale_breaching_in_Ballena_Marine_National_Park_Photo_by_Giles_Laurent.jpg"
+    },
+    {
+      "file": "whale-3.jpg",
+      "object": "whale",
+      "title": "Baleine à bosse et son baleineau 2",
+      "artist": "Jérémie Silvestro (If you can improve this photo development, ask me the RAW.)",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Baleine_%C3%A0_bosse_et_son_baleineau_2.jpg"
+    },
+    {
+      "file": "octopus-1.jpg",
+      "object": "octopus",
+      "title": "Octopus vulgaris 03",
+      "artist": "H. Zell",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_03.jpg"
+    },
+    {
+      "file": "octopus-2.jpg",
+      "object": "octopus",
+      "title": "Pulpo azul (Octopus cyanea), Nosy Tanikely, Madagascar, 2025-09-19, DD 141",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pulpo_azul_(Octopus_cyanea),_Nosy_Tanikely,_Madagascar,_2025-09-19,_DD_141.jpg"
+    },
+    {
+      "file": "octopus-3.jpg",
+      "object": "octopus",
+      "title": "Pulpo común (Octopus vulgaris), Parque natural de la Arrábida, Portugal, 2020-07-21, DD 35",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pulpo_com%C3%BAn_(Octopus_vulgaris),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_35.jpg"
+    },
+    {
+      "file": "shark-1.jpg",
+      "object": "shark",
+      "title": "Tiburón azul (Prionace glauca), canal Fayal-Pico, islas Azores, Portugal, 2020-07-27, DD 28",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tibur%C3%B3n_azul_(Prionace_glauca),_canal_Fayal-Pico,_islas_Azores,_Portugal,_2020-07-27,_DD_28.jpg"
+    },
+    {
+      "file": "shark-2.jpg",
+      "object": "shark",
+      "title": "Blacktip reef shark (Carcharhinus melanopterus) Moorea 4",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blacktip_reef_shark_(Carcharhinus_melanopterus)_Moorea_4.jpg"
+    },
+    {
+      "file": "shark-3.jpg",
+      "object": "shark",
+      "title": "Tiburón azul (Prionace glauca), canal Fayal-Pico, islas Azores, Portugal, 2020-07-27, DD 16",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tibur%C3%B3n_azul_(Prionace_glauca),_canal_Fayal-Pico,_islas_Azores,_Portugal,_2020-07-27,_DD_16.jpg"
+    },
+    {
+      "file": "turtle-1.jpg",
+      "object": "turtle",
+      "title": "Green sea turtle (Chelonia mydas) Moorea",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg"
+    },
+    {
+      "file": "turtle-2.jpg",
+      "object": "turtle",
+      "title": "Green turtle swimming in Kona May 2010",
+      "artist": "Brocken Inaglory",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_turtle_swimming_in_Kona_May_2010.jpg"
+    },
+    {
+      "file": "turtle-3.jpg",
+      "object": "turtle",
+      "title": "Green turtle in Kona 2010",
+      "artist": "Brocken Inaglory",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_turtle_in_Kona_2010.jpg"
+    },
+    {
+      "file": "jellyfish-1.jpg",
+      "object": "jellyfish",
+      "title": "Aurelia aurita (Cnidaria) Luc Viatour",
+      "artist": "Luc Viatour",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aurelia_aurita_(Cnidaria)_Luc_Viatour.jpg"
+    },
+    {
+      "file": "jellyfish-2.jpg",
+      "object": "jellyfish",
+      "title": "Aurelia aurita 2",
+      "artist": "Hans Hillewaert",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aurelia_aurita_2.jpg"
+    },
+    {
+      "file": "jellyfish-3.jpg",
+      "object": "jellyfish",
+      "title": "Pacific Sea Nettle in Aquarium",
+      "artist": "Defi22",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pacific_Sea_Nettle_in_Aquarium.jpg"
+    },
+    {
+      "file": "crab-1.jpg",
+      "object": "crab",
+      "title": "Carcinus maenas",
+      "artist": "Hans Hillewaert",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas.jpg"
+    },
+    {
+      "file": "crab-2.jpg",
+      "object": "crab",
+      "title": "Lahad-Datu Sabah Mount-Silam-Red-Crab-Geosesarma-aurantium-02",
+      "artist": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lahad-Datu_Sabah_Mount-Silam-Red-Crab-Geosesarma-aurantium-02.jpg"
+    },
+    {
+      "file": "crab-3.jpg",
+      "object": "crab",
+      "title": "Sally Lightfoot Crab 2019",
+      "artist": "Nosferattus",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sally_Lightfoot_Crab_2019.jpg"
+    },
+    {
+      "file": "starfish-1.jpg",
+      "object": "starfish",
+      "title": "Fromia indica Landaagiraavaru",
+      "artist": "Frédéric Ducarme",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fromia_indica_Landaagiraavaru.JPG"
+    },
+    {
+      "file": "starfish-2.jpg",
+      "object": "starfish",
+      "title": "Estrella roja del Mediterráneo (Echinaster sepositus), Parque natural de la Arrábida, Portugal, 2020-07-31, DD 79",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Estrella_roja_del_Mediterr%C3%A1neo_(Echinaster_sepositus),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-31,_DD_79.jpg"
+    },
+    {
+      "file": "starfish-3.jpg",
+      "object": "starfish",
+      "title": "Common starfish - torbay",
+      "artist": "Herbythyme",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_starfish_-_torbay.jpg"
+    },
+    {
+      "file": "seahorse-1.jpg",
+      "object": "seahorse",
+      "title": "Seahorse Skeleton Macro 8",
+      "artist": "“Jon Zander (Digon3)\"",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Seahorse_Skeleton_Macro_8.JPG"
+    },
+    {
+      "file": "seahorse-2.jpg",
+      "object": "seahorse",
+      "title": "Hippocampus erectus 329035957",
+      "artist": "Pauline Walsh Jacobson",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hippocampus_erectus_329035957.jpg"
+    },
+    {
+      "file": "seahorse-3.jpg",
+      "object": "seahorse",
+      "title": "Hippocampus reidi, pareja",
+      "artist": "Andreas März",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hippocampus_reidi,_pareja.jpg"
+    },
+    {
+      "file": "owl-1.jpg",
+      "object": "owl",
+      "title": "Eurasian eagle-owl (44088)",
+      "artist": "Rhododendrites",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_eagle-owl_(44088).jpg"
+    },
+    {
+      "file": "owl-2.jpg",
+      "object": "owl",
+      "title": "Asian Barn Owl in Joka June 2024 by Tisha Mukherjee 02",
+      "artist": "Tisha Mukherjee",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Asian_Barn_Owl_in_Joka_June_2024_by_Tisha_Mukherjee_02.jpg"
+    },
+    {
+      "file": "owl-3.jpg",
+      "object": "owl",
+      "title": "Bubo bubo sibiricus - 01",
+      "artist": "Carlos Delgado",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bubo_bubo_sibiricus_-_01.JPG"
+    },
+    {
+      "file": "penguin-1.jpg",
+      "object": "penguin",
+      "title": "2019-03-03 Chinstrap penguin on Barrientos Island, Antarctica",
+      "artist": "Gordon Leggett",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2019-03-03_Chinstrap_penguin_on_Barrientos_Island,_Antarctica.jpg"
+    },
+    {
+      "file": "penguin-2.jpg",
+      "object": "penguin",
+      "title": "Penguin in Antarctica jumping out of the water",
+      "artist": "Christopher Michel",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Penguin_in_Antarctica_jumping_out_of_the_water.jpg"
+    },
+    {
+      "file": "penguin-3.jpg",
+      "object": "penguin",
+      "title": "Wikimania 2018, Cape Town ( 1050603)",
+      "artist": "Matti Blume",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Wikimania_2018,_Cape_Town_(_1050603).jpg"
+    },
+    {
+      "file": "flamingo-1.jpg",
+      "object": "flamingo",
+      "title": "American flamingo (Phoenicopterus ruber)",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:American_flamingo_(Phoenicopterus_ruber).JPG"
+    },
+    {
+      "file": "flamingo-2.jpg",
+      "object": "flamingo",
+      "title": "Phoenicopterus ruber in São Paulo Zoo",
+      "artist": "Wilfredo Rodríguez (Wilfredor)",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Phoenicopterus_ruber_in_S%C3%A3o_Paulo_Zoo.jpg"
+    },
+    {
+      "file": "flamingo-3.jpg",
+      "object": "flamingo",
+      "title": "Chilean Flamingo at Chungara Lake 01",
+      "artist": "Satdeep Gill",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chilean_Flamingo_at_Chungara_Lake_01.jpg"
+    },
+    {
+      "file": "parrot-1.jpg",
+      "object": "parrot",
+      "title": "Scarlet macaw (Ara macao cyanopterus) Copan",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_(Ara_macao_cyanopterus)_Copan.jpg"
+    },
+    {
+      "file": "parrot-2.jpg",
+      "object": "parrot",
+      "title": "Ara ararauna qtl3",
+      "artist": "Quartl",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ara_ararauna_qtl3.jpg"
+    },
+    {
+      "file": "parrot-3.jpg",
+      "object": "parrot",
+      "title": "Red-and-green macaws (Ara chloropterus)",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Red-and-green_macaws_(Ara_chloropterus).JPG"
+    },
+    {
+      "file": "duck-1.jpg",
+      "object": "duck",
+      "title": "Male mallard duck 2",
+      "artist": "Acarpentier",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_mallard_duck_2.jpg"
+    },
+    {
+      "file": "duck-2.jpg",
+      "object": "duck",
+      "title": "Female Mallard Duck Rest 3",
+      "artist": "Acarpentier",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Female_Mallard_Duck_Rest_3.jpg"
+    },
+    {
+      "file": "duck-3.jpg",
+      "object": "duck",
+      "title": "Wood duck drake vocalizing in Central Park (86815)",
+      "artist": "Rhododendrites",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_duck_drake_vocalizing_in_Central_Park_(86815).jpg"
+    },
+    {
+      "file": "swan-1.jpg",
+      "object": "swan",
+      "title": "Mute Swan (Cygnus olor) - male",
+      "artist": "Trachemys",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mute_Swan_(Cygnus_olor)_-_male.jpg"
+    },
+    {
+      "file": "swan-2.jpg",
+      "object": "swan",
+      "title": "Black-necked swan (Cygnus melancoryphus) Santiago",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Black-necked_swan_(Cygnus_melancoryphus)_Santiago.jpg"
+    },
+    {
+      "file": "swan-3.jpg",
+      "object": "swan",
+      "title": "Mute swan (Cygnus olor) in Bowness-on-Windermere, England",
+      "artist": "Michal Klajban",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mute_swan_(Cygnus_olor)_in_Bowness-on-Windermere,_England.jpg"
+    },
+    {
+      "file": "toucan-1.jpg",
+      "object": "toucan",
+      "title": "Toco toucan (Ramphastos toco) close-up",
+      "artist": "AntanO",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Toco_toucan_(Ramphastos_toco)_close-up.jpg"
+    },
+    {
+      "file": "toucan-2.jpg",
+      "object": "toucan",
+      "title": "006 Toco toucan in Encontro das Águas State Park Photo by Giles Laurent",
+      "artist": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg"
+    },
+    {
+      "file": "toucan-3.jpg",
+      "object": "toucan",
+      "title": "Keel-billed toucan in Costa Rica 03",
+      "artist": "Bernard Gagnon",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Keel-billed_toucan_in_Costa_Rica_03.jpg"
+    },
+    {
+      "file": "peacock-1.jpg",
+      "object": "peacock",
+      "title": "Majestic Peacock Display at Pench National Park, India",
+      "artist": "Rohit Sharma",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Majestic_Peacock_Display_at_Pench_National_Park,_India.jpg"
+    },
+    {
+      "file": "peacock-2.jpg",
+      "object": "peacock",
+      "title": "Paonroue",
+      "artist": "Jebulon",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Paonroue.JPG"
+    },
+    {
+      "file": "peacock-3.jpg",
+      "object": "peacock",
+      "title": "Indian peacock (Pavo cristatus), Jardim Botânico Tropical, Lisbon, Portugal (approx. GPS location) julesvernex2",
+      "artist": "Jules Verne Times Two",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Indian_peacock_(Pavo_cristatus),_Jardim_Bot%C3%A2nico_Tropical,_Lisbon,_Portugal_(approx._GPS_location)_julesvernex2.jpg"
     }
   ]
 }

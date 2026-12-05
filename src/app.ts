@@ -342,6 +342,8 @@ class GameView {
     const face = h('div', { class: 'face front' });
     if (this.game.mode === 'photo') {
       face.classList.add('photo');
+      // Planets sit on black space; animal photos look better filling the card.
+      if (this.game.theme !== 'space') face.classList.add('fill');
       face.append(h('img', { src: photoUrl(card.image), alt: obj.name, draggable: 'false' }));
     } else {
       face.style.background = obj.colour;
