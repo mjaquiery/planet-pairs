@@ -1,4 +1,4 @@
-import { OBJECT_IDS, type ObjectId } from './objects';
+import { THEME_OBJECTS, type ObjectId, type ThemeId } from './objects';
 
 export type DeckMode = 'cartoon' | 'photo';
 export type GameSize = 4 | 8 | 12;
@@ -16,6 +16,8 @@ export interface Card {
 
 export interface GameState {
   size: GameSize;
+  /** Missing in games saved before themes existed; treat as 'space'. */
+  theme: ThemeId;
   mode: DeckMode;
   cards: Card[];
   /** Ids of face-up cards that have not been resolved yet (0–2). */
@@ -41,23 +43,25 @@ export function shuffle<T>(items: readonly T[], rng: Rng): T[] {
 }
 
 /** Objects that can be used for the given mode. */
-export function playableObjects(mode: DeckMode, photos: PhotoLibrary): ObjectId[] {
-  if (mode === 'cartoon') return [...OBJECT_IDS];
-  return OBJECT_IDS.filter((id) => (photos[id]?.length ?? 0) >= 2);
+export function playableObjects(theme: ThemeId, mode: DeckMode, photos: PhotoLibrary): ObjectId[] {
+  const ids: readonly ObjectId[] = THEME_OBJECTS[theme];
+  if (mode === 'cartoon') return [...ids];
+  return ids.filter((id) => (photos[id]?.length ?? 0) >= 2);
 }
 
-export function canPlay(mode: DeckMode, size: GameSize, photos: PhotoLibrary): boolean {
-  return playableObjects(mode, photos).length >= size / 2;
+export function canPlay(theme: ThemeId, mode: DeckMode, size: GameSize, photos: PhotoLibrary): boolean {
+  return playableObjects(theme, mode, photos).length >= size / 2;
 }
 
 export function createGame(
   size: GameSize,
+  theme: ThemeId,
   mode: DeckMode,
   photos: PhotoLibrary,
   rng: Rng = Math.random,
   now: number = Date.now(),
 ): GameState {
-  const pool = playableObjects(mode, photos);
+  const pool = playableObjects(theme, mode, photos);
   const pairs = size / 2;
   if (pool.length < pairs) {
     throw new Error(`Not enough ${mode} pictures for ${size} cards`);
@@ -74,6 +78,7 @@ export function createGame(
   }
   return {
     size,
+    theme,
     mode,
     cards: shuffle(cards, rng),
     flipped: [],
@@ -124,6 +129,7 @@ export function restoreGame(game: GameState): GameState {
   if (game.flipped.length === 2) settle(game);
   for (const c of game.cards) if (c.state === 'up') c.state = 'down';
   game.flipped = [];
+  game.theme ??= 'space';
   return game;
 }
 

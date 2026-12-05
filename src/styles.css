@@ -277,6 +277,24 @@ svg {
   animation-delay: 0.3s;
 }
 
+.choice:nth-child(5) {
+  animation-delay: 0.4s;
+}
+.choice:nth-child(6) {
+  animation-delay: 0.5s;
+}
+
+/* Six decks: a column per theme, cartoons above photos. */
+.choices.decks {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 3vmin;
+}
+
+.choices.decks .choice {
+  --choice-w: clamp(110px, min(27vw, 19vh), 240px);
+}
+
 .choice:active {
   transform: translateY(6px) scale(0.97);
   box-shadow: 0 4px 0 #0003;
@@ -625,6 +643,10 @@ svg {
   min-height: 0;
   object-fit: contain;
   pointer-events: none;
+}
+
+.face.front.photo.fill img {
+  object-fit: cover;
 }
 
 .label {

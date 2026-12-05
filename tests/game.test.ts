@@ -10,7 +10,7 @@ import {
   type GameState,
   type PhotoLibrary,
 } from '../src/game';
-import { OBJECT_IDS } from '../src/objects';
+import { OBJECT_IDS, THEME_IDS, THEME_OBJECTS } from '../src/objects';
 
 function seeded(seed = 1) {
   return () => {
@@ -30,7 +30,7 @@ function pairOf(game: GameState, cardId: string) {
 
 describe('createGame', () => {
   it.each([4, 8, 12] as const)('deals %i cards as pairs of distinct objects', (size) => {
-    const game = createGame(size, 'cartoon', {}, seeded());
+    const game = createGame(size, 'space', 'cartoon', {}, seeded());
     expect(game.cards).toHaveLength(size);
     const counts = new Map<string, number>();
     for (const c of game.cards) counts.set(c.objectId, (counts.get(c.objectId) ?? 0) + 1);
@@ -41,7 +41,7 @@ describe('createGame', () => {
   });
 
   it('uses two different photos of the same object in photo mode', () => {
-    const game = createGame(12, 'photo', photos, seeded(7));
+    const game = createGame(12, 'space', 'photo', photos, seeded(7));
     for (const card of game.cards) {
       const twin = pairOf(game, card.id);
       expect(twin.image).not.toBe(card.image);
@@ -51,22 +51,30 @@ describe('createGame', () => {
 
   it('only uses objects with at least two photos', () => {
     const sparse: PhotoLibrary = { sun: ['a', 'b'], moon: ['c', 'd'], mars: ['e'] };
-    expect(playableObjects('photo', sparse)).toEqual(['sun', 'moon']);
-    expect(canPlay('photo', 4, sparse)).toBe(true);
-    expect(canPlay('photo', 8, sparse)).toBe(false);
-    expect(() => createGame(8, 'photo', sparse)).toThrow();
+    expect(playableObjects('space', 'photo', sparse)).toEqual(['sun', 'moon']);
+    expect(canPlay('space', 'photo', 4, sparse)).toBe(true);
+    expect(canPlay('space', 'photo', 8, sparse)).toBe(false);
+    expect(() => createGame(8, 'space', 'photo', sparse)).toThrow();
+  });
+
+  it.each(THEME_IDS)('deals only %s objects for that theme', (theme) => {
+    for (const mode of ['cartoon', 'photo'] as const) {
+      const game = createGame(12, theme, mode, photos, seeded(3));
+      expect(game.theme).toBe(theme);
+      for (const c of game.cards) expect(THEME_OBJECTS[theme]).toContain(c.objectId);
+    }
   });
 
   it('shuffles differently with different seeds', () => {
-    const a = createGame(12, 'cartoon', {}, seeded(1)).cards.map((c) => c.id);
-    const b = createGame(12, 'cartoon', {}, seeded(99)).cards.map((c) => c.id);
+    const a = createGame(12, 'space', 'cartoon', {}, seeded(1)).cards.map((c) => c.id);
+    const b = createGame(12, 'space', 'cartoon', {}, seeded(99)).cards.map((c) => c.id);
     expect(a).not.toEqual(b);
   });
 });
 
 describe('turns', () => {
   it('keeps a matching pair', () => {
-    const game = createGame(4, 'cartoon', {}, seeded());
+    const game = createGame(4, 'space', 'cartoon', {}, seeded());
     const first = game.cards[0];
     expect(flipCard(game, first.id)).toBe('first');
     expect(flipCard(game, pairOf(game, first.id).id)).toBe('match');
@@ -76,7 +84,7 @@ describe('turns', () => {
   });
 
   it('turns a mismatch back face down', () => {
-    const game = createGame(4, 'cartoon', {}, seeded());
+    const game = createGame(4, 'space', 'cartoon', {}, seeded());
     const first = game.cards[0];
     const other = game.cards.find((c) => c.objectId !== first.objectId)!;
     flipCard(game, first.id);
@@ -87,7 +95,7 @@ describe('turns', () => {
   });
 
   it('ignores taps on face-up cards and a third card', () => {
-    const game = createGame(8, 'cartoon', {}, seeded());
+    const game = createGame(8, 'space', 'cartoon', {}, seeded());
     const [a, b, c] = game.cards;
     flipCard(game, a.id);
     expect(flipCard(game, a.id)).toBe('ignored');
@@ -97,7 +105,7 @@ describe('turns', () => {
   });
 
   it('is won once every pair is matched', () => {
-    const game = createGame(8, 'cartoon', {}, seeded());
+    const game = createGame(8, 'space', 'cartoon', {}, seeded());
     while (!isWon(game)) {
       const card = game.cards.find((c) => c.state === 'down')!;
       flipCard(game, card.id);
@@ -110,7 +118,7 @@ describe('turns', () => {
 
 describe('restoreGame', () => {
   it('settles a half-finished turn so play can resume', () => {
-    const game = createGame(4, 'cartoon', {}, seeded());
+    const game = createGame(4, 'space', 'cartoon', {}, seeded());
     const first = game.cards[0];
     flipCard(game, first.id);
     flipCard(game, pairOf(game, first.id).id);
@@ -118,7 +126,7 @@ describe('restoreGame', () => {
     expect(restored.flipped).toEqual([]);
     expect(restored.matched).toEqual([first.objectId]);
 
-    const single = createGame(4, 'cartoon', {}, seeded());
+    const single = createGame(4, 'space', 'cartoon', {}, seeded());
     flipCard(single, single.cards[0].id);
     expect(restoreGame(single).cards.every((c) => c.state === 'down')).toBe(true);
   });
