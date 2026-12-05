@@ -1,9 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 
-async function chooseGame(page: Page, size: number, mode: 'Cartoons' | 'Photos') {
+async function chooseGame(page: Page, size: number, deck: string) {
   await page.goto('./');
   await page.getByRole('button', { name: `${size} cards` }).click();
-  await page.getByRole('button', { name: mode }).click();
+  await page.getByRole('button', { name: deck }).click();
   await expect(page.locator('.board .card')).toHaveCount(size);
 }
 
@@ -17,7 +17,7 @@ async function cardPairs(page: Page) {
 }
 
 test('a mismatch turns back over and a full game reaches the win screen', async ({ page }) => {
-  await chooseGame(page, 4, 'Cartoons');
+  await chooseGame(page, 4, 'Sea cartoons');
   const pairs = await cardPairs(page);
 
   await page.click(`[data-id="${pairs[0][0]}"]`);
@@ -39,7 +39,7 @@ test('a mismatch turns back over and a full game reaches the win screen', async 
 });
 
 test('a game in progress can be resumed after reload', async ({ page }) => {
-  await chooseGame(page, 8, 'Cartoons');
+  await chooseGame(page, 8, 'Planets cartoons');
   const [a, b] = (await cardPairs(page))[0];
   await page.click(`[data-id="${a}"]`);
   await page.click(`[data-id="${b}"]`);
@@ -50,10 +50,10 @@ test('a game in progress can be resumed after reload', async ({ page }) => {
   await expect(page.locator('.board .card.down')).toHaveCount(6);
 });
 
-test('photo pairs match on the object, not the picture', async ({ page }) => {
+for (const theme of ['Planets', 'Sea', 'Birds']) test(`${theme} photo pairs match on the object, not the picture`, async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: '12 cards' }).click();
-  const photos = page.getByRole('button', { name: 'Photos' });
+  const photos = page.getByRole('button', { name: `${theme} photos` });
   test.skip((await photos.getAttribute('aria-disabled')) !== null, 'photo deck not bundled');
   await photos.click();
   for (const [a, b] of await cardPairs(page)) {

@@ -1,10 +1,11 @@
 # Planet Pairs
 
-A gentle card-matching game for toddlers, using the Sun, the Moon and the
-eight planets. Built to be played full screen on an iPad, and it works
+A gentle card-matching game for toddlers. There are three themes (planets,
+sea creatures and birds), each with a cartoon deck and a photo deck. Built to be played full screen on an iPad, and it works
 offline once it has loaded.
 
-- Pick **4, 8 or 12** cards, then **cartoons** or **photos**.
+- Pick **4, 8 or 12** cards, then a deck: planets, sea or birds, as
+  **cartoons** (top row) or **photos** (bottom row).
 - Tap a card to turn it over, then tap another. A matching pair flies to
   the tray at the side; a mismatch turns back over.
 - In the photo deck the two cards of a pair are *different* photos of the
@@ -40,7 +41,8 @@ every built file for offline play.
 
 ### Photos
 
-The photo deck comes from Wikimedia Commons (mostly NASA, public domain).
+The photo decks come from Wikimedia Commons (planets mostly NASA, public
+domain; animals a mix of public domain and Creative Commons).
 `scripts/photo-sources.json` lists the Commons files for each object;
 `npm run fetch-photos` downloads them into `public/photos/` and writes the
 attribution into `src/photos.json`, which the in-app credits screen (ⓘ)

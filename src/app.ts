@@ -10,12 +10,13 @@ import {
   restoreGame,
   settle,
   type Card,
+  type DeckMode,
   type GameSize,
   type GameState,
 } from './game';
 import { ICONS } from './icons';
 import { fitGrid } from './layout';
-import { OBJECTS, type ObjectId } from './objects';
+import { OBJECTS, THEME_IDS, THEME_OBJECTS, THEMES, type ObjectId, type ThemeId } from './objects';
 import { PHOTO_LIBRARY, PHOTOS, photoUrl } from './photos';
 import { Sound } from './sound';
 import { Store } from './storage';
@@ -164,35 +165,39 @@ export class App {
   private showModeMenu(size: GameSize): void {
     const el = h('div', { class: 'menu' }, this.header(() => this.showSizeMenu()));
     el.append(h('div', { class: 'menu-spacer' }));
-    const choices = h('div', { class: 'choices' });
-
-    const cartoon = h('button', { class: 'choice mode', 'aria-label': 'Cartoons' });
-    cartoon.innerHTML = `<span class="mode-pic" style="background:${OBJECTS.saturn.colour}">${cartoonSvg('saturn')}</span><span class="choice-label">Cartoons</span>`;
-    onTap(cartoon, () => {
-      this.sound.tap();
-      this.startGame(createGame(size, 'cartoon', PHOTO_LIBRARY));
-    });
-    choices.append(cartoon);
-
-    const photosOk = canPlay('photo', size, PHOTO_LIBRARY);
-    const photo = h('button', {
-      class: `choice mode${photosOk ? '' : ' disabled'}`,
-      'aria-label': 'Photos',
-      'aria-disabled': !photosOk,
-    });
-    const sample = PHOTO_LIBRARY.saturn?.[0] ?? PHOTOS[0]?.file;
-    photo.innerHTML = `<span class="mode-pic photo">${
-      sample ? `<img src="${photoUrl(sample)}" alt="">` : ''
-    }</span><span class="choice-label">Photos</span>`;
-    onTap(photo, () => {
-      if (!photosOk) return;
-      this.sound.tap();
-      this.startGame(createGame(size, 'photo', PHOTO_LIBRARY));
-    });
-    choices.append(photo);
-
+    const choices = h('div', { class: 'choices decks' });
+    // Cartoons on the top row, photos below, one column per theme.
+    for (const mode of ['cartoon', 'photo'] as const) {
+      for (const theme of THEME_IDS) choices.append(this.deckButton(size, theme, mode));
+    }
     el.append(choices);
     this.show(el);
+  }
+
+  private deckButton(size: GameSize, theme: ThemeId, mode: DeckMode): HTMLElement {
+    const { name, sample } = THEMES[theme];
+    const ok = canPlay(theme, mode, size, PHOTO_LIBRARY);
+    const btn = h('button', {
+      class: `choice mode${ok ? '' : ' disabled'}`,
+      'aria-label': `${name} ${mode === 'photo' ? 'photos' : 'cartoons'}`,
+      'aria-disabled': !ok,
+    });
+    let pic: string;
+    if (mode === 'cartoon') {
+      pic = `<span class="mode-pic" style="background:${OBJECTS[sample].colour}">${cartoonSvg(sample)}</span>`;
+    } else {
+      const file =
+        PHOTO_LIBRARY[sample]?.[0] ??
+        THEME_OBJECTS[theme].map((id) => PHOTO_LIBRARY[id]?.[0]).find(Boolean);
+      pic = `<span class="mode-pic photo">${file ? `<img src="${photoUrl(file)}" alt="">` : ''}</span>`;
+    }
+    btn.innerHTML = `${pic}<span class="choice-label">${name}</span>`;
+    onTap(btn, () => {
+      if (!ok) return;
+      this.sound.tap();
+      this.startGame(createGame(size, theme, mode, PHOTO_LIBRARY));
+    });
+    return btn;
   }
 
   private showCredits(): void {
@@ -222,7 +227,7 @@ export class App {
     this.wantFullscreen = true;
     const view = new GameView(game, this.store, this.sound, {
       home: () => this.showSizeMenu(),
-      replay: () => this.startGame(createGame(game.size, game.mode, PHOTO_LIBRARY)),
+      replay: () => this.startGame(createGame(game.size, game.theme, game.mode, PHOTO_LIBRARY)),
     });
     this.game?.destroy();
     this.game = view;

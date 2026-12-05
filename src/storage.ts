@@ -1,11 +1,12 @@
 import type { DeckMode, GameSize, GameState } from './game';
-import type { ObjectId } from './objects';
+import type { ObjectId, ThemeId } from './objects';
 
 const KEY = 'planet-pairs:v1';
 const MAX_HISTORY = 200;
 
 export interface RunRecord {
   size: GameSize;
+  theme: ThemeId;
   mode: DeckMode;
   objects: ObjectId[];
   flips: number;
@@ -72,6 +73,7 @@ export class Store {
   recordWin(game: GameState, now: number = Date.now()): void {
     this.data.history.push({
       size: game.size,
+      theme: game.theme,
       mode: game.mode,
       objects: [...game.matched],
       flips: game.flips,

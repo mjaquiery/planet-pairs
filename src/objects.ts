@@ -1,17 +1,21 @@
-export const OBJECT_IDS = [
-  'sun',
-  'mercury',
-  'venus',
-  'earth',
-  'moon',
-  'mars',
-  'jupiter',
-  'saturn',
-  'uranus',
-  'neptune',
-] as const;
+/** Each theme is a set of objects with its own cartoon and photo decks. */
+export const THEME_OBJECTS = {
+  space: ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'],
+  sea: ['whale', 'octopus', 'shark', 'turtle', 'jellyfish', 'crab', 'starfish', 'seahorse'],
+  birds: ['owl', 'penguin', 'flamingo', 'parrot', 'duck', 'swan', 'toucan', 'peacock'],
+} as const;
 
-export type ObjectId = (typeof OBJECT_IDS)[number];
+export type ThemeId = keyof typeof THEME_OBJECTS;
+export type ObjectId = (typeof THEME_OBJECTS)[ThemeId][number];
+
+export const THEME_IDS = Object.keys(THEME_OBJECTS) as ThemeId[];
+export const OBJECT_IDS = Object.values(THEME_OBJECTS).flat() as ObjectId[];
+
+export const THEMES: Record<ThemeId, { name: string; sample: ObjectId }> = {
+  space: { name: 'Planets', sample: 'saturn' },
+  sea: { name: 'Sea', sample: 'turtle' },
+  birds: { name: 'Birds', sample: 'owl' },
+};
 
 export interface SpaceObject {
   id: ObjectId;
@@ -20,15 +24,33 @@ export interface SpaceObject {
   colour: string;
 }
 
+const obj = (id: ObjectId, name: string, colour: string): SpaceObject => ({ id, name, colour });
+
 export const OBJECTS: Record<ObjectId, SpaceObject> = {
-  sun: { id: 'sun', name: 'The Sun', colour: '#ffe9a8' },
-  mercury: { id: 'mercury', name: 'Mercury', colour: '#e6dcd2' },
-  venus: { id: 'venus', name: 'Venus', colour: '#fff1c9' },
-  earth: { id: 'earth', name: 'Earth', colour: '#cdeffd' },
-  moon: { id: 'moon', name: 'The Moon', colour: '#d9dcef' },
-  mars: { id: 'mars', name: 'Mars', colour: '#ffd2c2' },
-  jupiter: { id: 'jupiter', name: 'Jupiter', colour: '#f7dfc4' },
-  saturn: { id: 'saturn', name: 'Saturn', colour: '#f5ecc2' },
-  uranus: { id: 'uranus', name: 'Uranus', colour: '#c9f4ef' },
-  neptune: { id: 'neptune', name: 'Neptune', colour: '#cbd8ff' },
+  sun: obj('sun', 'The Sun', '#ffe9a8'),
+  mercury: obj('mercury', 'Mercury', '#e6dcd2'),
+  venus: obj('venus', 'Venus', '#fff1c9'),
+  earth: obj('earth', 'Earth', '#cdeffd'),
+  moon: obj('moon', 'The Moon', '#d9dcef'),
+  mars: obj('mars', 'Mars', '#ffd2c2'),
+  jupiter: obj('jupiter', 'Jupiter', '#f7dfc4'),
+  saturn: obj('saturn', 'Saturn', '#f5ecc2'),
+  uranus: obj('uranus', 'Uranus', '#c9f4ef'),
+  neptune: obj('neptune', 'Neptune', '#cbd8ff'),
+  whale: obj('whale', 'Whale', '#cfe6ff'),
+  octopus: obj('octopus', 'Octopus', '#ffd6e0'),
+  shark: obj('shark', 'Shark', '#d4eef7'),
+  turtle: obj('turtle', 'Turtle', '#d8f3d0'),
+  jellyfish: obj('jellyfish', 'Jellyfish', '#e6dbff'),
+  crab: obj('crab', 'Crab', '#ffe0cc'),
+  starfish: obj('starfish', 'Starfish', '#fff0c4'),
+  seahorse: obj('seahorse', 'Seahorse', '#d0f5ee'),
+  owl: obj('owl', 'Owl', '#efe3d2'),
+  penguin: obj('penguin', 'Penguin', '#dcecff'),
+  flamingo: obj('flamingo', 'Flamingo', '#ffe0ea'),
+  parrot: obj('parrot', 'Parrot', '#d6f5d6'),
+  duck: obj('duck', 'Duck', '#fff3c2'),
+  swan: obj('swan', 'Swan', '#d3ecfa'),
+  toucan: obj('toucan', 'Toucan', '#ffe6c8'),
+  peacock: obj('peacock', 'Peacock', '#d4f0ec'),
 };
