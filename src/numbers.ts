@@ -1,7 +1,7 @@
 /**
- * The numbers deck: each card shows a number from 1 to 20, either written
- * plainly or as a sum that makes it, using only numbers from 1 to 20 and
- * one of + − × ÷. Two cards match when they come to the same number.
+ * The numbers deck: each pair is a number from 1 to 20 written plainly
+ * and a sum that makes it, using only numbers from 1 to 20 and one of
+ * + − × ÷. Two cards match when they come to the same number.
  */
 
 export const MIN = 1;
@@ -24,48 +24,44 @@ export function expressionsFor(n: number): Record<Operator, string[]> {
   return out;
 }
 
-export type Kind = 'numeral' | Operator;
-
 /**
- * How often each kind of card comes up: 80% plain numbers, additions and
- * subtractions, 20% multiplications and divisions, with twice as many
- * additions as subtractions and multiplications as divisions. Numerals
- * are as common as subtractions.
+ * How often each operator comes up in a pair's sum: + : − : × : ÷ is
+ * 6 : 3 : 1 : 1.
  */
-export const KIND_WEIGHTS: Record<Kind, number> = {
-  numeral: 20,
-  '+': 40,
-  '−': 20,
-  '×': 40 / 3,
-  '÷': 20 / 3,
+export const OPERATOR_WEIGHTS: Record<Operator, number> = {
+  '+': 6,
+  '−': 3,
+  '×': 1,
+  '÷': 1,
 };
 
 /**
- * A random way of writing n: the plain numeral or one of its sums, with
- * the kind chosen by `KIND_WEIGHTS`. A kind with nothing left for n once
- * `exclude` is removed (20 has no subtraction) is skipped and the others
- * keep their proportions.
+ * A random sum that makes n, with the operator chosen by
+ * `OPERATOR_WEIGHTS`. An operator with no sum for n (20 has no
+ * subtraction, 1 no addition) is skipped and the others keep their
+ * proportions.
  */
-export function pickExpression(n: number, rng: () => number, exclude: readonly string[] = []): string {
-  const byKind: Record<Kind, string[]> = { numeral: [String(n)], ...expressionsFor(n) };
-  const groups = (Object.keys(byKind) as Kind[])
-    .map((kind) => ({ weight: KIND_WEIGHTS[kind], items: byKind[kind].filter((e) => !exclude.includes(e)) }))
-    .filter((g) => g.items.length > 0);
-  if (!groups.length) throw new Error(`No way left to write ${n}`);
+export function pickExpression(n: number, rng: () => number): string {
+  const byOp = expressionsFor(n);
+  const groups = OPERATORS.map((op) => ({ weight: OPERATOR_WEIGHTS[op], items: byOp[op] })).filter(
+    (g) => g.items.length > 0,
+  );
+  if (!groups.length) throw new Error(`No sum makes ${n}`);
   let r = rng() * groups.reduce((sum, g) => sum + g.weight, 0);
   const group = groups.find((g) => (r -= g.weight) < 0) ?? groups[groups.length - 1];
   return group.items[Math.floor(rng() * group.items.length)];
 }
+
+export type Kind = 'numeral' | Operator;
 
 /** What kind of card an expression is. */
 export function kindOf(expr: string): Kind {
   return OPERATORS.find((op) => expr.includes(op)) ?? 'numeral';
 }
 
-/** Two different ways of writing n, for a matching pair. */
+/** A matching pair for n: the plain number and a sum that makes it. */
 export function expressionPair(n: number, rng: () => number): [string, string] {
-  const first = pickExpression(n, rng);
-  return [first, pickExpression(n, rng, [first])];
+  return [String(n), pickExpression(n, rng)];
 }
 
 /** The value of a card's text: a numeral or a single `a op b`. */

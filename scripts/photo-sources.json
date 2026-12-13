@@ -87,6 +87,27 @@
     "File:Hippocampus erectus 329035957.jpg",
     "File:Hippocampus reidi, pareja.jpg"
   ],
+  "dolphin": [
+    "File:Tursiops truncatus 01.jpg",
+    "File:Bottlenose Dolphin KSC04pd0178.jpg",
+    "File:Common dolphin noaa.jpg"
+  ],
+  "clownfish": [
+    "File:Clown fish in the Andaman Coral Reef.jpg",
+    "File:Amphiprion ocellaris (Clown anemonefish) by Nick Hobgood.jpg",
+    "File:Amphiprion percula (Orange clownfish) edit.jpg"
+  ],
+  "seal": [
+    "File:Seehund.jpg",
+    "File:Grey seal animal halichoerus grypus.jpg",
+    "File:Phoca vitulina (Harbor Seal) 2.jpg",
+    "File:Pacific Harbor Seal Phoca vitulina.jpg"
+  ],
+  "lobster": [
+    "File:Homarus gammarus.jpg",
+    "File:Homarus americanus.jpg",
+    "File:European lobster (Homarus gammarus).jpg"
+  ],
   "owl": [
     "File:Eurasian eagle-owl (44088).jpg",
     "File:Asian Barn Owl in Joka June 2024 by Tisha Mukherjee 02.jpg",
@@ -126,5 +147,25 @@
     "File:Majestic Peacock Display at Pench National Park, India.jpg",
     "File:Paonroue.JPG",
     "File:Indian peacock (Pavo cristatus), Jardim Botânico Tropical, Lisbon, Portugal (approx. GPS location) julesvernex2.jpg"
+  ],
+  "puffin": [
+    "File:Puffin (Fratercula arctica).jpg",
+    "File:Papageitaucher Fratercula arctica.jpg",
+    "File:Atlantic puffin 062.jpg"
+  ],
+  "eagle": [
+    "File:About to Launch (26075320352).jpg",
+    "File:Bald Eagle Portrait.jpg",
+    "File:Haliaeetus leucocephalus LC0061.jpg"
+  ],
+  "robin": [
+    "File:Erithacus rubecula with cocked head.jpg",
+    "File:European Robin (Erithacus rubecula).jpg",
+    "File:Erithacus rubecula 1 (Martin Mecnarowski).jpg"
+  ],
+  "chicken": [
+    "File:Female pair.jpg",
+    "File:Male and female chicken sitting together.jpg",
+    "File:Chicken - melbourne show 2005.jpg"
   ]
 }

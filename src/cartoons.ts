@@ -235,6 +235,53 @@ const drawings: Record<PictureId, Drawing> = {
     <circle cx="108" cy="60" r="24" fill="#ffa726"/>
     ${eye(112, 54, 6)}${cheek(118, 68)}</g>`,
 
+  dolphin: () => `
+    <path d="M30 168 Q50 158 70 168 T110 168 T150 168 T190 168" stroke="#4fc3f7" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M44 100 C30 92 18 80 14 66 C26 72 36 74 42 72 C38 60 40 52 46 46 C52 60 56 76 58 92 Z" fill="#3d84c6"/>
+    <path d="M92 70 C96 50 108 38 122 34 C116 48 116 60 120 72 Z" fill="#3d84c6"/>
+    <path d="M44 100 C56 72 96 62 132 70 C154 74 168 86 172 98 L192 104 C190 112 180 114 170 112 C156 130 120 140 88 134 C64 128 48 116 44 100 Z" fill="#4f9be0"/>
+    <path d="M64 118 C92 132 140 132 170 112 C156 130 120 140 88 134 C76 131 68 126 64 118 Z" fill="#d9ebfb"/>
+    <path d="M102 128 Q94 146 80 152 Q100 152 116 132 Z" fill="#3d84c6"/>
+    ${eye(150, 94, 6)}
+    <path d="M172 106 Q182 110 190 106" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
+    ${cheek(158, 108)}`,
+
+  clownfish: () => `
+    <path d="M52 100 L18 70 Q26 100 18 130 Z" fill="#ff8a1e" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M86 62 Q110 36 134 66 Z M90 138 Q112 160 128 136 Z" fill="#ff8a1e" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="108" cy="100" rx="64" ry="42" fill="#ff8a1e"/>
+    <path d="M68 66 C60 86 60 114 68 134 L84 140 C76 116 76 84 84 60 Z" fill="#fff" stroke="#222" stroke-width="3"/>
+    <path d="M114 58 C104 82 104 118 114 142 L130 140 C120 116 120 84 130 60 Z" fill="#fff" stroke="#222" stroke-width="3"/>
+    <ellipse cx="108" cy="100" rx="64" ry="42" fill="none" stroke="#222" stroke-width="3"/>
+    ${eye(148, 90, 8)}${smile(150, 110, 8)}${cheek(140, 112)}`,
+
+  seal: () => `
+    <path d="M24 170 Q44 160 64 170 T104 170 T144 170 T184 170" stroke="#4fc3f7" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M40 150 L14 134 L22 160 Z" fill="#78909c"/>
+    <path d="M36 156 C40 120 80 104 112 96 C126 70 126 50 132 44 C150 38 172 52 168 74 C164 98 150 140 128 156 C100 162 60 164 36 156 Z" fill="#90a4ae"/>
+    <path d="M100 150 C96 132 106 124 116 128 C116 140 112 150 100 150 Z" fill="#78909c"/>
+    <ellipse cx="158" cy="76" rx="14" ry="10" fill="#cfd8dc"/>
+    <ellipse cx="166" cy="70" rx="5" ry="4" fill="#222"/>
+    <path d="M150 78 l-20 -4 M150 82 l-20 2 M172 80 l14 -4 M172 84 l14 2" stroke="#546e7a" stroke-width="2" stroke-linecap="round"/>
+    ${eye(140, 58, 7)}${eye(160, 54, 6)}${cheek(140, 78)}
+    <circle cx="166" cy="30" r="14" fill="#e53935"/><path d="M156 22 Q166 30 176 22" stroke="#fff" stroke-width="3" fill="none"/>`,
+
+  lobster: () => {
+    const claw = `<path d="M74 100 L52 70" stroke="#d84315" stroke-width="9" stroke-linecap="round"/>
+      <path d="M52 72 C30 70 22 46 34 30 C40 44 48 50 58 50 C54 40 56 32 62 26 C72 40 70 62 52 72 Z" fill="#f4511e"/>`;
+    const legs = `<path d="M80 116 L56 122 M80 128 L56 138 M82 140 L60 154" stroke="#d84315" stroke-width="5" stroke-linecap="round"/>`;
+    const mirror = (g: string) => `${g}<g transform="translate(200 0) scale(-1 1)">${g}</g>`;
+    return `
+    ${mirror(claw)}${mirror(legs)}
+    <path d="M90 78 Q70 40 40 22 M110 78 Q130 40 160 22" stroke="#d84315" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M84 160 L66 186 L100 178 L134 186 L116 160 Z" fill="#f4511e"/>
+    <ellipse cx="100" cy="152" rx="18" ry="14" fill="#ff7043"/>
+    <ellipse cx="100" cy="132" rx="22" ry="14" fill="#ff7043"/>
+    <ellipse cx="100" cy="104" rx="28" ry="32" fill="#ff7043"/>
+    <path d="M80 132 h40 M82 150 h36" stroke="#d84315" stroke-width="3" stroke-linecap="round"/>
+    ${eye(90, 92, 6)}${eye(110, 92, 6)}${smile(100, 108, 7)}${cheek(82, 112)}${cheek(118, 112)}`;
+  },
+
   // ---------- birds ----------
 
   owl: () => `
@@ -336,6 +383,53 @@ const drawings: Record<PictureId, Drawing> = {
     ${eye(94, 92, 4)}${eye(106, 92, 4)}
     <path d="M96 100 L104 100 L100 108 Z" fill="#ffb300"/>`;
   },
+
+  puffin: () => `
+    <ellipse cx="84" cy="180" rx="16" ry="6" fill="#ff7043"/><ellipse cx="118" cy="180" rx="16" ry="6" fill="#ff7043"/>
+    <ellipse cx="100" cy="122" rx="48" ry="58" fill="#263238"/>
+    <ellipse cx="100" cy="136" rx="32" ry="40" fill="#fff"/>
+    <ellipse cx="56" cy="126" rx="12" ry="32" fill="#1c262b" transform="rotate(16 56 126)"/>
+    <circle cx="100" cy="64" r="38" fill="#263238"/>
+    <ellipse cx="96" cy="70" rx="26" ry="22" fill="#eceff1"/>
+    <path d="M110 58 C134 52 150 66 146 84 C138 92 120 92 110 86 Z" fill="#ff7043"/>
+    <path d="M112 62 C126 60 132 66 132 74 C126 70 118 70 112 72 Z" fill="#ffca28"/>
+    <path d="M110 58 L110 86" stroke="#37474f" stroke-width="5"/>
+    ${eye(92, 64, 6)}${cheek(86, 80)}`,
+
+  eagle: () => `
+    <path d="M30 172 L170 166" stroke="#8d6e63" stroke-width="10" stroke-linecap="round"/>
+    <path d="M82 150 L70 190 L130 190 L118 150 Z" fill="#5d4037"/>
+    <path d="M60 96 C40 120 44 150 70 162 C72 130 70 112 60 96 Z M140 96 C160 120 156 150 130 162 C128 130 130 112 140 96 Z" fill="#4e342e"/>
+    <ellipse cx="100" cy="122" rx="42" ry="48" fill="#6d4c41"/>
+    <path d="M90 160 v12 M100 160 v12 M110 160 v12" stroke="#fbc02d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M60 70 C60 36 140 36 140 70 C140 92 124 104 100 104 C76 104 60 92 60 70 Z" fill="#fff"/>
+    <path d="M60 92 C70 104 130 104 140 92 C136 108 120 114 100 114 C80 114 64 108 60 92 Z" fill="#fff"/>
+    <path d="M112 66 C134 62 152 72 150 90 C146 98 138 100 134 92 C130 84 122 82 112 84 Z" fill="#fbc02d"/>
+    <path d="M86 58 L112 62" stroke="#5d4037" stroke-width="4" stroke-linecap="round"/>
+    ${eye(98, 68, 6)}`,
+
+  robin: () => `
+    <path d="M30 170 L170 162" stroke="#8d6e63" stroke-width="10" stroke-linecap="round"/>
+    <path d="M90 150 v14 M110 150 v14" stroke="#6d4c41" stroke-width="4" stroke-linecap="round"/>
+    <path d="M44 108 L16 96 L26 124 Z" fill="#795548"/>
+    <circle cx="100" cy="106" r="54" fill="#8d6e63"/>
+    <path d="M58 76 C70 66 110 64 132 84 C148 100 146 136 122 152 C94 160 66 150 58 120 C54 104 54 88 58 76 Z" fill="#ef6c3a"/>
+    <ellipse cx="100" cy="142" rx="30" ry="14" fill="#f5f5f5"/>
+    <path d="M60 110 C66 136 86 150 104 152 C84 156 64 146 58 124 Z" fill="#795548"/>
+    ${eye(116, 92, 7)}
+    <path d="M146 96 L164 102 L146 108 Z" fill="#4e342e"/>
+    ${cheek(128, 112)}`,
+
+  chicken: () => `
+    <path d="M86 160 v18 m-8 4 l8 -4 l8 4 M114 160 v18 m-8 4 l8 -4 l8 4" stroke="#ff9800" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 106 C34 92 30 70 40 56 C46 72 52 78 62 82 Z" fill="#f5f5f5" stroke="#e0e0e0" stroke-width="3"/>
+    <ellipse cx="100" cy="122" rx="56" ry="44" fill="#fff" stroke="#e0e0e0" stroke-width="3"/>
+    <path d="M70 118 C84 104 108 108 116 124 C100 140 80 136 70 118 Z" fill="#eeeeee"/>
+    <circle cx="132" cy="70" r="28" fill="#fff" stroke="#e0e0e0" stroke-width="3"/>
+    <path d="M118 46 C116 32 126 30 130 40 C130 28 142 28 142 40 C146 32 156 36 150 50 Z" fill="#e53935"/>
+    <path d="M156 70 L174 78 L156 86 Z" fill="#ffa000"/>
+    <path d="M154 86 C160 96 150 104 146 94 Z" fill="#e53935"/>
+    ${eye(140, 64, 6)}${cheek(138, 84)}`,
 };
 
 let counter = 0;

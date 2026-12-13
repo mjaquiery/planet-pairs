@@ -74,12 +74,13 @@ describe('createGame', () => {
     expect(canPlay('space', 'sums', 4, photos)).toBe(false);
   });
 
-  it('deals number pairs written two different ways that come to the number', () => {
+  it('deals number pairs as the plain number and a sum that comes to it', () => {
     for (let seed = 1; seed < 200; seed++) {
       const game = createGame(12, 'numbers', 'sums', {}, seeded(seed));
       for (const card of game.cards) {
         expect(evaluate(card.image)).toBe(Number(card.objectId));
-        expect(pairOf(game, card.id).image).not.toBe(card.image);
+        const images = [card.image, pairOf(game, card.id).image];
+        expect(images.filter((i) => i === card.objectId)).toHaveLength(1);
       }
     }
   });

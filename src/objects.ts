@@ -1,8 +1,8 @@
 /** Each theme is a set of objects with its own cartoon and photo decks. */
 export const THEME_OBJECTS = {
   space: ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'],
-  sea: ['whale', 'octopus', 'shark', 'turtle', 'jellyfish', 'crab', 'starfish', 'seahorse'],
-  birds: ['owl', 'penguin', 'flamingo', 'parrot', 'duck', 'swan', 'toucan', 'peacock'],
+  sea: ['whale', 'octopus', 'shark', 'turtle', 'jellyfish', 'crab', 'starfish', 'seahorse', 'dolphin', 'clownfish', 'seal', 'lobster'],
+  birds: ['owl', 'penguin', 'flamingo', 'parrot', 'duck', 'swan', 'toucan', 'peacock', 'puffin', 'eagle', 'robin', 'chicken'],
   numbers: [
     '1', '2', '3', '4', '5', '6', '7', '8', '9', '10',
     '11', '12', '13', '14', '15', '16', '17', '18', '19', '20',
@@ -60,6 +60,10 @@ export const OBJECTS: Record<ObjectId, SpaceObject> = {
   crab: obj('crab', 'Crab', '#ffe0cc'),
   starfish: obj('starfish', 'Starfish', '#fff0c4'),
   seahorse: obj('seahorse', 'Seahorse', '#d0f5ee'),
+  dolphin: obj('dolphin', 'Dolphin', '#d6e9fb'),
+  clownfish: obj('clownfish', 'Clownfish', '#ffe4cc'),
+  seal: obj('seal', 'Seal', '#e3e6ee'),
+  lobster: obj('lobster', 'Lobster', '#ffd9d2'),
   owl: obj('owl', 'Owl', '#efe3d2'),
   penguin: obj('penguin', 'Penguin', '#dcecff'),
   flamingo: obj('flamingo', 'Flamingo', '#ffe0ea'),
@@ -68,4 +72,8 @@ export const OBJECTS: Record<ObjectId, SpaceObject> = {
   swan: obj('swan', 'Swan', '#d3ecfa'),
   toucan: obj('toucan', 'Toucan', '#ffe6c8'),
   peacock: obj('peacock', 'Peacock', '#d4f0ec'),
+  puffin: obj('puffin', 'Puffin', '#dfe7f2'),
+  eagle: obj('eagle', 'Eagle', '#d9ecff'),
+  robin: obj('robin', 'Robin', '#e7f3d9'),
+  chicken: obj('chicken', 'Chicken', '#fff1d6'),
 };
