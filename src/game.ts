@@ -1,6 +1,13 @@
+import { expressionPair } from './numbers';
 import { THEME_OBJECTS, type ObjectId, type ThemeId } from './objects';
 
-export type DeckMode = 'cartoon' | 'photo';
+/** Pictures as cartoons or photos; numbers as numerals and sums. */
+export type DeckMode = 'cartoon' | 'photo' | 'sums';
+
+/** The decks each theme offers. */
+export function themeModes(theme: ThemeId): DeckMode[] {
+  return theme === 'numbers' ? ['sums'] : ['cartoon', 'photo'];
+}
 export type GameSize = 4 | 8 | 12;
 export const GAME_SIZES: readonly GameSize[] = [4, 8, 12];
 
@@ -9,7 +16,7 @@ export type CardState = 'down' | 'up' | 'matched';
 export interface Card {
   id: string;
   objectId: ObjectId;
-  /** Which picture to show: a cartoon id or a photo file name. */
+  /** What to show: a cartoon id, a photo file name or a sum such as `4×5`. */
   image: string;
   state: CardState;
 }
@@ -45,7 +52,8 @@ export function shuffle<T>(items: readonly T[], rng: Rng): T[] {
 /** Objects that can be used for the given mode. */
 export function playableObjects(theme: ThemeId, mode: DeckMode, photos: PhotoLibrary): ObjectId[] {
   const ids: readonly ObjectId[] = THEME_OBJECTS[theme];
-  if (mode === 'cartoon') return [...ids];
+  if (!themeModes(theme).includes(mode)) return [];
+  if (mode !== 'photo') return [...ids];
   return ids.filter((id) => (photos[id]?.length ?? 0) >= 2);
 }
 
@@ -69,9 +77,14 @@ export function createGame(
   const chosen = shuffle(pool, rng).slice(0, pairs);
   const cards: Card[] = [];
   for (const objectId of chosen) {
-    // Photo pairs use two different pictures of the same object.
+    // Photo pairs use two different pictures of the same object, and
+    // number pairs two different ways of writing the number.
     const images =
-      mode === 'photo' ? shuffle(photos[objectId]!, rng).slice(0, 2) : [objectId, objectId];
+      mode === 'photo'
+        ? shuffle(photos[objectId]!, rng).slice(0, 2)
+        : mode === 'sums'
+          ? expressionPair(Number(objectId), rng)
+          : [objectId, objectId];
     images.forEach((image, i) => {
       cards.push({ id: `${objectId}-${i}`, objectId, image, state: 'down' });
     });

@@ -62,3 +62,15 @@ for (const theme of ['Planets', 'Sea', 'Birds']) test(`${theme} photo pairs matc
     expect(srcA).not.toBe(srcB);
   }
 });
+
+test('a numbers game matches sums on their value', async ({ page }) => {
+  await chooseGame(page, 12, 'Numbers');
+  const pairs = await cardPairs(page);
+  for (const [a, b] of pairs) {
+    await page.click(`[data-id="${a}"]`);
+    await page.click(`[data-id="${b}"]`);
+    await expect(page.locator(`[data-id="${a}"]`)).toHaveClass(/matched/, { timeout: 5000 });
+    await expect(page.locator('.board.busy')).toHaveCount(0, { timeout: 10_000 });
+  }
+  await expect(page.locator('.win .dancer')).toHaveCount(6, { timeout: 5000 });
+});

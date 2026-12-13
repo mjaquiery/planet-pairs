@@ -7,9 +7,11 @@ import {
   playableObjects,
   restoreGame,
   settle,
+  themeModes,
   type GameState,
   type PhotoLibrary,
 } from '../src/game';
+import { evaluate } from '../src/numbers';
 import { OBJECT_IDS, THEME_IDS, THEME_OBJECTS } from '../src/objects';
 
 function seeded(seed = 1) {
@@ -58,10 +60,27 @@ describe('createGame', () => {
   });
 
   it.each(THEME_IDS)('deals only %s objects for that theme', (theme) => {
-    for (const mode of ['cartoon', 'photo'] as const) {
+    for (const mode of themeModes(theme)) {
       const game = createGame(12, theme, mode, photos, seeded(3));
       expect(game.theme).toBe(theme);
       for (const c of game.cards) expect(THEME_OBJECTS[theme]).toContain(c.objectId);
+    }
+  });
+
+  it('offers numbers only as sums, and pictures never as sums', () => {
+    expect(canPlay('numbers', 'sums', 12, photos)).toBe(true);
+    expect(canPlay('numbers', 'cartoon', 4, photos)).toBe(false);
+    expect(canPlay('numbers', 'photo', 4, photos)).toBe(false);
+    expect(canPlay('space', 'sums', 4, photos)).toBe(false);
+  });
+
+  it('deals number pairs written two different ways that come to the number', () => {
+    for (let seed = 1; seed < 200; seed++) {
+      const game = createGame(12, 'numbers', 'sums', {}, seeded(seed));
+      for (const card of game.cards) {
+        expect(evaluate(card.image)).toBe(Number(card.objectId));
+        expect(pairOf(game, card.id).image).not.toBe(card.image);
+      }
     }
   });
 

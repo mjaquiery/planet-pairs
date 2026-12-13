@@ -283,16 +283,25 @@ svg {
 .choice:nth-child(6) {
   animation-delay: 0.5s;
 }
+.choice:nth-child(7) {
+  animation-delay: 0.6s;
+}
 
-/* Six decks: a column per theme, cartoons above photos. */
+/* A column per picture theme, cartoons above photos, then numbers. */
 .choices.decks {
   display: grid;
-  grid-template-columns: repeat(3, auto);
+  grid-template-columns: repeat(4, auto);
   gap: 3vmin;
 }
 
 .choices.decks .choice {
-  --choice-w: clamp(110px, min(27vw, 19vh), 240px);
+  --choice-w: clamp(100px, min(20vw, 19vh), 240px);
+}
+
+.choices.decks .choice.mode-sums {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  align-self: center;
 }
 
 .choice:active {
@@ -630,6 +639,16 @@ svg {
   width: 100%;
   flex: 1;
   min-height: 0;
+}
+
+.face.front.sums {
+  padding: 4%;
+}
+
+.face.front.sums .label {
+  position: absolute;
+  bottom: 0;
+  padding: 0 0 4%;
 }
 
 .face.front.photo {
