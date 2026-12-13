@@ -89,7 +89,6 @@
   ],
   "dolphin": [
     "File:Tursiops truncatus 01.jpg",
-    "File:Bottlenose Dolphin KSC04pd0178.jpg",
     "File:Common dolphin noaa.jpg"
   ],
   "clownfish": [
@@ -99,12 +98,6 @@
   "seal": [
     "File:Seehund.jpg",
     "File:Grey seal animal halichoerus grypus.jpg"
-  ],
-  "lobster": [
-    "File:Homarus americanus.jpg",
-    "File:Lobster - Maine.jpg",
-    "File:Canadian Lobster.jpg",
-    "File:Lobster in research tank.jpg"
   ],
   "owl": [
     "File:Eurasian eagle-owl (44088).jpg",
@@ -163,7 +156,6 @@
     "File:Erithacus rubecula 1 (Martin Mecnarowski).jpg"
   ],
   "chicken": [
-    "File:Female pair.jpg",
-    "File:Male and female chicken sitting together.jpg"
+    "File:Female pair.jpg"
   ]
 }
