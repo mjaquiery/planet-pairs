@@ -427,14 +427,6 @@
     {
       "file": "dolphin-2.jpg",
       "object": "dolphin",
-      "title": "Bottlenose Dolphin KSC04pd0178",
-      "artist": "NASA",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg"
-    },
-    {
-      "file": "dolphin-3.jpg",
-      "object": "dolphin",
       "title": "Common dolphin noaa",
       "artist": "NOAA NMFS",
       "license": "Public domain",
@@ -471,38 +463,6 @@
       "artist": "Boyd Amanda, U.S. Fish and Wildlife Service",
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Grey_seal_animal_halichoerus_grypus.jpg"
-    },
-    {
-      "file": "lobster-1.jpg",
-      "object": "lobster",
-      "title": "Homarus americanus",
-      "artist": "Sven Kullander",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Homarus_americanus.jpg"
-    },
-    {
-      "file": "lobster-2.jpg",
-      "object": "lobster",
-      "title": "Lobster - Maine",
-      "artist": "Richard Ricciardi",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Lobster_-_Maine.jpg"
-    },
-    {
-      "file": "lobster-3.jpg",
-      "object": "lobster",
-      "title": "Canadian Lobster",
-      "artist": "Ralbahitha",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Canadian_Lobster.jpg"
-    },
-    {
-      "file": "lobster-4.jpg",
-      "object": "lobster",
-      "title": "Lobster in research tank",
-      "artist": "Filippo antinori1223",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Lobster_in_research_tank.jpg"
     },
     {
       "file": "owl-1.jpg",
@@ -780,14 +740,6 @@
       "file": "chicken-1.jpg",
       "object": "chicken",
       "title": "Female pair",
-      "artist": "Andrei Niemimäki from Turku, Finland",
-      "license": "CC BY-SA 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg"
-    },
-    {
-      "file": "chicken-2.jpg",
-      "object": "chicken",
-      "title": "Male and female chicken sitting together",
       "artist": "Andrei Niemimäki from Turku, Finland",
       "license": "CC BY-SA 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg"
