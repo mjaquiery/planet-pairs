@@ -52,11 +52,11 @@ every built file for offline play.
 The photo decks come from Wikimedia Commons (planets mostly NASA, public
 domain; animals a mix of public domain and Creative Commons).
 `scripts/photo-sources.json` lists the Commons files for each object;
-`npm run fetch-photos` downloads them into `public/photos/` and writes the
-attribution into `src/photos.json`, which the in-app credits screen (ⓘ)
+`npm run fetch-photos` downloads them into `public/photos/` (reusing
+photos it already has) and writes the attribution into `src/photos.json`, which the in-app credits screen (ⓘ)
 shows. Only public-domain and Creative Commons files are accepted. An
-object needs at least two photos to be in a photo deck; a few (lobster,
-cuckoo, dodo) are cartoon-only because Commons has no suitable photos.
+object needs at least two photos to be in a photo deck; a few (such as
+lobster, anglerfish, cuckoo and dodo) are cartoon-only because Commons has no suitable photos.
 
 The **Fetch photos** workflow runs the same script on GitHub whenever the
 source list changes on a branch and commits the result back.

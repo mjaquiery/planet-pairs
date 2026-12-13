@@ -31,7 +31,13 @@ jobs:
           name: fetch-photos-log
           path: fetch-photos.log
       - name: Commit photos
+        # Only commit a complete run: a crash part-way leaves the credits
+        # out of step with the images.
         run: |
+          if ! grep -q '^Done\.' fetch-photos.log; then
+            echo "The fetch did not finish; not committing."
+            exit 0
+          fi
           git add public/photos src/photos.json
           if git diff --cached --quiet; then
             echo "No photo changes."
@@ -44,6 +50,11 @@ jobs:
       - name: Report problems
         if: always()
         run: |
+          if ! grep -q '^Done\.' fetch-photos.log; then
+            echo "The fetch did not finish." >> "$GITHUB_STEP_SUMMARY"
+            tail -20 fetch-photos.log >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           if grep -q '^Problems:' fetch-photos.log; then
             sed -n '/^Problems:/,$p' fetch-photos.log >> "$GITHUB_STEP_SUMMARY"
             exit 1
