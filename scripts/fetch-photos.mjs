@@ -33,7 +33,7 @@ async function suggest(name) {
     list: 'search',
     srnamespace: '6',
     srlimit: '12',
-    srsearch: `${name} filetype:bitmap`,
+    srsearch: `${name.replace(/-/g, ' ')} filetype:bitmap`,
   });
   return r.query.search.map((s) => s.title);
 }
