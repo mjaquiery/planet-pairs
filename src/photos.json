@@ -955,21 +955,13 @@
     {
       "file": "stingray-1.jpg",
       "object": "stingray",
-      "title": "Stingray (Myliobatoidei) in Cozumel, Mexico",
-      "artist": "Matthew T Rader",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Stingray_(Myliobatoidei)_in_Cozumel,_Mexico.jpg"
-    },
-    {
-      "file": "stingray-2.jpg",
-      "object": "stingray",
       "title": "Stingray in shallows",
       "artist": "PRFenelon",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Stingray_in_shallows.jpg"
     },
     {
-      "file": "stingray-3.png",
+      "file": "stingray-2.png",
       "object": "stingray",
       "title": "NOAA diver stingray Pagan 2022",
       "artist": "NOAA Fisheries/Raymond Boland",
@@ -1033,22 +1025,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Takifugu_poecilonotus_Kaikyokan.jpg"
     },
     {
-      "file": "swordfish-1.jpg",
-      "object": "swordfish",
-      "title": "Xiphias gladius in the sea",
-      "artist": "sylvain_eichhorn",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Xiphias_gladius_in_the_sea.jpg"
-    },
-    {
-      "file": "swordfish-2.jpg",
-      "object": "swordfish",
-      "title": "Xiphias gladius 2",
-      "artist": "Xiphias_gladius.jpg: Derke Snodgrass, NOAA/NMFS/SEFSC/SFD derivative work: Haplochromis (talk)",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Xiphias_gladius_2.jpg"
-    },
-    {
       "file": "hammerhead-1.jpg",
       "object": "hammerhead",
       "title": "Hammerhead Shark - Marko Dimitrijevic",
@@ -1063,14 +1039,6 @@
       "artist": "suneko",
       "license": "CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Hammerhead_shark.jpg"
-    },
-    {
-      "file": "hammerhead-3.jpg",
-      "object": "hammerhead",
-      "title": "Scalloped Hammerhead Shark Sphyrna lewini 01",
-      "artist": "Dr. Raju Kasambe",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Scalloped_Hammerhead_Shark_Sphyrna_lewini_01.jpg"
     },
     {
       "file": "whale-shark-1.jpg",
@@ -1091,14 +1059,6 @@
     {
       "file": "whale-shark-3.jpg",
       "object": "whale-shark",
-      "title": "Whale Shark (Rhincodon typus)",
-      "artist": "Akasmita",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Whale_Shark_(Rhincodon_typus).jpg"
-    },
-    {
-      "file": "whale-shark-4.jpg",
-      "object": "whale-shark",
       "title": "Rhincodon typus fgbnms",
       "artist": "FGBNMS/Eckert",
       "license": "Public domain",
@@ -1111,22 +1071,6 @@
       "artist": "Mstroeck at en.wikipedia",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Moray_eel.jpg"
-    },
-    {
-      "file": "eel-2.jpg",
-      "object": "eel",
-      "title": "Green Moray Eel (Gymnothorax funebris), Cozumel",
-      "artist": "P.Lindgren",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Green_Moray_Eel_(Gymnothorax_funebris),_Cozumel.jpg"
-    },
-    {
-      "file": "eel-3.jpg",
-      "object": "eel",
-      "title": "New Zealand longfin eel (Anguilla dieffenbachii) Piha",
-      "artist": "Charles J. Sharp",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:New_Zealand_longfin_eel_(Anguilla_dieffenbachii)_Piha.jpg"
     },
     {
       "file": "sea-urchin-1.jpg",
@@ -1193,14 +1137,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Sea_anemone_baja_california.jpg"
     },
     {
-      "file": "sea-anemone-3.jpg",
-      "object": "sea-anemone",
-      "title": "Sea anemones at Saundersfoot beach, Pembrokshire, Wales",
-      "artist": "Jbsfsax",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sea_anemones_at_Saundersfoot_beach,_Pembrokshire,_Wales.jpg"
-    },
-    {
       "file": "sea-slug-1.jpg",
       "object": "sea-slug",
       "title": "Nembrotha kubaryana",
@@ -1231,70 +1167,6 @@
       "artist": "Manfred Heyde",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Pearl_oyster.jpg"
-    },
-    {
-      "file": "scallop-1.jpg",
-      "object": "scallop",
-      "title": "Scallop Shell (52977500225)",
-      "artist": "Ben Sale from Stevenage, UK",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Scallop_Shell_(52977500225).jpg"
-    },
-    {
-      "file": "scallop-2.jpg",
-      "object": "scallop",
-      "title": "Scallop Shell (53095657126)",
-      "artist": "Ben Sale from Stevenage, UK",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Scallop_Shell_(53095657126).jpg"
-    },
-    {
-      "file": "scallop-3.jpg",
-      "object": "scallop",
-      "title": "Scallop - Quinn Dombrowski",
-      "artist": "Quinn Dombrowski",
-      "license": "CC BY-SA 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Scallop_-_Quinn_Dombrowski.jpg"
-    },
-    {
-      "file": "flying-fish-1.jpg",
-      "object": "flying-fish",
-      "title": "Exocoetus volitans",
-      "artist": "Gervais et Boulart",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Exocoetus_volitans.jpg"
-    },
-    {
-      "file": "flying-fish-2.png",
-      "object": "flying-fish",
-      "title": "Flying fish from the family Exocoetidae",
-      "artist": "Rebecca R. Helm. Image by Songda Cai.",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Flying_fish_from_the_family_Exocoetidae.png"
-    },
-    {
-      "file": "blobfish-1.jpg",
-      "object": "blobfish",
-      "title": "Psychrolutes marcidus",
-      "artist": "Alan Riverstone McCulloch (1885-1925)",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Psychrolutes_marcidus.jpg"
-    },
-    {
-      "file": "blobfish-2.jpg",
-      "object": "blobfish",
-      "title": "Two Psychrolutes marcidus",
-      "artist": "Rachel Caauwe",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Two_Psychrolutes_marcidus.jpg"
-    },
-    {
-      "file": "blobfish-3.png",
-      "object": "blobfish",
-      "title": "Blobfish",
-      "artist": "Alphama",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Blobfish.png"
     },
     {
       "file": "lionfish-1.jpg",
@@ -1331,21 +1203,13 @@
     {
       "file": "sea-cucumber-1.jpg",
       "object": "sea-cucumber",
-      "title": "Holothuria",
-      "artist": "Kulmalukko",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Holothuria.jpg"
-    },
-    {
-      "file": "sea-cucumber-2.jpg",
-      "object": "sea-cucumber",
       "title": "Sea cucumbers at North Friskies Pinnacle P5197845",
       "artist": "Peter Southwood",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Sea_cucumbers_at_North_Friskies_Pinnacle_P5197845.JPG"
     },
     {
-      "file": "sea-cucumber-3.jpg",
+      "file": "sea-cucumber-2.jpg",
       "object": "sea-cucumber",
       "title": "Florida Sea Cucumber Holothuria floridana crop rotate",
       "artist": "seanpmyers",
@@ -1353,7 +1217,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Florida_Sea_Cucumber_Holothuria_floridana_crop_rotate.jpg"
     },
     {
-      "file": "sea-cucumber-4.jpg",
+      "file": "sea-cucumber-3.jpg",
       "object": "sea-cucumber",
       "title": "Actinopyga echinites1",
       "artist": "François Michonneau",
@@ -1409,78 +1273,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Freshwater_angelfish_biodome.jpg"
     },
     {
-      "file": "tuna-1.jpg",
-      "object": "tuna",
-      "title": "Thunnus thynnus",
-      "artist": "H. L. Todd",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Thunnus_thynnus.jpg"
-    },
-    {
-      "file": "tuna-2.jpg",
-      "object": "tuna",
-      "title": "Thunnus spec 01",
-      "artist": "H. Zell",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Thunnus_spec_01.jpg"
-    },
-    {
-      "file": "salmon-1.jpg",
-      "object": "salmon",
-      "title": "Salmo salar",
-      "artist": "Knepp, Timothy",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Salmo_salar.jpg"
-    },
-    {
-      "file": "salmon-2.jpg",
-      "object": "salmon",
-      "title": "Oncorhynchus nerka",
-      "artist": "Timothy Knepp of the Fish and Wildlife Service.",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Oncorhynchus_nerka.jpg"
-    },
-    {
-      "file": "salmon-3.jpg",
-      "object": "salmon",
-      "title": "Pink salmon FWS",
-      "artist": "Timothy Knepp",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Pink_salmon_FWS.jpg"
-    },
-    {
-      "file": "salmon-4.jpg",
-      "object": "salmon",
-      "title": "King salmon by Nick Longrich",
-      "artist": "NickLongrich",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:King_salmon_by_Nick_Longrich.jpg"
-    },
-    {
-      "file": "cod-1.jpg",
-      "object": "cod",
-      "title": "Gadus morhua",
-      "artist": "Hans Hillewaert",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Gadus_morhua.jpg"
-    },
-    {
-      "file": "cod-2.jpg",
-      "object": "cod",
-      "title": "Atlantic cod",
-      "artist": "Unknown",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Atlantic_cod.jpg"
-    },
-    {
-      "file": "cod-3.jpg",
-      "object": "cod",
-      "title": "Pacific cod - cropped",
-      "artist": "Unknown",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Pacific_cod_-_cropped.jpg"
-    },
-    {
       "file": "nautilus-1.jpg",
       "object": "nautilus",
       "title": "Nautilus Palau",
@@ -1507,26 +1299,10 @@
     {
       "file": "parrotfish-2.jpg",
       "object": "parrotfish",
-      "title": "Blue parrotfish in Réunion",
-      "artist": "Parchaco",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Blue_parrotfish_in_R%C3%A9union.jpg"
-    },
-    {
-      "file": "parrotfish-3.jpg",
-      "object": "parrotfish",
       "title": "Quoy's parrotfish (Scarus quoyi) (26887272167)",
       "artist": "Rickard Zerpe",
       "license": "CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Quoy%27s_parrotfish_(Scarus_quoyi)_(26887272167).jpg"
-    },
-    {
-      "file": "parrotfish-4.jpg",
-      "object": "parrotfish",
-      "title": "Stoplight Parrotfish Marker32 2010",
-      "artist": "Jstuby",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Stoplight_Parrotfish_Marker32_2010.jpg"
     },
     {
       "file": "sawfish-1.jpg",
@@ -1543,14 +1319,6 @@
       "artist": "Jerry",
       "license": "CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Freshwater_Sawfish_Aquarium_of_the_Pacific.jpg"
-    },
-    {
-      "file": "sawfish-3.jpg",
-      "object": "sawfish",
-      "title": "Pristis pristis National Aquarium",
-      "artist": "Coughdrop12",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Pristis_pristis_National_Aquarium.jpg"
     },
     {
       "file": "coral-1.jpg",
@@ -1615,14 +1383,6 @@
       "artist": "Charles J. Sharp",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Common_blackbird_(Turdus_merula)_male,_young_adult.jpg"
-    },
-    {
-      "file": "blackbird-3.jpg",
-      "object": "blackbird",
-      "title": "Turdus merula - 01",
-      "artist": "Carlos Delgado",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Turdus_merula_-_01.jpg"
     },
     {
       "file": "sparrow-1.jpg",
@@ -1753,14 +1513,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Larus_argentatus,_at_Oslo_Opera_House.jpg"
     },
     {
-      "file": "seagull-3.jpg",
-      "object": "seagull",
-      "title": "Seagull on a roof 2024-06-29",
-      "artist": "Suntooooth",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Seagull_on_a_roof_2024-06-29.jpg"
-    },
-    {
       "file": "goose-1.jpg",
       "object": "goose",
       "title": "Greylag goose (Anser anser)",
@@ -1775,14 +1527,6 @@
       "artist": "JJ Harrison",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Domestic_Goose.jpg"
-    },
-    {
-      "file": "goose-3.jpg",
-      "object": "goose",
-      "title": "Domestic goose in Dagestan",
-      "artist": "Горбунова М.С.",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Domestic_goose_in_Dagestan.jpg"
     },
     {
       "file": "kingfisher-1.jpg",
@@ -1937,23 +1681,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Pelecanus_occidentalis.jpg"
     },
     {
-      "file": "pelican-2.jpg",
-      "object": "pelican",
-      "title": "Brown pelican (Pelecanus occidentalis)",
-      "artist": "Bramans",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Brown_pelican_(Pelecanus_occidentalis).jpg"
-    },
-    {
       "file": "stork-1.jpg",
-      "object": "stork",
-      "title": "A stork in Faro 02",
-      "artist": "Kritzolina",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:A_stork_in_Faro_02.jpg"
-    },
-    {
-      "file": "stork-2.jpg",
       "object": "stork",
       "title": "Zentbechhofen Störche Nest-20200319-RM-151747",
       "artist": "Ermell",
@@ -1991,14 +1719,6 @@
       "artist": "Benjamint444",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Brown_falcon1444.jpg"
-    },
-    {
-      "file": "falcon-3.jpg",
-      "object": "falcon",
-      "title": "Amur Falcon (Falco amurensis) male (16794543415)",
-      "artist": "Bernard DUPONT from FRANCE",
-      "license": "CC BY-SA 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Amur_Falcon_(Falco_amurensis)_male_(16794543415).jpg"
     },
     {
       "file": "turkey-1.jpg",
@@ -2081,14 +1801,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Barn_swallow_in_Montezuma_(14460).jpg"
     },
     {
-      "file": "swallow-3.jpg",
-      "object": "swallow",
-      "title": "Swallow August 2013-2",
-      "artist": "Alvesgaspar",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Swallow_August_2013-2.jpg"
-    },
-    {
       "file": "budgie-1.jpg",
       "object": "budgie",
       "title": "Melopsittacus undulatus -Australia-8",
@@ -2098,14 +1810,6 @@
     },
     {
       "file": "budgie-2.jpg",
-      "object": "budgie",
-      "title": "Budgerigar- Mount Hope",
-      "artist": "JJ Harrison",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Budgerigar-_Mount_Hope.jpg"
-    },
-    {
-      "file": "budgie-3.jpg",
       "object": "budgie",
       "title": "Melopsittacus undulatus - Vogelpark Steinen 02",
       "artist": "H. Zell",
@@ -2143,14 +1847,6 @@
       "artist": "JJ Harrison",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Wandering_Albatross-_east_of_the_Tasman_Peninsula.jpg"
-    },
-    {
-      "file": "albatross-3.jpg",
-      "object": "albatross",
-      "title": "Waved Albatross in flight, Española Island 2",
-      "artist": "E bailey",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Waved_Albatross_in_flight,_Espa%C3%B1ola_Island_2.jpg"
     },
     {
       "file": "pheasant-1.jpg",
@@ -2193,14 +1889,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Garrulus_glandarius_-_Eurasian_Jay_01.jpg"
     },
     {
-      "file": "jay-3.jpg",
-      "object": "jay",
-      "title": "Eurasian jay in flight",
-      "artist": "Totalrandomphotos",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_jay_in_flight.jpg"
-    },
-    {
       "file": "bullfinch-1.jpg",
       "object": "bullfinch",
       "title": "Bullfinch male",
@@ -2217,14 +1905,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Bullfinch_in_Hampshire.jpg"
     },
     {
-      "file": "bullfinch-3.jpg",
-      "object": "bullfinch",
-      "title": "Pyrrhula pyrrhula male on a tree",
-      "artist": "Sniiiif",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Pyrrhula_pyrrhula_male_on_a_tree.jpg"
-    },
-    {
       "file": "canary-1.jpg",
       "object": "canary",
       "title": "Serinus canaria -Parque Rural del Nublo, Gran Canaria, Spain -male-8a",
@@ -2235,26 +1915,10 @@
     {
       "file": "canary-2.jpg",
       "object": "canary",
-      "title": "Atlantic canary (Serinus canaria)",
-      "artist": "Hobbyfotowiki",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Atlantic_canary_(Serinus_canaria).jpg"
-    },
-    {
-      "file": "canary-3.jpg",
-      "object": "canary",
       "title": "2 canaries (serinus canaria)",
       "artist": "Yavor Momchilov Uzunov (talk)",
       "license": "CC0",
       "source": "https://commons.wikimedia.org/wiki/File:2_canaries_(serinus_canaria).jpg"
-    },
-    {
-      "file": "canary-4.jpg",
-      "object": "canary",
-      "title": "Serinus canaria - Canary - Wild",
-      "artist": "Eduardo Martínez",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Serinus_canaria_-_Canary_-_Wild.jpg"
     },
     {
       "file": "hawk-1.jpg",
@@ -2303,14 +1967,6 @@
       "artist": "Sumeetmoghe",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Black_necked_crane_at_Hanle.jpg"
-    },
-    {
-      "file": "crane-2.jpg",
-      "object": "crane",
-      "title": "Common crane (Grus grus)",
-      "artist": "Bouke ten Cate",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Common_crane_(Grus_grus).jpg"
     },
     {
       "file": "chaffinch-1.jpg",
