@@ -203,7 +203,6 @@
     "File:Sepia officinalis (aquarium).jpg"
   ],
   "stingray": [
-    "File:Stingray (Myliobatoidei) in Cozumel, Mexico.jpg",
     "File:Stingray in shallows.jpg",
     "File:NOAA diver stingray Pagan 2022.png"
   ],
@@ -218,25 +217,17 @@
     "File:Dogface puffer (colored).jpg",
     "File:Takifugu poecilonotus Kaikyokan.jpg"
   ],
-  "swordfish": [
-    "File:Xiphias gladius in the sea.jpg",
-    "File:Xiphias gladius 2.jpg"
-  ],
   "hammerhead": [
     "File:Hammerhead Shark - Marko Dimitrijevic.jpg",
-    "File:Hammerhead shark.jpg",
-    "File:Scalloped Hammerhead Shark Sphyrna lewini 01.jpg"
+    "File:Hammerhead shark.jpg"
   ],
   "whale-shark": [
     "File:Whale shark Georgia aquarium.jpg",
     "File:Whale Shark AdF.jpg",
-    "File:Whale Shark (Rhincodon typus).jpg",
     "File:Rhincodon typus fgbnms.jpg"
   ],
   "eel": [
-    "File:Moray eel.jpg",
-    "File:Green Moray Eel (Gymnothorax funebris), Cozumel.jpg",
-    "File:New Zealand longfin eel (Anguilla dieffenbachii) Piha.jpg"
+    "File:Moray eel.jpg"
   ],
   "sea-urchin": [
     "File:Strongylocentrotus purpuratus.jpg",
@@ -252,8 +243,7 @@
   ],
   "sea-anemone": [
     "File:Entacmaea quadricolor (Bubble tip anemone).jpg",
-    "File:Sea anemone baja california.jpg",
-    "File:Sea anemones at Saundersfoot beach, Pembrokshire, Wales.jpg"
+    "File:Sea anemone baja california.jpg"
   ],
   "sea-slug": [
     "File:Nembrotha kubaryana.jpg",
@@ -262,20 +252,6 @@
   "oyster": [
     "File:Oysters.jpg",
     "File:Pearl oyster.jpg"
-  ],
-  "scallop": [
-    "File:Scallop Shell (52977500225).jpg",
-    "File:Scallop Shell (53095657126).jpg",
-    "File:Scallop - Quinn Dombrowski.jpg"
-  ],
-  "flying-fish": [
-    "File:Exocoetus volitans.jpg",
-    "File:Flying fish from the family Exocoetidae.png"
-  ],
-  "blobfish": [
-    "File:Psychrolutes marcidus.jpg",
-    "File:Two Psychrolutes marcidus.jpg",
-    "File:Blobfish.png"
   ],
   "lionfish": [
     "File:Pterois volitans Manado-e.jpg",
@@ -286,7 +262,6 @@
     "File:Sunfish2.jpg"
   ],
   "sea-cucumber": [
-    "File:Holothuria.jpg",
     "File:Sea cucumbers at North Friskies Pinnacle P5197845.JPG",
     "File:Florida Sea Cucumber Holothuria floridana crop rotate.jpg",
     "File:Actinopyga echinites1.jpg"
@@ -301,35 +276,17 @@
     "File:Altum Angelfish (Pterophyllum altum) (3152823826).jpg",
     "File:Freshwater angelfish biodome.jpg"
   ],
-  "tuna": [
-    "File:Thunnus thynnus.jpg",
-    "File:Thunnus spec 01.jpg"
-  ],
-  "salmon": [
-    "File:Salmo salar.jpg",
-    "File:Oncorhynchus nerka.jpg",
-    "File:Pink salmon FWS.jpg",
-    "File:King salmon by Nick Longrich.jpg"
-  ],
-  "cod": [
-    "File:Gadus morhua.jpg",
-    "File:Atlantic cod.jpg",
-    "File:Pacific cod - cropped.jpg"
-  ],
   "nautilus": [
     "File:Nautilus Palau.JPG",
     "File:Nautilus pompilius.jpg"
   ],
   "parrotfish": [
     "File:Scarus ghobban.jpg",
-    "File:Blue parrotfish in Réunion.jpg",
-    "File:Quoy's parrotfish (Scarus quoyi) (26887272167).jpg",
-    "File:Stoplight Parrotfish Marker32 2010.jpg"
+    "File:Quoy's parrotfish (Scarus quoyi) (26887272167).jpg"
   ],
   "sawfish": [
     "File:Pristis pristis - Georgia Aquarium Jan 2006.jpg",
-    "File:Freshwater Sawfish Aquarium of the Pacific.jpg",
-    "File:Pristis pristis National Aquarium.jpg"
+    "File:Freshwater Sawfish Aquarium of the Pacific.jpg"
   ],
   "coral": [
     "File:Coral Outcrop Flynn Reef.jpg",
@@ -343,14 +300,12 @@
   ],
   "blackbird": [
     "File:Common Blackbird.jpg",
-    "File:Common blackbird (Turdus merula) male, young adult.jpg",
-    "File:Turdus merula - 01.jpg"
+    "File:Common blackbird (Turdus merula) male, young adult.jpg"
   ],
   "sparrow": [
     "File:Passer domesticus male (15).jpg",
     "File:House sparrow male in Prospect Park (53532).jpg",
-    "File:House Sparrow, England - May 09.jpg",
-    "File:House sparrow portrait.jpg"
+    "File:House Sparrow, England - May 09.jpg"
   ],
   "starling": [
     "File:Sturnus vulgaris 2.jpg",
@@ -373,13 +328,11 @@
   ],
   "seagull": [
     "File:Seagull July 2014-2.jpg",
-    "File:Larus argentatus, at Oslo Opera House.jpg",
-    "File:Seagull on a roof 2024-06-29.jpg"
+    "File:Larus argentatus, at Oslo Opera House.jpg"
   ],
   "goose": [
     "File:Greylag goose (Anser anser).jpg",
-    "File:Domestic Goose.jpg",
-    "File:Domestic goose in Dagestan.jpg"
+    "File:Domestic Goose.jpg"
   ],
   "kingfisher": [
     "File:Common kingfisher (Alcedo atthis).jpg",
@@ -407,7 +360,6 @@
   ],
   "emu": [
     "File:Emu 1 - Tidbinbilla.jpg",
-    "File:Emu-wild.jpg",
     "File:Emu walking.JPG"
   ],
   "kiwi": [
@@ -415,11 +367,9 @@
     "File:Apteryx mantelli -Rotorua, North Island, New Zealand-8a.jpg"
   ],
   "pelican": [
-    "File:Pelecanus occidentalis.jpg",
-    "File:Brown pelican (Pelecanus occidentalis).jpg"
+    "File:Pelecanus occidentalis.jpg"
   ],
   "stork": [
-    "File:A stork in Faro 02.jpg",
     "File:Zentbechhofen Störche Nest-20200319-RM-151747.jpg"
   ],
   "vulture": [
@@ -428,8 +378,7 @@
   ],
   "falcon": [
     "File:Peregrine falcon (Australia).JPG",
-    "File:Brown falcon1444.jpg",
-    "File:Amur Falcon (Falco amurensis) male (16794543415).jpg"
+    "File:Brown falcon1444.jpg"
   ],
   "turkey": [
     "File:Wild Turkey.jpg",
@@ -447,12 +396,10 @@
   ],
   "swallow": [
     "File:Landsvale.jpg",
-    "File:Barn swallow in Montezuma (14460).jpg",
-    "File:Swallow August 2013-2.jpg"
+    "File:Barn swallow in Montezuma (14460).jpg"
   ],
   "budgie": [
     "File:Melopsittacus undulatus -Australia-8.jpg",
-    "File:Budgerigar- Mount Hope.jpg",
     "File:Melopsittacus undulatus - Vogelpark Steinen 02.jpg"
   ],
   "cockatoo": [
@@ -461,8 +408,7 @@
   ],
   "albatross": [
     "File:Diomedea exulans in flight - SE Tasmania.jpg",
-    "File:Wandering Albatross- east of the Tasman Peninsula.jpg",
-    "File:Waved Albatross in flight, Española Island 2.jpg"
+    "File:Wandering Albatross- east of the Tasman Peninsula.jpg"
   ],
   "pheasant": [
     "File:Phasianus colchicus 2 tom (Lukasz Lukasik).jpg",
@@ -471,19 +417,15 @@
   ],
   "jay": [
     "File:Garrulus glandarius 1 Luc Viatour.jpg",
-    "File:Garrulus glandarius - Eurasian Jay 01.jpg",
-    "File:Eurasian jay in flight.jpg"
+    "File:Garrulus glandarius - Eurasian Jay 01.jpg"
   ],
   "bullfinch": [
     "File:Bullfinch male.jpg",
-    "File:Bullfinch in Hampshire.jpg",
-    "File:Pyrrhula pyrrhula male on a tree.jpg"
+    "File:Bullfinch in Hampshire.jpg"
   ],
   "canary": [
     "File:Serinus canaria -Parque Rural del Nublo, Gran Canaria, Spain -male-8a.jpg",
-    "File:Atlantic canary (Serinus canaria).jpg",
-    "File:2 canaries (serinus canaria).jpg",
-    "File:Serinus canaria - Canary - Wild.jpg"
+    "File:2 canaries (serinus canaria).jpg"
   ],
   "hawk": [
     "File:Red-tailed hawk (44371).jpg",
@@ -492,14 +434,10 @@
   ],
   "kookaburra": [
     "File:Dacelo novaeguineae waterworks.jpg",
-    "File:Laughing kookaburra dec08 02.jpg",
     "File:Kookaburra Perth.jpg"
   ],
   "crane": [
-    "File:Black necked crane at Hanle.jpg",
-    "File:Grus grus 2 (Bohuš Číčel).jpg",
-    "File:Common crane (Grus grus).jpg",
-    "File:Grus japonensis in snow.jpg"
+    "File:Black necked crane at Hanle.jpg"
   ],
   "chaffinch": [
     "File:Fringilla coelebs chaffinch male edit2.jpg",
