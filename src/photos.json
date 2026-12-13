@@ -417,6 +417,70 @@
       "source": "https://commons.wikimedia.org/wiki/File:Hippocampus_reidi,_pareja.jpg"
     },
     {
+      "file": "dolphin-1.jpg",
+      "object": "dolphin",
+      "title": "Tursiops truncatus 01",
+      "artist": "NASA",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg"
+    },
+    {
+      "file": "dolphin-2.jpg",
+      "object": "dolphin",
+      "title": "Bottlenose Dolphin KSC04pd0178",
+      "artist": "NASA",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg"
+    },
+    {
+      "file": "dolphin-3.jpg",
+      "object": "dolphin",
+      "title": "Common dolphin noaa",
+      "artist": "NOAA NMFS",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_dolphin_noaa.jpg"
+    },
+    {
+      "file": "clownfish-1.jpg",
+      "object": "clownfish",
+      "title": "Clown fish in the Andaman Coral Reef",
+      "artist": "Ritiks",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clown_fish_in_the_Andaman_Coral_Reef.jpg"
+    },
+    {
+      "file": "clownfish-2.jpg",
+      "object": "clownfish",
+      "title": "Amphiprion ocellaris (Clown anemonefish) by Nick Hobgood",
+      "artist": "Nick Hobgood",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_by_Nick_Hobgood.jpg"
+    },
+    {
+      "file": "seal-1.jpg",
+      "object": "seal",
+      "title": "Seehund",
+      "artist": "Marcel Burkhard",
+      "license": "CC BY-SA 2.0 de",
+      "source": "https://commons.wikimedia.org/wiki/File:Seehund.jpg"
+    },
+    {
+      "file": "seal-2.jpg",
+      "object": "seal",
+      "title": "Grey seal animal halichoerus grypus",
+      "artist": "Boyd Amanda, U.S. Fish and Wildlife Service",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Grey_seal_animal_halichoerus_grypus.jpg"
+    },
+    {
+      "file": "lobster-1.jpg",
+      "object": "lobster",
+      "title": "Homarus americanus",
+      "artist": "Sven Kullander",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Homarus_americanus.jpg"
+    },
+    {
       "file": "owl-1.jpg",
       "object": "owl",
       "title": "Eurasian eagle-owl (44088)",
@@ -607,6 +671,78 @@
       "artist": "Jules Verne Times Two",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Indian_peacock_(Pavo_cristatus),_Jardim_Bot%C3%A2nico_Tropical,_Lisbon,_Portugal_(approx._GPS_location)_julesvernex2.jpg"
+    },
+    {
+      "file": "puffin-1.jpg",
+      "object": "puffin",
+      "title": "Puffin (Fratercula arctica)",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Puffin_(Fratercula_arctica).jpg"
+    },
+    {
+      "file": "puffin-2.jpg",
+      "object": "puffin",
+      "title": "Papageitaucher Fratercula arctica",
+      "artist": "Richard Bartz",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Papageitaucher_Fratercula_arctica.jpg"
+    },
+    {
+      "file": "puffin-3.jpg",
+      "object": "puffin",
+      "title": "Atlantic puffin 062",
+      "artist": "OscarV055",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Atlantic_puffin_062.jpg"
+    },
+    {
+      "file": "eagle-1.jpg",
+      "object": "eagle",
+      "title": "Bald Eagle Portrait",
+      "artist": "Saffron Blaze",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bald_Eagle_Portrait.jpg"
+    },
+    {
+      "file": "robin-1.jpg",
+      "object": "robin",
+      "title": "Erithacus rubecula with cocked head",
+      "artist": "Francis C. Franklin",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Erithacus_rubecula_with_cocked_head.jpg"
+    },
+    {
+      "file": "robin-2.jpg",
+      "object": "robin",
+      "title": "European Robin (Erithacus rubecula)",
+      "artist": "Trachemys",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:European_Robin_(Erithacus_rubecula).jpg"
+    },
+    {
+      "file": "robin-3.jpg",
+      "object": "robin",
+      "title": "Erithacus rubecula 1 (Martin Mecnarowski)",
+      "artist": "Martin Mecnarowski (http://www.photomecan.eu/)",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Erithacus_rubecula_1_(Martin_Mecnarowski).jpg"
+    },
+    {
+      "file": "chicken-1.jpg",
+      "object": "chicken",
+      "title": "Female pair",
+      "artist": "Andrei Niemimäki from Turku, Finland",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg"
+    },
+    {
+      "file": "chicken-2.jpg",
+      "object": "chicken",
+      "title": "Male and female chicken sitting together",
+      "artist": "Andrei Niemimäki from Turku, Finland",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg"
     }
   ]
 }
