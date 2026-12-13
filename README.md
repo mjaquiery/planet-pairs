@@ -2,7 +2,9 @@
 
 A gentle card-matching game for toddlers. There are three themes (planets,
 sea creatures and birds), each with a cartoon deck and a photo deck, plus a
-numbers deck. Built to be played full screen on an iPad, and it works
+numbers deck. The sea and bird themes have about 50 creatures each, chosen
+from the ones British children are most likely to know; every game deals a
+random handful of them. Built to be played full screen on an iPad, and it works
 offline once it has loaded.
 
 - Pick **4, 8 or 12** cards, then a deck: planets, sea or birds, as
@@ -11,13 +13,11 @@ offline once it has loaded.
   the tray at the side; a mismatch turns back over.
 - In the photo deck the two cards of a pair are *different* photos of the
   same object, so the match is on the object, not the picture.
-- In the numbers deck each card is a number from 1 to 20, written plainly
-  or as a sum that makes it with numbers from 1 to 20 and one of + − × ÷.
-  Cards match when they come to the same number, so `20` goes with `10×2`.
-  The sums are made up fresh for every game, and the two cards of a pair
-  are always written differently. About 80% of cards are plain numbers,
-  additions and subtractions (20% / 40% / 20%) and 20% are
-  multiplications and divisions (2 : 1).
+- In the numbers deck each pair is a number from 1 to 20 written plainly
+  and a sum that makes it, using numbers from 1 to 20 and one of
+  + − × ÷, so `20` goes with `10×2`. The sums are made up fresh for every
+  game. Additions, subtractions, multiplications and divisions come up
+  roughly 6 : 3 : 1 : 1.
 - When every pair is found they dance, then you can play again or go home.
 
 Grown-up details:
@@ -52,17 +52,19 @@ every built file for offline play.
 The photo decks come from Wikimedia Commons (planets mostly NASA, public
 domain; animals a mix of public domain and Creative Commons).
 `scripts/photo-sources.json` lists the Commons files for each object;
-`npm run fetch-photos` downloads them into `public/photos/` and writes the
-attribution into `src/photos.json`, which the in-app credits screen (ⓘ)
-shows. Only public-domain and Creative Commons files are accepted. Every
-object needs at least two photos.
+`npm run fetch-photos` downloads them into `public/photos/` (reusing
+photos it already has) and writes the attribution into `src/photos.json`, which the in-app credits screen (ⓘ)
+shows. Only public-domain and Creative Commons files are accepted. An
+object needs at least two photos to be in a photo deck, so a few creatures
+(such as the dodo) are in the cartoon deck only, where Commons has no
+photos suitable for small children.
 
 The **Fetch photos** workflow runs the same script on GitHub whenever the
 source list changes on a branch and commits the result back.
 
 ### Cartoons
 
-The cartoon artwork (`src/cartoons.ts`) is original SVG drawn for this
+The cartoon artwork (`src/cartoons.ts` and `src/drawings/`) is original SVG drawn for this
 project and is covered by the MIT licence with the rest of the code.
 
 ## Deployment

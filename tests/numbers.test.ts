@@ -3,11 +3,12 @@ import {
   evaluate,
   expressionPair,
   expressionsFor,
-  KIND_WEIGHTS,
   kindOf,
+  OPERATOR_WEIGHTS,
   OPERATORS,
   pickExpression,
   type Kind,
+  type Operator,
 } from '../src/numbers';
 
 function seeded(seed = 1) {
@@ -42,36 +43,40 @@ describe('expressionsFor', () => {
 });
 
 describe('picking', () => {
-  it('uses every operator and plain numerals', () => {
+  it('uses every operator', () => {
     const rng = seeded(5);
     const seen = new Set<Kind>();
     for (let i = 0; i < 500; i++) seen.add(kindOf(pickExpression(6, rng)));
-    expect(seen).toEqual(new Set([...OPERATORS, 'numeral']));
+    expect(seen).toEqual(new Set(OPERATORS));
   });
 
-  it('is 80% numerals, + and −, 20% × and ÷, with + : − and × : ÷ at 2 : 1', () => {
-    const total = Object.values(KIND_WEIGHTS).reduce((a, b) => a + b, 0);
-    const share = (k: Kind) => KIND_WEIGHTS[k] / total;
-    expect(share('numeral') + share('+') + share('−')).toBeCloseTo(0.8);
-    expect(share('×') + share('÷')).toBeCloseTo(0.2);
-    expect(share('+') / share('−')).toBeCloseTo(2);
-    expect(share('×') / share('÷')).toBeCloseTo(2);
+  it('weights + : − : × : ÷ as 6 : 3 : 1 : 1', () => {
+    expect(OPERATOR_WEIGHTS).toEqual({ '+': 6, '−': 3, '×': 1, '÷': 1 });
+    const total = Object.values(OPERATOR_WEIGHTS).reduce((a, b) => a + b, 0);
 
     // 12 can be written every way, so picks should follow the weights.
     const rng = seeded(11);
-    const counts: Record<Kind, number> = { numeral: 0, '+': 0, '−': 0, '×': 0, '÷': 0 };
+    const counts: Record<Operator, number> = { '+': 0, '−': 0, '×': 0, '÷': 0 };
     const draws = 30_000;
-    for (let i = 0; i < draws; i++) counts[kindOf(pickExpression(12, rng))]++;
-    for (const k of Object.keys(counts) as Kind[]) expect(counts[k] / draws).toBeCloseTo(share(k), 1);
+    for (let i = 0; i < draws; i++) counts[kindOf(pickExpression(12, rng)) as Operator]++;
+    for (const op of OPERATORS) expect(counts[op] / draws).toBeCloseTo(OPERATOR_WEIGHTS[op] / total, 1);
   });
 
-  it('never gives a pair the same card twice', () => {
+  it('skips operators that cannot make the number', () => {
+    const rng = seeded(3);
+    for (let i = 0; i < 500; i++) {
+      expect(kindOf(pickExpression(20, rng))).not.toBe('−');
+      expect(kindOf(pickExpression(1, rng))).not.toBe('+');
+    }
+  });
+
+  it('pairs the plain number with a sum that makes it', () => {
     const rng = seeded(9);
     for (let i = 0; i < 2000; i++) {
       const n = (i % 20) + 1;
       const [a, b] = expressionPair(n, rng);
-      expect(a).not.toBe(b);
-      expect(evaluate(a)).toBe(n);
+      expect(a).toBe(String(n));
+      expect(kindOf(b)).not.toBe('numeral');
       expect(evaluate(b)).toBe(n);
     }
   });
