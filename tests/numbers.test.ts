@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { evaluate, expressionPair, expressionsFor, OPERATORS, pickExpression } from '../src/numbers';
+import {
+  evaluate,
+  expressionPair,
+  expressionsFor,
+  KIND_WEIGHTS,
+  kindOf,
+  OPERATORS,
+  pickExpression,
+  type Kind,
+} from '../src/numbers';
 
 function seeded(seed = 1) {
   return () => {
@@ -35,12 +44,25 @@ describe('expressionsFor', () => {
 describe('picking', () => {
   it('uses every operator and plain numerals', () => {
     const rng = seeded(5);
-    const seen = new Set<string>();
-    for (let i = 0; i < 500; i++) {
-      const expr = pickExpression(6, rng);
-      seen.add(OPERATORS.find((op) => expr.includes(op)) ?? 'numeral');
-    }
+    const seen = new Set<Kind>();
+    for (let i = 0; i < 500; i++) seen.add(kindOf(pickExpression(6, rng)));
     expect(seen).toEqual(new Set([...OPERATORS, 'numeral']));
+  });
+
+  it('is 80% numerals, + and −, 20% × and ÷, with + : − and × : ÷ at 2 : 1', () => {
+    const total = Object.values(KIND_WEIGHTS).reduce((a, b) => a + b, 0);
+    const share = (k: Kind) => KIND_WEIGHTS[k] / total;
+    expect(share('numeral') + share('+') + share('−')).toBeCloseTo(0.8);
+    expect(share('×') + share('÷')).toBeCloseTo(0.2);
+    expect(share('+') / share('−')).toBeCloseTo(2);
+    expect(share('×') / share('÷')).toBeCloseTo(2);
+
+    // 12 can be written every way, so picks should follow the weights.
+    const rng = seeded(11);
+    const counts: Record<Kind, number> = { numeral: 0, '+': 0, '−': 0, '×': 0, '÷': 0 };
+    const draws = 30_000;
+    for (let i = 0; i < draws; i++) counts[kindOf(pickExpression(12, rng))]++;
+    for (const k of Object.keys(counts) as Kind[]) expect(counts[k] / draws).toBeCloseTo(share(k), 1);
   });
 
   it('never gives a pair the same card twice', () => {

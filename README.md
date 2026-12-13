@@ -15,7 +15,9 @@ offline once it has loaded.
   or as a sum that makes it with numbers from 1 to 20 and one of + − × ÷.
   Cards match when they come to the same number, so `20` goes with `10×2`.
   The sums are made up fresh for every game, and the two cards of a pair
-  are always written differently.
+  are always written differently. About 80% of cards are plain numbers,
+  additions and subtractions (20% / 40% / 20%) and 20% are
+  multiplications and divisions (2 : 1).
 - When every pair is found they dance, then you can play again or go home.
 
 Grown-up details:

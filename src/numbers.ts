@@ -24,18 +24,42 @@ export function expressionsFor(n: number): Record<Operator, string[]> {
   return out;
 }
 
+export type Kind = 'numeral' | Operator;
+
 /**
- * A random way of writing n: the plain numeral or one of its sums. Each
- * kind (numeral, +, −, ×, ÷) is equally likely when it has anything left
- * once `exclude` is removed, so cards aren't mostly additions.
+ * How often each kind of card comes up: 80% plain numbers, additions and
+ * subtractions, 20% multiplications and divisions, with twice as many
+ * additions as subtractions and multiplications as divisions. Numerals
+ * are as common as subtractions.
+ */
+export const KIND_WEIGHTS: Record<Kind, number> = {
+  numeral: 20,
+  '+': 40,
+  '−': 20,
+  '×': 40 / 3,
+  '÷': 20 / 3,
+};
+
+/**
+ * A random way of writing n: the plain numeral or one of its sums, with
+ * the kind chosen by `KIND_WEIGHTS`. A kind with nothing left for n once
+ * `exclude` is removed (20 has no subtraction) is skipped and the others
+ * keep their proportions.
  */
 export function pickExpression(n: number, rng: () => number, exclude: readonly string[] = []): string {
-  const groups = [[String(n)], ...Object.values(expressionsFor(n))]
-    .map((g) => g.filter((e) => !exclude.includes(e)))
-    .filter((g) => g.length > 0);
+  const byKind: Record<Kind, string[]> = { numeral: [String(n)], ...expressionsFor(n) };
+  const groups = (Object.keys(byKind) as Kind[])
+    .map((kind) => ({ weight: KIND_WEIGHTS[kind], items: byKind[kind].filter((e) => !exclude.includes(e)) }))
+    .filter((g) => g.items.length > 0);
   if (!groups.length) throw new Error(`No way left to write ${n}`);
-  const group = groups[Math.floor(rng() * groups.length)];
-  return group[Math.floor(rng() * group.length)];
+  let r = rng() * groups.reduce((sum, g) => sum + g.weight, 0);
+  const group = groups.find((g) => (r -= g.weight) < 0) ?? groups[groups.length - 1];
+  return group.items[Math.floor(rng() * group.items.length)];
+}
+
+/** What kind of card an expression is. */
+export function kindOf(expr: string): Kind {
+  return OPERATORS.find((op) => expr.includes(op)) ?? 'numeral';
 }
 
 /** Two different ways of writing n, for a matching pair. */
