@@ -1,39 +1,19 @@
 import { numberSvg } from './numbers';
 import type { ObjectId, PictureId } from './objects';
+import { ball, cheek, eye, ring, shine, smile, type Drawing } from './cartoon-parts';
+import { SEA_A } from './drawings/sea-a';
+import { SEA_B } from './drawings/sea-b';
+import { BIRDS_A } from './drawings/birds-a';
+import { BIRDS_B } from './drawings/birds-b';
 
 /**
  * Original cartoon artwork for each object, drawn for this project
  * (MIT licensed with the rest of the code). Each drawing uses a 200×200
  * viewBox; `u` makes gradient/clip ids unique per copy on the page.
+ * The newer sea and bird drawings live in `drawings/`.
  */
-type Drawing = (u: string) => string;
 
-const ball = (u: string, inner: string, outer: string) => `
-  <radialGradient id="g${u}" cx="38%" cy="34%" r="70%">
-    <stop offset="0" stop-color="${inner}"/>
-    <stop offset="1" stop-color="${outer}"/>
-  </radialGradient>`;
-
-const shine = `<ellipse cx="72" cy="66" rx="20" ry="12" fill="#fff" opacity=".35" transform="rotate(-35 72 66)"/>`;
-
-
-const eye = (x: number, y: number, r = 7) =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="#222"/><circle cx="${x + r * 0.35}" cy="${y - r * 0.35}" r="${r * 0.38}" fill="#fff"/>`;
-
-const smile = (x: number, y: number, w = 9) =>
-  `<path d="M${x - w} ${y} Q${x} ${y + w * 0.9} ${x + w} ${y}" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-
-const cheek = (x: number, y: number) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="4.5" fill="#ff6f91" opacity=".45"/>`;
-
-/** Points of a polygon spaced round a centre, alternating radii (for stars and fans). */
-const ring = (n: number, cx: number, cy: number, radii: number[], start = -90) =>
-  Array.from({ length: n }, (_, i) => {
-    const a = ((start + (360 / n) * i) * Math.PI) / 180;
-    const r = radii[i % radii.length];
-    return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
-  }).join(' ');
-
-const drawings: Record<PictureId, Drawing> = {
+const BASE: Partial<Record<PictureId, Drawing>> = {
   sun: (u) => `
     <defs>${ball(u, '#fff59a', '#ffb300')}</defs>
     <g class="spin" style="transform-origin:100px 100px">
@@ -432,10 +412,14 @@ const drawings: Record<PictureId, Drawing> = {
     ${eye(140, 64, 6)}${cheek(138, 84)}`,
 };
 
+/** Every drawing by object id; tests check each picture object has one. */
+export const DRAWINGS: Partial<Record<PictureId, Drawing>> = { ...BASE, ...SEA_A, ...SEA_B, ...BIRDS_A, ...BIRDS_B };
+
 let counter = 0;
 
 export function cartoonSvg(id: ObjectId): string {
-  if (!(id in drawings)) return numberSvg(id);
+  const draw = DRAWINGS[id as PictureId];
+  if (!draw) return numberSvg(id);
   const u = `${id}${counter++}`;
-  return `<svg class="cartoon" viewBox="0 0 200 200" aria-hidden="true">${drawings[id as PictureId](u)}</svg>`;
+  return `<svg class="cartoon" viewBox="0 0 200 200" aria-hidden="true">${draw(u)}</svg>`;
 }
