@@ -743,6 +743,30 @@
       "artist": "Andrei Niemimäki from Turku, Finland",
       "license": "CC BY-SA 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg"
+    },
+    {
+      "file": "chicken-2.jpg",
+      "object": "chicken",
+      "title": "Gallus gallus domesticus - Vogelpark Steinen 03",
+      "artist": "H. Zell",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gallus_gallus_domesticus_-_Vogelpark_Steinen_03.jpg"
+    },
+    {
+      "file": "chicken-3.jpg",
+      "object": "chicken",
+      "title": "Chicken February 2009-1",
+      "artist": "Alvesgaspar",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_February_2009-1.jpg"
+    },
+    {
+      "file": "chicken-4.jpg",
+      "object": "chicken",
+      "title": "Gallus gallus domesticus, Hahn",
+      "artist": "Böhringer friedrich",
+      "license": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Gallus_gallus_domesticus,_Hahn.JPG"
     }
   ]
 }
