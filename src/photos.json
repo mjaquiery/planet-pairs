@@ -481,6 +481,30 @@
       "source": "https://commons.wikimedia.org/wiki/File:Homarus_americanus.jpg"
     },
     {
+      "file": "lobster-2.jpg",
+      "object": "lobster",
+      "title": "Lobster - Maine",
+      "artist": "Richard Ricciardi",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lobster_-_Maine.jpg"
+    },
+    {
+      "file": "lobster-3.jpg",
+      "object": "lobster",
+      "title": "Canadian Lobster",
+      "artist": "Ralbahitha",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Canadian_Lobster.jpg"
+    },
+    {
+      "file": "lobster-4.jpg",
+      "object": "lobster",
+      "title": "Lobster in research tank",
+      "artist": "Filippo antinori1223",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lobster_in_research_tank.jpg"
+    },
+    {
       "file": "owl-1.jpg",
       "object": "owl",
       "title": "Eurasian eagle-owl (44088)",
@@ -703,6 +727,30 @@
       "artist": "Saffron Blaze",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Bald_Eagle_Portrait.jpg"
+    },
+    {
+      "file": "eagle-2.jpg",
+      "object": "eagle",
+      "title": "Bald Eagle Head sq",
+      "artist": "Martin Falbisoner",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bald_Eagle_Head_sq.jpg"
+    },
+    {
+      "file": "eagle-3.jpg",
+      "object": "eagle",
+      "title": "African fish eagle (Haliaeetus vocifer) Ethiopia",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:African_fish_eagle_(Haliaeetus_vocifer)_Ethiopia.jpg"
+    },
+    {
+      "file": "eagle-4.jpg",
+      "object": "eagle",
+      "title": "White tailed eagle raftsund square crop",
+      "artist": "Christoph Müller (http://www.christophmueller.org)",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:White_tailed_eagle_raftsund_square_crop.jpg"
     },
     {
       "file": "robin-1.jpg",
