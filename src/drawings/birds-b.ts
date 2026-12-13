@@ -50,7 +50,7 @@ export const BIRDS_B: Partial<Record<PictureId, Drawing>> = {
   },
 
   turkey: () => `
-    ${fan(9, 100, 124, -64, 64, () => `<ellipse cx="100" cy="68" rx="15" ry="48" fill="#ffe0b2"/>`)}
+    ${fan(9, 100, 124, -64, 64, () => `<ellipse cx="100" cy="68" rx="15" ry="48" fill="#d4a373"/>`)}
     ${fan(9, 100, 124, -64, 64, () => `<ellipse cx="100" cy="74" rx="14" ry="42" fill="#3e2723"/>`)}
     ${fan(9, 100, 124, -64, 64, (i) => `<ellipse cx="100" cy="80" rx="13" ry="36" fill="${i % 2 ? '#8d6e63' : '#a1887f'}"/>`)}
     <path d="M88 156 v24 m-8 4 l8 -4 l8 4 M112 156 v24 m-8 4 l8 -4 l8 4" stroke="#ef9a9a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>

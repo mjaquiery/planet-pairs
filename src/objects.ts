@@ -1,13 +1,22 @@
 /** Each theme is a set of objects with its own cartoon and photo decks. */
 export const THEME_OBJECTS = {
   space: ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'],
-  sea: ['whale', 'octopus', 'shark', 'turtle', 'jellyfish', 'crab', 'starfish', 'seahorse', 'dolphin', 'clownfish', 'seal', 'lobster',
-    'orca', 'narwhal', 'beluga', 'walrus', 'sea-lion', 'sea-otter', 'manatee', 'squid', 'cuttlefish', 'stingray', 'manta-ray', 'pufferfish', 'swordfish', 'hammerhead', 'whale-shark', 'eel', 'sea-urchin', 'prawn', 'hermit-crab',
-    'sea-anemone', 'sea-slug', 'oyster', 'scallop', 'anglerfish', 'flying-fish', 'blobfish', 'lionfish', 'sunfish', 'sea-cucumber', 'blue-tang', 'angelfish', 'tuna', 'salmon', 'cod', 'nautilus', 'parrotfish', 'sawfish', 'coral',
+  sea: [
+    'whale', 'octopus', 'shark', 'turtle', 'jellyfish', 'crab', 'starfish', 'seahorse', 'dolphin',
+    'clownfish', 'seal', 'lobster', 'orca', 'narwhal', 'beluga', 'walrus', 'sea-lion', 'sea-otter',
+    'manatee', 'squid', 'cuttlefish', 'stingray', 'manta-ray', 'pufferfish', 'swordfish',
+    'hammerhead', 'whale-shark', 'eel', 'sea-urchin', 'prawn', 'hermit-crab', 'sea-anemone',
+    'sea-slug', 'oyster', 'scallop', 'anglerfish', 'flying-fish', 'blobfish', 'lionfish', 'sunfish',
+    'sea-cucumber', 'blue-tang', 'angelfish', 'tuna', 'salmon', 'cod', 'nautilus', 'parrotfish',
+    'sawfish', 'coral',
   ],
-  birds: ['owl', 'penguin', 'flamingo', 'parrot', 'duck', 'swan', 'toucan', 'peacock', 'puffin', 'eagle', 'robin', 'chicken',
-    'blue-tit', 'blackbird', 'sparrow', 'starling', 'magpie', 'crow', 'pigeon', 'seagull', 'goose', 'kingfisher', 'woodpecker', 'heron', 'hummingbird', 'ostrich', 'emu', 'kiwi', 'pelican', 'stork', 'vulture',
-    'falcon', 'turkey', 'wren', 'goldfinch', 'swallow', 'cuckoo', 'budgie', 'cockatoo', 'albatross', 'pheasant', 'jay', 'bullfinch', 'canary', 'hawk', 'kookaburra', 'crane', 'chaffinch', 'dodo', 'raven',
+  birds: [
+    'owl', 'penguin', 'flamingo', 'parrot', 'duck', 'swan', 'toucan', 'peacock', 'puffin', 'eagle',
+    'robin', 'chicken', 'blue-tit', 'blackbird', 'sparrow', 'starling', 'magpie', 'crow', 'pigeon',
+    'seagull', 'goose', 'kingfisher', 'woodpecker', 'heron', 'hummingbird', 'ostrich', 'emu',
+    'kiwi', 'pelican', 'stork', 'vulture', 'falcon', 'turkey', 'wren', 'goldfinch', 'swallow',
+    'cuckoo', 'budgie', 'cockatoo', 'albatross', 'pheasant', 'jay', 'bullfinch', 'canary', 'hawk',
+    'kookaburra', 'crane', 'chaffinch', 'dodo', 'raven',
   ],
   numbers: [
     '1', '2', '3', '4', '5', '6', '7', '8', '9', '10',

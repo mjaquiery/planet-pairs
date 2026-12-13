@@ -2,7 +2,9 @@
 
 A gentle card-matching game for toddlers. There are three themes (planets,
 sea creatures and birds), each with a cartoon deck and a photo deck, plus a
-numbers deck. Built to be played full screen on an iPad, and it works
+numbers deck. The sea and bird themes have about 50 creatures each, chosen
+from the ones British children are most likely to know; every game deals a
+random handful of them. Built to be played full screen on an iPad, and it works
 offline once it has loaded.
 
 - Pick **4, 8 or 12** cards, then a deck: planets, sea or birds, as
@@ -52,15 +54,16 @@ domain; animals a mix of public domain and Creative Commons).
 `scripts/photo-sources.json` lists the Commons files for each object;
 `npm run fetch-photos` downloads them into `public/photos/` and writes the
 attribution into `src/photos.json`, which the in-app credits screen (ⓘ)
-shows. Only public-domain and Creative Commons files are accepted. Every
-object needs at least two photos.
+shows. Only public-domain and Creative Commons files are accepted. An
+object needs at least two photos to be in a photo deck; a few (lobster,
+cuckoo, dodo) are cartoon-only because Commons has no suitable photos.
 
 The **Fetch photos** workflow runs the same script on GitHub whenever the
 source list changes on a branch and commits the result back.
 
 ### Cartoons
 
-The cartoon artwork (`src/cartoons.ts`) is original SVG drawn for this
+The cartoon artwork (`src/cartoons.ts` and `src/drawings/`) is original SVG drawn for this
 project and is covered by the MIT licence with the rest of the code.
 
 ## Deployment
