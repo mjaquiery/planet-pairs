@@ -3,10 +3,17 @@ export const THEME_OBJECTS = {
   space: ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'],
   sea: ['whale', 'octopus', 'shark', 'turtle', 'jellyfish', 'crab', 'starfish', 'seahorse'],
   birds: ['owl', 'penguin', 'flamingo', 'parrot', 'duck', 'swan', 'toucan', 'peacock'],
+  numbers: [
+    '1', '2', '3', '4', '5', '6', '7', '8', '9', '10',
+    '11', '12', '13', '14', '15', '16', '17', '18', '19', '20',
+  ],
 } as const;
 
 export type ThemeId = keyof typeof THEME_OBJECTS;
 export type ObjectId = (typeof THEME_OBJECTS)[ThemeId][number];
+export type NumberId = (typeof THEME_OBJECTS)['numbers'][number];
+/** Objects with a picture (a cartoon and maybe photos), i.e. not numbers. */
+export type PictureId = Exclude<ObjectId, NumberId>;
 
 export const THEME_IDS = Object.keys(THEME_OBJECTS) as ThemeId[];
 export const OBJECT_IDS = Object.values(THEME_OBJECTS).flat() as ObjectId[];
@@ -15,6 +22,7 @@ export const THEMES: Record<ThemeId, { name: string; sample: ObjectId }> = {
   space: { name: 'Planets', sample: 'saturn' },
   sea: { name: 'Sea', sample: 'turtle' },
   birds: { name: 'Birds', sample: 'owl' },
+  numbers: { name: 'Numbers', sample: '7' },
 };
 
 export interface SpaceObject {
@@ -26,7 +34,14 @@ export interface SpaceObject {
 
 const obj = (id: ObjectId, name: string, colour: string): SpaceObject => ({ id, name, colour });
 
+const NUMBER_COLOURS = ['#ffe9a8', '#cdeffd', '#ffd6e0', '#d8f3d0', '#e6dbff', '#ffe0cc', '#d0f5ee'];
+
+const NUMBERS = Object.fromEntries(
+  THEME_OBJECTS.numbers.map((id, i) => [id, obj(id, id, NUMBER_COLOURS[i % NUMBER_COLOURS.length])]),
+) as Record<NumberId, SpaceObject>;
+
 export const OBJECTS: Record<ObjectId, SpaceObject> = {
+  ...NUMBERS,
   sun: obj('sun', 'The Sun', '#ffe9a8'),
   mercury: obj('mercury', 'Mercury', '#e6dcd2'),
   venus: obj('venus', 'Venus', '#fff1c9'),

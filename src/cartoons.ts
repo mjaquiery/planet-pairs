@@ -1,4 +1,5 @@
-import type { ObjectId } from './objects';
+import { numberSvg } from './numbers';
+import type { ObjectId, PictureId } from './objects';
 
 /**
  * Original cartoon artwork for each object, drawn for this project
@@ -32,7 +33,7 @@ const ring = (n: number, cx: number, cy: number, radii: number[], start = -90) =
     return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
   }).join(' ');
 
-const drawings: Record<ObjectId, Drawing> = {
+const drawings: Record<PictureId, Drawing> = {
   sun: (u) => `
     <defs>${ball(u, '#fff59a', '#ffb300')}</defs>
     <g class="spin" style="transform-origin:100px 100px">
@@ -340,6 +341,7 @@ const drawings: Record<ObjectId, Drawing> = {
 let counter = 0;
 
 export function cartoonSvg(id: ObjectId): string {
+  if (!(id in drawings)) return numberSvg(id);
   const u = `${id}${counter++}`;
-  return `<svg class="cartoon" viewBox="0 0 200 200" aria-hidden="true">${drawings[id](u)}</svg>`;
+  return `<svg class="cartoon" viewBox="0 0 200 200" aria-hidden="true">${drawings[id as PictureId](u)}</svg>`;
 }

@@ -9,6 +9,7 @@ import {
   isWon,
   restoreGame,
   settle,
+  themeModes,
   type Card,
   type DeckMode,
   type GameSize,
@@ -16,6 +17,7 @@ import {
 } from './game';
 import { ICONS } from './icons';
 import { fitGrid } from './layout';
+import { numberSvg } from './numbers';
 import { OBJECTS, THEME_IDS, THEME_OBJECTS, THEMES, type ObjectId, type ThemeId } from './objects';
 import { PHOTO_LIBRARY, PHOTOS, photoUrl } from './photos';
 import { Sound } from './sound';
@@ -166,9 +168,12 @@ export class App {
     const el = h('div', { class: 'menu' }, this.header(() => this.showSizeMenu()));
     el.append(h('div', { class: 'menu-spacer' }));
     const choices = h('div', { class: 'choices decks' });
-    // Cartoons on the top row, photos below, one column per theme.
-    for (const mode of ['cartoon', 'photo'] as const) {
-      for (const theme of THEME_IDS) choices.append(this.deckButton(size, theme, mode));
+    // Cartoons on the top row, photos below, one column per picture theme;
+    // the numbers deck has a column of its own at the end.
+    for (const mode of ['cartoon', 'photo', 'sums'] as const) {
+      for (const theme of THEME_IDS) {
+        if (themeModes(theme).includes(mode)) choices.append(this.deckButton(size, theme, mode));
+      }
     }
     el.append(choices);
     this.show(el);
@@ -177,13 +182,16 @@ export class App {
   private deckButton(size: GameSize, theme: ThemeId, mode: DeckMode): HTMLElement {
     const { name, sample } = THEMES[theme];
     const ok = canPlay(theme, mode, size, PHOTO_LIBRARY);
+    const kind = { cartoon: ' cartoons', photo: ' photos', sums: '' }[mode];
     const btn = h('button', {
-      class: `choice mode${ok ? '' : ' disabled'}`,
-      'aria-label': `${name} ${mode === 'photo' ? 'photos' : 'cartoons'}`,
+      class: `choice mode mode-${mode}${ok ? '' : ' disabled'}`,
+      'aria-label': `${name}${kind}`,
       'aria-disabled': !ok,
     });
     let pic: string;
-    if (mode === 'cartoon') {
+    if (mode === 'sums') {
+      pic = `<span class="mode-pic" style="background:${OBJECTS[sample].colour}">${numberSvg('3+4')}</span>`;
+    } else if (mode === 'cartoon') {
       pic = `<span class="mode-pic" style="background:${OBJECTS[sample].colour}">${cartoonSvg(sample)}</span>`;
     } else {
       const file =
@@ -337,9 +345,17 @@ class GameView {
     return btn;
   }
 
-  private faceEl(card: Pick<Card, 'objectId' | 'image'>): HTMLElement {
+  /** A card's face; `inTray` adds the answer under a sum once it's matched. */
+  private faceEl(card: Pick<Card, 'objectId' | 'image'>, inTray = false): HTMLElement {
     const obj = OBJECTS[card.objectId];
     const face = h('div', { class: 'face front' });
+    if (this.game.mode === 'sums') {
+      face.classList.add('sums');
+      face.style.background = obj.colour;
+      face.innerHTML = numberSvg(card.image);
+      if (inTray && card.image !== card.objectId) face.append(h('span', { class: 'label' }, `= ${obj.name}`));
+      return face;
+    }
     if (this.game.mode === 'photo') {
       face.classList.add('photo');
       // Planets sit on black space; animal photos look better filling the card.
@@ -370,7 +386,7 @@ class GameView {
   private stackEl(objectId: ObjectId): HTMLElement {
     const stack = h('div', { class: 'stack', 'data-object': objectId });
     for (const card of cardsForObject(this.game, objectId)) {
-      stack.append(h('div', { class: 'stack-card' }, this.faceEl(card)));
+      stack.append(h('div', { class: 'stack-card' }, this.faceEl(card, true)));
     }
     return stack;
   }
@@ -379,7 +395,8 @@ class GameView {
     const el = this.cardEls.get(card.id)!;
     el.classList.remove('down', 'up', 'matched');
     el.classList.add(card.state);
-    el.setAttribute('aria-label', card.state === 'down' ? 'Card' : OBJECTS[card.objectId].name);
+    const name = this.game.mode === 'sums' ? card.image : OBJECTS[card.objectId].name;
+    el.setAttribute('aria-label', card.state === 'down' ? 'Card' : name);
   }
 
   private async tapCard(id: string): Promise<void> {

@@ -1,15 +1,21 @@
 # Planet Pairs
 
 A gentle card-matching game for toddlers. There are three themes (planets,
-sea creatures and birds), each with a cartoon deck and a photo deck. Built to be played full screen on an iPad, and it works
+sea creatures and birds), each with a cartoon deck and a photo deck, plus a
+numbers deck. Built to be played full screen on an iPad, and it works
 offline once it has loaded.
 
 - Pick **4, 8 or 12** cards, then a deck: planets, sea or birds, as
-  **cartoons** (top row) or **photos** (bottom row).
+  **cartoons** (top row) or **photos** (bottom row), or **numbers**.
 - Tap a card to turn it over, then tap another. A matching pair flies to
   the tray at the side; a mismatch turns back over.
 - In the photo deck the two cards of a pair are *different* photos of the
   same object, so the match is on the object, not the picture.
+- In the numbers deck each card is a number from 1 to 20, written plainly
+  or as a sum that makes it with numbers from 1 to 20 and one of + − × ÷.
+  Cards match when they come to the same number, so `20` goes with `10×2`.
+  The sums are made up fresh for every game, and the two cards of a pair
+  are always written differently.
 - When every pair is found they dance, then you can play again or go home.
 
 Grown-up details:
