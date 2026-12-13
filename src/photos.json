@@ -1073,6 +1073,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Moray_eel.jpg"
     },
     {
+      "file": "eel-2.jpg",
+      "object": "eel",
+      "title": "Anguilla anguilla France 1",
+      "artist": "mr_capgras",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Anguilla_anguilla_France_1.jpg"
+    },
+    {
+      "file": "eel-3.jpg",
+      "object": "eel",
+      "title": "Anguilla anguilla head",
+      "artist": "jujurenoult",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Anguilla_anguilla_head.jpg"
+    },
+    {
       "file": "sea-urchin-1.jpg",
       "object": "sea-urchin",
       "title": "Strongylocentrotus purpuratus",
@@ -1681,12 +1697,52 @@
       "source": "https://commons.wikimedia.org/wiki/File:Pelecanus_occidentalis.jpg"
     },
     {
+      "file": "pelican-2.jpg",
+      "object": "pelican",
+      "title": "Pelecanus occidentalis at Bodega Harbor",
+      "artist": "Frank Schulenburg",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pelecanus_occidentalis_at_Bodega_Harbor.jpg"
+    },
+    {
+      "file": "pelican-3.jpg",
+      "object": "pelican",
+      "title": "Australian Pelican Kioloa",
+      "artist": "Toby Hudson",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Australian_Pelican_Kioloa.jpg"
+    },
+    {
+      "file": "pelican-4.jpg",
+      "object": "pelican",
+      "title": "Great white pelican (Pelecanus onocrotalus) head",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Great_white_pelican_(Pelecanus_onocrotalus)_head.jpg"
+    },
+    {
       "file": "stork-1.jpg",
       "object": "stork",
       "title": "Zentbechhofen Störche Nest-20200319-RM-151747",
       "artist": "Ermell",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Zentbechhofen_St%C3%B6rche_Nest-20200319-RM-151747.jpg"
+    },
+    {
+      "file": "stork-2.jpg",
+      "object": "stork",
+      "title": "Vola Storks 02",
+      "artist": "Scotch Mist",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Vola_Storks_02.jpg"
+    },
+    {
+      "file": "stork-3.jpg",
+      "object": "stork",
+      "title": "Vola Storks 04",
+      "artist": "Scotch Mist",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Vola_Storks_04.jpg"
     },
     {
       "file": "vulture-1.jpg",
@@ -1959,14 +2015,6 @@
       "artist": "Shea Walsh",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Kookaburra_Perth.jpg"
-    },
-    {
-      "file": "crane-1.jpg",
-      "object": "crane",
-      "title": "Black necked crane at Hanle",
-      "artist": "Sumeetmoghe",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Black_necked_crane_at_Hanle.jpg"
     },
     {
       "file": "chaffinch-1.jpg",
