@@ -53,6 +53,10 @@ every built file for offline play.
 The photo decks come from Wikimedia Commons (space mostly NASA and ESA;
 animals a mix of public domain and Creative Commons).
 `scripts/photo-sources.json` lists the Commons files for each object;
+an object listed with fewer than two files is topped up from its search
+in `scripts/photo-search.json` (skipping anything in
+`scripts/photo-rejects.json`), and the picks are written back to the
+source list for review;
 `npm run fetch-photos` downloads them into `public/photos/` (reusing
 photos it already has) and writes the attribution into `src/photos.json`, which the in-app credits screen (ⓘ)
 shows. Only public-domain and Creative Commons files are accepted. An

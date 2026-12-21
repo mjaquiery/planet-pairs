@@ -5,6 +5,11 @@
 // thumbnail of each into public/photos/ and writes src/photos.json with
 // the attribution shown on the in-app credits screen.
 //
+// An object with fewer than AUTO_FILL photos listed and a search in
+// scripts/photo-search.json is topped up from that Commons search, skipping
+// any file in scripts/photo-rejects.json; the files it picks are written
+// back into photo-sources.json so they can be reviewed (and rejected).
+//
 // Usage: npm run fetch-photos   (needs access to commons.wikimedia.org)
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
@@ -12,9 +17,13 @@ const API = 'https://commons.wikimedia.org/w/api.php';
 const UA = 'PlanetPairs/1.0 (https://github.com/mjaquiery/planet-pairs; toddler matching game)';
 const WIDTH = 640;
 const MIN_PER_OBJECT = 2;
+const AUTO_FILL = 2;
 const OK_LICENSE = /^(public domain|pd\b|cc0|cc[ -]by)/i;
 
 const sources = JSON.parse(readFileSync('scripts/photo-sources.json', 'utf8'));
+const searches = JSON.parse(readFileSync('scripts/photo-search.json', 'utf8'));
+const rejects = new Set(JSON.parse(readFileSync('scripts/photo-rejects.json', 'utf8')));
+for (const object of Object.keys(searches)) sources[object] ??= [];
 mkdirSync('public/photos', { recursive: true });
 
 const stripHtml = (s = '') =>
@@ -41,15 +50,15 @@ async function api(params) {
   return res.json();
 }
 
-async function suggest(name) {
+async function suggest(name, limit = 12) {
   const r = await api({
     action: 'query',
     list: 'search',
     srnamespace: '6',
-    srlimit: '12',
-    srsearch: `${name.replace(/-/g, ' ')} filetype:bitmap`,
+    srlimit: String(limit),
+    srsearch: `${searches[name] ?? name.replace(/-/g, ' ')} filetype:bitmap`,
   });
-  return r.query.search.map((s) => s.title);
+  return (r.query?.search ?? []).map((s) => s.title);
 }
 
 // Photos from the previous run, by Commons page, so unchanged ones are
@@ -64,7 +73,24 @@ for (const old of JSON.parse(readFileSync('src/photos.json', 'utf8')).photos ?? 
 const photos = [];
 const problems = [];
 
-for (const [object, titles] of Object.entries(sources)) {
+for (const [object, listed] of Object.entries(sources)) {
+  // Top up from the object's search; candidates that fail the licence
+  // check are dropped and the first few good ones kept.
+  const auto = new Set();
+  if (listed.length < AUTO_FILL && searches[object]) {
+    const want = AUTO_FILL - listed.length;
+    for (const t of await suggest(object, 30)) {
+      if (auto.size >= want * 4) break;
+      if (!rejects.has(t) && !listed.includes(t)) auto.add(t);
+    }
+    if (auto.size) console.log(`auto ${object}: ${auto.size} candidates`);
+  }
+  const titles = [...listed, ...auto];
+  const kept = [];
+  if (!titles.length) {
+    problems.push(`${object}: no photos listed`);
+    continue;
+  }
   const r = await api({
     action: 'query',
     prop: 'imageinfo',
@@ -74,19 +100,21 @@ for (const [object, titles] of Object.entries(sources)) {
   });
   let n = 0;
   for (const title of titles) {
+    if (auto.has(title) && kept.length >= Math.max(listed.length, AUTO_FILL)) break;
     const norm = r.query.normalized?.find((x) => x.from === title)?.to ?? title;
     const page = r.query.pages.find((p) => p.title === norm);
     const info = page?.imageinfo?.[0];
     if (!info) {
-      problems.push(`${object}: missing ${title}`);
+      if (!auto.has(title)) problems.push(`${object}: missing ${title}`);
       continue;
     }
     const meta = info.extmetadata ?? {};
     const license = stripHtml(meta.LicenseShortName?.value) || 'unknown';
     if (!OK_LICENSE.test(license)) {
-      problems.push(`${object}: skipped ${title} (licence: ${license})`);
+      if (!auto.has(title)) problems.push(`${object}: skipped ${title} (licence: ${license})`);
       continue;
     }
+    if (auto.has(title) && !/^image\/(jpeg|png)$/.test(info.mime)) continue;
     const ext = (info.thumbmime ?? info.mime) === 'image/png' ? 'png' : 'jpg';
     const file = `${object}-${++n}.${ext}`;
     const old = previous.get(info.descriptionurl);
@@ -102,6 +130,7 @@ for (const [object, titles] of Object.entries(sources)) {
       writeFileSync(`public/photos/${file}`, Buffer.from(await res.arrayBuffer()));
       await sleep(500);
     }
+    kept.push(title);
     photos.push({
       file,
       object,
@@ -112,6 +141,9 @@ for (const [object, titles] of Object.entries(sources)) {
     });
     console.log(`ok   ${file}  <- ${norm} [${license}]`);
   }
+  // Write back what was picked (and drop listed files that failed only if
+  // they were automatic picks; hand-listed ones stay so the problem shows).
+  sources[object] = [...listed, ...kept.filter((t) => auto.has(t))];
   if (n < MIN_PER_OBJECT) {
     problems.push(`${object}: only ${n} usable photo(s); candidates:\n    ${(await suggest(object)).join('\n    ')}`);
   }
@@ -123,6 +155,7 @@ for (const old of JSON.parse(readFileSync('src/photos.json', 'utf8')).photos ?? 
   if (!keep.has(old.file) && existsSync(`public/photos/${old.file}`)) rmSync(`public/photos/${old.file}`);
 }
 writeFileSync('src/photos.json', `${JSON.stringify({ photos }, null, 2)}\n`);
+writeFileSync('scripts/photo-sources.json', `${JSON.stringify(sources, null, 2)}\n`);
 
 if (problems.length) {
   console.log(`\nProblems:\n  ${problems.join('\n  ')}`);
