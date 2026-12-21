@@ -5,6 +5,12 @@ import { SEA_A } from './drawings/sea-a';
 import { SEA_B } from './drawings/sea-b';
 import { BIRDS_A } from './drawings/birds-a';
 import { BIRDS_B } from './drawings/birds-b';
+import { SPACE_B } from './drawings/space-b';
+import { SPACE_C } from './drawings/space-c';
+import { SEA_C } from './drawings/sea-c';
+import { SEA_D } from './drawings/sea-d';
+import { BIRDS_C } from './drawings/birds-c';
+import { BIRDS_D } from './drawings/birds-d';
 
 /**
  * Original cartoon artwork for each object, drawn for this project
@@ -413,7 +419,19 @@ const BASE: Partial<Record<PictureId, Drawing>> = {
 };
 
 /** Every drawing by object id; tests check each picture object has one. */
-export const DRAWINGS: Partial<Record<PictureId, Drawing>> = { ...BASE, ...SEA_A, ...SEA_B, ...BIRDS_A, ...BIRDS_B };
+export const DRAWINGS: Partial<Record<PictureId, Drawing>> = {
+  ...BASE,
+  ...SPACE_B,
+  ...SPACE_C,
+  ...SEA_A,
+  ...SEA_B,
+  ...SEA_C,
+  ...SEA_D,
+  ...BIRDS_A,
+  ...BIRDS_B,
+  ...BIRDS_C,
+  ...BIRDS_D,
+};
 
 let counter = 0;
 

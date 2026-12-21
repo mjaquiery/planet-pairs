@@ -8,6 +8,8 @@ export interface RunRecord {
   size: GameSize;
   theme: ThemeId;
   mode: DeckMode;
+  /** Missing in records from before hard mode existed. */
+  hard?: boolean;
   objects: ObjectId[];
   flips: number;
   startedAt: number;
@@ -16,7 +18,7 @@ export interface RunRecord {
 
 export interface SavedData {
   version: 1;
-  settings: { muted: boolean };
+  settings: { muted: boolean; hard?: boolean };
   /** A game in progress, kept so play can resume after a reload. */
   current: GameState | null;
   history: RunRecord[];
@@ -75,6 +77,7 @@ export class Store {
       size: game.size,
       theme: game.theme,
       mode: game.mode,
+      hard: !!game.hard,
       objects: [...game.matched],
       flips: game.flips,
       startedAt: game.startedAt,
@@ -84,6 +87,11 @@ export class Store {
       this.data.history.splice(0, this.data.history.length - MAX_HISTORY);
     }
     this.data.current = null;
+    this.save();
+  }
+
+  setHard(hard: boolean): void {
+    this.data.settings.hard = hard;
     this.save();
   }
 

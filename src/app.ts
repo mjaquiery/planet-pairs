@@ -9,6 +9,7 @@ import {
   isWon,
   restoreGame,
   settle,
+  swapTwoDown,
   themeModes,
   type Card,
   type DeckMode,
@@ -31,6 +32,7 @@ const T = {
   lookAtMismatch: 1400,
   celebrate: 600,
   fly: 950,
+  swap: 1000,
   winButtons: 3600,
 };
 
@@ -135,7 +137,7 @@ export class App {
     this.game = null;
     const el = h('div', { class: 'menu' }, this.header());
     el.append(h('h1', { class: 'title small' }, 'Planet Pairs'));
-    const choices = h('div', { class: 'choices' });
+    const choices = h('div', { class: 'choices sizes' });
 
     const saved = this.store.data.current;
     if (saved && !isWon(saved)) {
@@ -160,8 +162,21 @@ export class App {
       });
       choices.append(btn);
     }
-    el.append(choices);
+    el.append(choices, this.hardToggle());
     this.show(el);
+  }
+
+  /** Hard mode: a mismatch also swaps two face-down cards. */
+  private hardToggle(): HTMLElement {
+    const input = h('input', { type: 'checkbox', class: 'hard-input' }) as HTMLInputElement;
+    input.checked = !!this.store.data.settings.hard;
+    input.addEventListener('change', () => {
+      this.sound.tap();
+      this.store.setHard(input.checked);
+    });
+    const label = h('label', { class: 'hard-toggle' }, input, h('span', { class: 'hard-box', 'aria-hidden': 'true' }));
+    label.append(h('span', { class: 'hard-text' }, 'Hard mode'));
+    return label;
   }
 
   private showModeMenu(size: GameSize): void {
@@ -203,7 +218,9 @@ export class App {
     onTap(btn, () => {
       if (!ok) return;
       this.sound.tap();
-      this.startGame(createGame(size, theme, mode, PHOTO_LIBRARY));
+      const game = createGame(size, theme, mode, PHOTO_LIBRARY);
+      game.hard = !!this.store.data.settings.hard;
+      this.startGame(game);
     });
     return btn;
   }
@@ -235,7 +252,11 @@ export class App {
     this.wantFullscreen = true;
     const view = new GameView(game, this.store, this.sound, {
       home: () => this.showSizeMenu(),
-      replay: () => this.startGame(createGame(game.size, game.theme, game.mode, PHOTO_LIBRARY)),
+      replay: () => {
+        const next = createGame(game.size, game.theme, game.mode, PHOTO_LIBRARY);
+        next.hard = game.hard;
+        this.startGame(next);
+      },
     });
     this.game?.destroy();
     this.game = view;
@@ -273,7 +294,7 @@ class GameView {
     private readonly sound: Sound,
     private readonly actions: GameActions,
   ) {
-    this.el = h('div', { class: `game mode-${game.mode}` });
+    this.el = h('div', { class: `game mode-${game.mode}${game.hard ? ' hard' : ''}` });
     this.board = h('div', { class: 'board' });
     this.tray = h('div', { class: 'tray' });
     for (let i = 0; i < game.size / 2; i++) {
@@ -281,11 +302,16 @@ class GameView {
       this.slots.push(slot);
       this.tray.append(slot);
     }
-    for (const card of game.cards) {
+    this.board.style.setProperty('--deal-step', `${Math.min(0.05, 0.8 / game.size)}s`);
+    game.cards.forEach((card, i) => {
       const el = this.cardEl(card);
+      el.style.setProperty('--i', String(i));
+      // Board position; hard mode swaps cards by changing this, not the DOM
+      // order (moving the element would replay its deal animation).
+      el.style.order = String(i);
       this.cardEls.set(card.id, el);
       this.board.append(el);
-    }
+    });
     game.matched.forEach((id, i) => this.slots[i].append(this.stackEl(id)));
     this.el.append(this.homeButton(), h('div', { class: 'play-area' }, this.board, this.tray));
   }
@@ -386,7 +412,7 @@ class GameView {
   private stackEl(objectId: ObjectId): HTMLElement {
     const stack = h('div', { class: 'stack', 'data-object': objectId });
     for (const card of cardsForObject(this.game, objectId)) {
-      stack.append(h('div', { class: 'stack-card' }, this.faceEl(card, true)));
+      stack.append(h('div', { class: 'stack-card', 'data-card': card.id }, this.faceEl(card, true)));
     }
     return stack;
   }
@@ -432,6 +458,14 @@ class GameView {
       await wait(T.flip + T.lookAtMismatch);
       if (!this.alive) return;
       this.sound.mismatch();
+      if (this.game.hard) {
+        const swapped = swapTwoDown(this.game);
+        if (swapped) {
+          this.store.setCurrent(this.game);
+          await this.animateSwap(swapped);
+          if (!this.alive) return;
+        }
+      }
       settle(this.game);
       pair.forEach((c) => this.setState(c));
       this.store.setCurrent(this.game);
@@ -440,19 +474,86 @@ class GameView {
     this.busy = false;
   }
 
+  /** Slide two cards into each other's places (they already swapped in the game). */
+  private async animateSwap(ids: [string, string]): Promise<void> {
+    const els = ids.map((id) => this.cardEls.get(id)!);
+    const before = els.map((el) => el.getBoundingClientRect());
+    for (const el of els) {
+      el.style.order = String(this.game.cards.findIndex((c) => c.id === el.dataset.id));
+    }
+    this.sound.flip();
+    const anims = els.map((el, i) => {
+      const after = el.getBoundingClientRect();
+      const dx = before[i].left - after.left;
+      const dy = before[i].top - after.top;
+      // One card arcs over the other, so they don't pass through each other.
+      const lift = i ? -1 : 1;
+      const len = Math.hypot(dx, dy) || 1;
+      const px = (-dy / len) * after.width * 0.35 * lift;
+      const py = (dx / len) * after.width * 0.35 * lift;
+      el.classList.add('swapping');
+      if (i === 0) el.classList.add('swapping-top');
+      const anim = el.animate(
+        [
+          { transform: `translate(${dx}px, ${dy}px)` },
+          { transform: `translate(${dx * 0.85}px, ${dy * 0.85}px) scale(1.12)`, offset: 0.12 },
+          { transform: `translate(${dx / 2 + px}px, ${dy / 2 + py}px) scale(1.18) rotate(${lift * 6}deg)`, offset: 0.5 },
+          { transform: 'translate(0, 0) scale(1.12)', offset: 0.88 },
+          { transform: 'translate(0, 0) scale(1)' },
+        ],
+        { duration: reducedMotion() ? 1 : T.swap, easing: 'ease-in-out' },
+      );
+      return anim.finished.finally(() => el.classList.remove('swapping', 'swapping-top'));
+    });
+    await Promise.all(anims);
+  }
+
+  /**
+   * Fly a matched pair into its tray slot. The tray cards themselves make
+   * the flight (scaled up over the board at first, then shrinking into
+   * place), so what lands is exactly what stays; a copy of each board card
+   * rides on top for the first part of the trip and fades out, hiding the
+   * change from the board card's look to the tray card's.
+   */
   private async flyToTray(pair: Card[], objectId: ObjectId): Promise<void> {
     const slot = this.slots[this.game.matched.length - 1];
     const stack = this.stackEl(objectId);
-    stack.style.visibility = 'hidden';
+    stack.classList.add('arriving');
     slot.append(stack);
-    const targets = [...stack.children].map((c) => c.getBoundingClientRect());
+    const duration = reducedMotion() ? 1 : T.fly;
+    const easing = 'cubic-bezier(.45,.05,.35,1)';
 
     const flights = pair.map((card, i) => {
       const el = this.cardEls.get(card.id)!;
+      const tray = stack.querySelector<HTMLElement>(`[data-card="${card.id}"]`)!;
       const from = el.getBoundingClientRect();
-      const to = targets[i];
-      const ghost = this.faceEl(card);
-      ghost.classList.add('flying');
+      // The tray card's own box without its resting tilt.
+      const rest = getComputedStyle(tray).transform;
+      tray.style.transform = 'none';
+      const base = tray.getBoundingClientRect();
+      tray.style.transform = '';
+      const end = restingPose(rest, base);
+
+      const fromBox: Pose = { x: from.left + from.width / 2, y: from.top + from.height / 2, w: from.width, r: 0 };
+      const s = end.w / from.width;
+      const mid: Pose = {
+        x: fromBox.x + (end.x - fromBox.x) * 0.45,
+        y: fromBox.y + (end.y - fromBox.y) * 0.45 - from.height * 0.35,
+        w: from.width * ((1 + s) / 2 + 0.15),
+        r: i ? 8 : -8,
+      };
+      const path = [fromBox, mid, end];
+      const offsets = [0, 0.45, 1];
+      const timing = { duration, delay: i * 120, easing, fill: 'both' as const };
+
+      const trayAnim = tray.animate(
+        path.map((p, k) => ({ transform: poseTransform(p, base), offset: offsets[k] })),
+        timing,
+      );
+
+      // A card-sized box, so the face's percentage padding is of the card,
+      // not of the whole screen.
+      const ghost = h('div', { class: 'flying-card' }, this.faceEl(card));
       Object.assign(ghost.style, {
         left: `${from.left}px`,
         top: `${from.top}px`,
@@ -463,29 +564,19 @@ class GameView {
       document.body.append(ghost);
       el.classList.remove('celebrate');
       el.classList.add('gone');
-      const dx = to.left - from.left;
-      const dy = to.top - from.top;
-      const s = to.width / from.width;
-      const anim = ghost.animate(
-        [
-          { transform: 'translate(0,0) scale(1) rotate(0deg)' },
-          {
-            transform: `translate(${dx * 0.45}px, ${dy * 0.45 - from.height * 0.35}px) scale(${(1 + s) / 2 + 0.15}) rotate(${i ? 8 : -8}deg)`,
-            offset: 0.45,
-          },
-          { transform: `translate(${dx}px, ${dy}px) scale(${s}) rotate(${i ? 4 : -3}deg)` },
-        ],
-        {
-          duration: reducedMotion() ? 1 : T.fly,
-          delay: i * 120,
-          easing: 'cubic-bezier(.45,.05,.35,1)',
-          fill: 'forwards',
-        },
+      const ghostAnim = ghost.animate(
+        path.map((p, k) => ({
+          transform: poseTransform(p, from),
+          opacity: k === 0 ? 1 : 0,
+          offset: offsets[k],
+        })),
+        timing,
       );
-      return anim.finished.finally(() => ghost.remove());
+      void ghostAnim.finished.finally(() => ghost.remove());
+      return trayAnim.finished.then(() => trayAnim.cancel());
     });
     await Promise.all(flights);
-    stack.style.visibility = '';
+    stack.classList.remove('arriving');
     stack.classList.add('landed');
   }
 
@@ -504,7 +595,15 @@ class GameView {
       s.innerHTML = ICONS.star;
       stars.append(s);
     }
-    const dancers = h('div', { class: 'dancers' });
+    // Fit every pair on screen above the buttons, leaving room to dance.
+    const count = this.game.matched.length;
+    const gap = Math.min(innerWidth, innerHeight) * 0.05;
+    const fit = fitGrid(count, innerWidth * 0.9, innerHeight * 0.6, gap * 1.4, CARD_ASPECT);
+    const slotW = Math.min(fit.width * 0.8, Math.max(70, Math.min(160, Math.min(innerWidth, innerHeight) * 0.15)));
+    const dancers = h('div', {
+      class: 'dancers',
+      style: `--cols:${fit.cols};--slot-w:${slotW}px;--gap:${gap}px`,
+    });
     this.game.matched.forEach((id, i) => {
       const d = h('div', { class: 'dancer', style: `--i:${i}` }, this.stackEl(id));
       dancers.append(d);
@@ -529,6 +628,32 @@ class GameView {
     await wait(T.winButtons);
     if (this.alive) buttons.classList.add('shown');
   }
+}
+
+/** Where a card sits on screen: centre, width and tilt (deg). */
+interface Pose {
+  x: number;
+  y: number;
+  w: number;
+  r: number;
+}
+
+/** The transform that puts an element whose untransformed box is `box` at `pose` (origin: centre). */
+function poseTransform(pose: Pose, box: DOMRect): string {
+  const dx = pose.x - (box.left + box.width / 2);
+  const dy = pose.y - (box.top + box.height / 2);
+  return `translate(${dx}px, ${dy}px) scale(${pose.w / box.width}) rotate(${pose.r}deg)`;
+}
+
+/** The pose given by a resting CSS transform (a translate and a rotation) on `box`. */
+function restingPose(transform: string, box: DOMRect): Pose {
+  const m = transform === 'none' ? new DOMMatrix() : new DOMMatrix(transform);
+  return {
+    x: box.left + box.width / 2 + m.e,
+    y: box.top + box.height / 2 + m.f,
+    w: box.width,
+    r: (Math.atan2(m.b, m.a) * 180) / Math.PI,
+  };
 }
 
 function preloadPhotos(): Promise<unknown> {

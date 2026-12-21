@@ -1,13 +1,14 @@
 # Planet Pairs
 
-A gentle card-matching game for toddlers. There are three themes (planets,
+A gentle card-matching game for toddlers. There are three themes (space,
 sea creatures and birds), each with a cartoon deck and a photo deck, plus a
-numbers deck. The sea and bird themes have about 50 creatures each, chosen
-from the ones British children are most likely to know; every game deals a
-random handful of them. Built to be played full screen on an iPad, and it works
-offline once it has loaded.
+numbers deck. Space has the planets, dwarf planets, a few moons, comets,
+nebulae, galaxies and famous spacecraft; the sea and bird themes have 100
+creatures each, chosen from the ones British children are most likely to
+know. Every game deals a random handful of them. Built to be played full
+screen on an iPad, and it works offline once it has loaded.
 
-- Pick **4, 8 or 12** cards, then a deck: planets, sea or birds, as
+- Pick **4, 8, 12, 24 or 32** cards, then a deck: space, sea or birds, as
   **cartoons** (top row) or **photos** (bottom row), or **numbers**.
 - Tap a card to turn it over, then tap another. A matching pair flies to
   the tray at the side; a mismatch turns back over.
@@ -49,8 +50,8 @@ every built file for offline play.
 
 ### Photos
 
-The photo decks come from Wikimedia Commons (planets mostly NASA, public
-domain; animals a mix of public domain and Creative Commons).
+The photo decks come from Wikimedia Commons (space mostly NASA and ESA;
+animals a mix of public domain and Creative Commons).
 `scripts/photo-sources.json` lists the Commons files for each object;
 `npm run fetch-photos` downloads them into `public/photos/` (reusing
 photos it already has) and writes the attribution into `src/photos.json`, which the in-app credits screen (ⓘ)

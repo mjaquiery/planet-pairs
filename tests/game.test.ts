@@ -7,6 +7,7 @@ import {
   playableObjects,
   restoreGame,
   settle,
+  swapTwoDown,
   themeModes,
   type GameState,
   type PhotoLibrary,
@@ -31,7 +32,7 @@ function pairOf(game: GameState, cardId: string) {
 }
 
 describe('createGame', () => {
-  it.each([4, 8, 12] as const)('deals %i cards as pairs of distinct objects', (size) => {
+  it.each([4, 8, 12, 24, 32] as const)('deals %i cards as pairs of distinct objects', (size) => {
     const game = createGame(size, 'space', 'cartoon', {}, seeded());
     expect(game.cards).toHaveLength(size);
     const counts = new Map<string, number>();
@@ -149,5 +150,39 @@ describe('restoreGame', () => {
     const single = createGame(4, 'space', 'cartoon', {}, seeded());
     flipCard(single, single.cards[0].id);
     expect(restoreGame(single).cards.every((c) => c.state === 'down')).toBe(true);
+  });
+});
+
+describe('swapTwoDown (hard mode)', () => {
+  it('swaps two face-down cards, never the ones being looked at', () => {
+    for (let seed = 1; seed < 100; seed++) {
+      const game = createGame(12, 'sea', 'cartoon', {}, seeded(seed));
+      const [a, b] = game.cards;
+      flipCard(game, a.id);
+      flipCard(game, b.objectId === a.objectId ? game.cards[2].id : b.id);
+      const before = game.cards.map((c) => c.id);
+      const swapped = swapTwoDown(game, seeded(seed + 1))!;
+      expect(swapped).toHaveLength(2);
+      for (const id of swapped) {
+        expect(game.flipped).not.toContain(id);
+        expect(game.cards.find((c) => c.id === id)!.state).toBe('down');
+      }
+      const after = game.cards.map((c) => c.id);
+      expect(after.indexOf(swapped[0])).toBe(before.indexOf(swapped[1]));
+      expect(after.indexOf(swapped[1])).toBe(before.indexOf(swapped[0]));
+      expect(after.filter((id, i) => id !== before[i])).toHaveLength(2);
+    }
+  });
+
+  it('does nothing when fewer than two face-down cards are left', () => {
+    const game = createGame(4, 'space', 'cartoon', {}, seeded());
+    const [a] = game.cards;
+    flipCard(game, a.id);
+    flipCard(game, pairOf(game, a.id).id);
+    settle(game);
+    const [c, d] = game.cards.filter((x) => x.state === 'down');
+    flipCard(game, c.id);
+    flipCard(game, d.id);
+    expect(swapTwoDown(game)).toBeNull();
   });
 });
