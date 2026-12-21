@@ -3711,6 +3711,310 @@
       "artist": "Cephas",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Bombycilla_garrulus_CT2.jpg"
+    },
+    {
+      "file": "herring-1.jpg",
+      "object": "herring",
+      "title": "Clupea harengus Gervais.flipped",
+      "artist": "Gervais et Boulart, 1877",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Clupea_harengus_Gervais.flipped.jpg"
+    },
+    {
+      "file": "herring-2.jpg",
+      "object": "herring",
+      "title": "Larves de hareng (Clupea harengus) (Ifremer 00728-83996 - 37122)",
+      "artist": "Olivier Dugornay",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Larves_de_hareng_(Clupea_harengus)_(Ifremer_00728-83996_-_37122).jpg"
+    },
+    {
+      "file": "john-dory-1.jpg",
+      "object": "john-dory",
+      "title": "Zeus.faber",
+      "artist": "de:Benutzer:Kleines.Opossum",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zeus.faber.jpg"
+    },
+    {
+      "file": "john-dory-2.jpg",
+      "object": "john-dory",
+      "title": "Tête de Saint Pierre (Zeus faber) (Ifremer 00704-81571 - 48904)",
+      "artist": "Isabelle Cheret (IFREMER, Laboratoire Halieutique Mediterranee, Station de Sète, 34203 Sète Cedex, France)",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:T%C3%AAte_de_Saint_Pierre_(Zeus_faber)_(Ifremer_00704-81571_-_48904).jpg"
+    },
+    {
+      "file": "gurnard-1.jpg",
+      "object": "gurnard",
+      "title": "Rode poon (Chelidonichthys lucerna) Roobaerd. Coccyx bellonii Cuculus Rouget (titel op object), RP-T-BR-2017-1-6-22",
+      "artist": "Rijksmuseum",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rode_poon_(Chelidonichthys_lucerna)_Roobaerd._Coccyx_bellonii_Cuculus_Rouget_(titel_op_object),_RP-T-BR-2017-1-6-22.jpg"
+    },
+    {
+      "file": "gurnard-2.jpg",
+      "object": "gurnard",
+      "title": "Grondin rouge, ou red gurnard, Marseille",
+      "artist": "Antoine Taveneaux",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grondin_rouge,_ou_red_gurnard,_Marseille.jpg"
+    },
+    {
+      "file": "wrasse-1.jpg",
+      "object": "wrasse",
+      "title": "Chiribito (Labrus mixtus), parque natural de la Arrábida, Portugal, 2020-07-21, DD 80",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chiribito_(Labrus_mixtus),_parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_80.jpg"
+    },
+    {
+      "file": "wrasse-2.jpg",
+      "object": "wrasse",
+      "title": "Maragota (Labrus bergylta), Parque natural de la Arrábida, Portugal, 2020-07-21, DD 20",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Maragota_(Labrus_bergylta),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_20.jpg"
+    },
+    {
+      "file": "lumpsucker-1.jpg",
+      "object": "lumpsucker",
+      "title": "Merivarblane",
+      "artist": "Tiit Hunt",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Merivarblane.jpg"
+    },
+    {
+      "file": "lumpsucker-2.jpg",
+      "object": "lumpsucker",
+      "title": "Lumpfish-cropped",
+      "artist": "Steven G. Johnson",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lumpfish-cropped.jpg"
+    },
+    {
+      "file": "pipefish-1.jpg",
+      "object": "pipefish",
+      "title": "Doryrhamphus bicarinatus",
+      "artist": "Philippe Bourjon",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Doryrhamphus_bicarinatus.jpg"
+    },
+    {
+      "file": "pipefish-2.jpg",
+      "object": "pipefish",
+      "title": "Doryrhamphus bicarinatus - 2",
+      "artist": "Sébastien Vasquez",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Doryrhamphus_bicarinatus_-_2.JPG"
+    },
+    {
+      "file": "blenny-1.jpg",
+      "object": "blenny",
+      "title": "Lipophrys pholis France",
+      "artist": "jujurenoult",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lipophrys_pholis_France.jpg"
+    },
+    {
+      "file": "blenny-2.jpg",
+      "object": "blenny",
+      "title": "Lipophrys pholis 1",
+      "artist": "Gilles San Martin",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lipophrys_pholis_1.jpg"
+    },
+    {
+      "file": "moorish-idol-1.jpg",
+      "object": "moorish-idol",
+      "title": "Ídolo moro (Zanclus cornutus), Anilao, Filipinas, 2023-08-25, DD 233",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%C3%8Ddolo_moro_(Zanclus_cornutus),_Anilao,_Filipinas,_2023-08-25,_DD_233.jpg"
+    },
+    {
+      "file": "moorish-idol-2.jpg",
+      "object": "moorish-idol",
+      "title": "Idole des Maures (Zanclus cornutus)",
+      "artist": "Philippe Bourjon",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Idole_des_Maures_(Zanclus_cornutus).jpg"
+    },
+    {
+      "file": "mandarinfish-1.jpg",
+      "object": "mandarinfish",
+      "title": "Synchiropus splendidus 2 Luc Viatour",
+      "artist": "Luc Viatour",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Synchiropus_splendidus_2_Luc_Viatour.jpg"
+    },
+    {
+      "file": "mandarinfish-2.jpg",
+      "object": "mandarinfish",
+      "title": "Peces mandarín (Synchiropus splendidus), Anilao, Filipinas, 2023-08-24, DD 233",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Peces_mandar%C3%ADn_(Synchiropus_splendidus),_Anilao,_Filipinas,_2023-08-24,_DD_233.jpg"
+    },
+    {
+      "file": "damselfish-1.jpg",
+      "object": "damselfish",
+      "title": "Damisela neón (Pomacentrus coelestis), Anilao, Filipinas, 2023-08-23, DD 45",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Damisela_ne%C3%B3n_(Pomacentrus_coelestis),_Anilao,_Filipinas,_2023-08-23,_DD_45.jpg"
+    },
+    {
+      "file": "damselfish-2.jpg",
+      "object": "damselfish",
+      "title": "Damisela neón (Pomacentrus coelestis), Anilao, Filipinas, 2023-08-23, DD 46",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Damisela_ne%C3%B3n_(Pomacentrus_coelestis),_Anilao,_Filipinas,_2023-08-23,_DD_46.jpg"
+    },
+    {
+      "file": "oarfish-1.jpg",
+      "object": "oarfish",
+      "title": "Regalecus glesne, Naturhistorisches Museum Wien",
+      "artist": "Sandstein",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Regalecus_glesne,_Naturhistorisches_Museum_Wien.jpg"
+    },
+    {
+      "file": "oarfish-2.jpg",
+      "object": "oarfish",
+      "title": "Regalecus glesne NZ",
+      "artist": "john_barkla",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Regalecus_glesne_NZ.jpg"
+    },
+    {
+      "file": "coelacanth-1.jpg",
+      "object": "coelacanth",
+      "title": "Latimeria Chalumnae - Coelacanth - NHMW",
+      "artist": "Alberto Fernandez Fernandez",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Latimeria_Chalumnae_-_Coelacanth_-_NHMW.jpg"
+    },
+    {
+      "file": "coelacanth-2.jpg",
+      "object": "coelacanth",
+      "title": "Latimeria Paris",
+      "artist": "sybarite48",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Latimeria_Paris.jpg"
+    },
+    {
+      "file": "remora-1.jpg",
+      "object": "remora",
+      "title": "Rémora rayada (Echeneis naucrates) en un pez loro (Sparisoma viride), San Pedro, Belice, 2025-12-18, DD 56",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:R%C3%A9mora_rayada_(Echeneis_naucrates)_en_un_pez_loro_(Sparisoma_viride),_San_Pedro,_Belice,_2025-12-18,_DD_56.jpg"
+    },
+    {
+      "file": "remora-2.jpg",
+      "object": "remora",
+      "title": "Rémora rayada (Echeneis naucrates) en un pez loro (Sparisoma viride), San Pedro, Belice, 2025-12-18, DD 91",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:R%C3%A9mora_rayada_(Echeneis_naucrates)_en_un_pez_loro_(Sparisoma_viride),_San_Pedro,_Belice,_2025-12-18,_DD_91.jpg"
+    },
+    {
+      "file": "lemon-shark-1.jpg",
+      "object": "lemon-shark",
+      "title": "Negaprion brevirostris Tamiami",
+      "artist": "RealGatba",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Negaprion_brevirostris_Tamiami.jpg"
+    },
+    {
+      "file": "lemon-shark-2.jpg",
+      "object": "lemon-shark",
+      "title": "Lemon shark2",
+      "artist": "Albert kok",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lemon_shark2.jpg"
+    },
+    {
+      "file": "zebra-shark-1.jpg",
+      "object": "zebra-shark",
+      "title": "Stegostoma fasciatum mozambique",
+      "artist": "jon hanson from London",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Stegostoma_fasciatum_mozambique.jpg"
+    },
+    {
+      "file": "zebra-shark-2.jpg",
+      "object": "zebra-shark",
+      "title": "Stegostomatidae Stegostoma fasciatum 1",
+      "artist": "NasserHalaweh",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Stegostomatidae_Stegostoma_fasciatum_1.jpg"
+    },
+    {
+      "file": "wobbegong-1.jpg",
+      "object": "wobbegong",
+      "title": "Orectolobus halei forster",
+      "artist": "Taso Viglas from Sydney, Australia",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Orectolobus_halei_forster.jpg"
+    },
+    {
+      "file": "wobbegong-2.jpg",
+      "object": "wobbegong",
+      "title": "Spotted wobbegong",
+      "artist": "Unknown",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Spotted_wobbegong.jpg"
+    },
+    {
+      "file": "guitarfish-1.jpg",
+      "object": "guitarfish",
+      "title": "Pseudobatos productus Aquarium of the Pacific",
+      "artist": "Coughdrop12",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pseudobatos_productus_Aquarium_of_the_Pacific.jpg"
+    },
+    {
+      "file": "guitarfish-2.jpg",
+      "object": "guitarfish",
+      "title": "Rhinobatos productus",
+      "artist": "Maggie Hammond",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhinobatos_productus.jpg"
+    },
+    {
+      "file": "pilot-whale-1.jpg",
+      "object": "pilot-whale",
+      "title": "PilotWhale",
+      "artist": "Unknown",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:PilotWhale.jpg"
+    },
+    {
+      "file": "pilot-whale-2.jpg",
+      "object": "pilot-whale",
+      "title": "Short-finned Pilot Whale (8790153918)",
+      "artist": "Curimedia | P H O T O G R A P H Y",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Short-finned_Pilot_Whale_(8790153918).jpg"
+    },
+    {
+      "file": "minke-whale-1.jpg",
+      "object": "minke-whale",
+      "title": "Heart of a Minke whale (Balaenoptera acutorostrata)",
+      "artist": "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Heart_of_a_Minke_whale_(Balaenoptera_acutorostrata).jpg"
+    },
+    {
+      "file": "minke-whale-2.jpg",
+      "object": "minke-whale",
+      "title": "Balaenoptera acutorostrata Saint-Laurent 02",
+      "artist": "Cephas",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balaenoptera_acutorostrata_Saint-Laurent_02.jpg"
     }
   ]
 }
