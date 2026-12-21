@@ -3,12 +3,13 @@
 A gentle card-matching game for toddlers. There are three themes (space,
 sea creatures and birds), each with a cartoon deck and a photo deck, plus a
 numbers deck. Space has the planets, dwarf planets, a few moons, comets,
-nebulae, galaxies and famous spacecraft; the sea and bird themes have 100
-creatures each, chosen from the ones British children are most likely to
-know. Every game deals a random handful of them. Built to be played full
+nebulae, galaxies and famous spacecraft; the sea and bird themes have
+over 100 creatures each, chosen from the ones British children are most
+likely to know. A fish theme deals only the fish-shaped sea creatures
+(fish, sharks, rays, whales and dolphins). Every game deals a random handful of them. Built to be played full
 screen on an iPad, and it works offline once it has loaded.
 
-- Pick **4, 8, 12, 24 or 32** cards, then a deck: space, sea or birds, as
+- Pick **4, 8, 12, 24 or 32** cards, then a deck: space, sea, fish or birds, as
   **cartoons** (top row) or **photos** (bottom row), or **numbers**.
 - Tap a card to turn it over, then tap another. A matching pair flies to
   the tray at the side; a mismatch turns back over.

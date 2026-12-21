@@ -358,7 +358,7 @@ svg {
 }
 
 .choices.decks .choice {
-  --choice-w: clamp(90px, min(16vw, 19vh), 240px);
+  --choice-w: clamp(90px, min(16vw, 25vh), 240px);
 }
 
 .choices.decks .choice.mode-sums {

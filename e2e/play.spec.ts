@@ -50,7 +50,7 @@ test('a game in progress can be resumed after reload', async ({ page }) => {
   await expect(page.locator('.board .card.down')).toHaveCount(6);
 });
 
-for (const theme of ['Space', 'Sea', 'Birds']) test(`${theme} photo pairs match on the object, not the picture`, async ({ page }) => {
+for (const theme of ['Space', 'Sea', 'Fish', 'Birds']) test(`${theme} photo pairs match on the object, not the picture`, async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: '12 cards', exact: true }).click();
   const photos = page.getByRole('button', { name: `${theme} photos` });
