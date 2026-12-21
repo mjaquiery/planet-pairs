@@ -2049,22 +2049,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Jubilee_and_Munin,_Ravens,_Tower_of_London_2016-04-30.jpg"
     },
     {
-      "file": "ceres-1.jpg",
-      "object": "ceres",
-      "title": "Images of the Asteroid Ceres Rotation (opo0527e)",
-      "artist": "NASA, ESA, J. Parker (Southwest Research Institute), P. Thomas (Cornell University), L. McFadden (University of Maryland, College Park), and M. Mutchler and Z. Levay (STScI)",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Images_of_the_Asteroid_Ceres_Rotation_(opo0527e).jpg"
-    },
-    {
-      "file": "ceres-2.jpg",
-      "object": "ceres",
-      "title": "Ceres Rotation",
-      "artist": "NASA, ESA, J. Parker (Southwest Research Institute), P. Thomas (Cornell University), and L. McFadden (University of Maryland, College Park)",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Ceres_Rotation.jpg"
-    },
-    {
       "file": "pluto-1.jpg",
       "object": "pluto",
       "title": "Pluto-01 Stern 03 Pluto Color TXT",
@@ -2095,22 +2079,6 @@
       "artist": "zelario12",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Io_mosaic_in_true_color.png"
-    },
-    {
-      "file": "europa-1.jpg",
-      "object": "europa",
-      "title": "PIA19048 realistic color Europa mosaic edited",
-      "artist": "NASA / Jet Propulsion Lab-Caltech / SETI Institute",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:PIA19048_realistic_color_Europa_mosaic_edited.jpg"
-    },
-    {
-      "file": "europa-2.jpg",
-      "object": "europa",
-      "title": "The Reddish Bands of Europa (25138492987)-rotated",
-      "artist": "Kevin Gill from Los Angeles, CA, United States.",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:The_Reddish_Bands_of_Europa_(25138492987)-rotated.jpg"
     },
     {
       "file": "titan-1.jpg",
@@ -2145,22 +2113,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Comet_McNaught_(img_4937).jpg"
     },
     {
-      "file": "asteroid-1.png",
-      "object": "asteroid",
-      "title": "Dawn logo",
-      "artist": "NASA",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Dawn_logo.png"
-    },
-    {
-      "file": "asteroid-2.png",
-      "object": "asteroid",
-      "title": "Vesta - Dawn (43193614815)",
-      "artist": "Justin Cowart",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Vesta_-_Dawn_(43193614815).png"
-    },
-    {
       "file": "orion-nebula-1.jpg",
       "object": "orion-nebula",
       "title": "Orion Nebula - Hubble 2006 mosaic 18000",
@@ -2175,22 +2127,6 @@
       "artist": "(Credit: NASA/ESA/STScI/AURA/The Hubble Heritage Team )",
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Hubble_Optical_Image_of_Orion_Nebula_(2007-orion-more-2).jpg"
-    },
-    {
-      "file": "crab-nebula-1.jpg",
-      "object": "crab-nebula",
-      "title": "Crab Nebula",
-      "artist": "NASA, ESA, J. Hester and A. Loll (Arizona State University)",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg"
-    },
-    {
-      "file": "crab-nebula-2.jpg",
-      "object": "crab-nebula",
-      "title": "M1, NGC 1952, Crab Nebula (noao-02673)",
-      "artist": "Bill Schoening/NOIRLab/NSF/AURA",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:M1,_NGC_1952,_Crab_Nebula_(noao-02673).jpg"
     },
     {
       "file": "ring-nebula-1.jpg",
@@ -2401,22 +2337,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Curiosity_rover_selfie_at_Mont_Mercou_Sol_3070_(53677088587).jpg"
     },
     {
-      "file": "perseverance-1.jpg",
-      "object": "perseverance",
-      "title": "Perseverance Landing Skycrane",
-      "artist": "NASA",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Perseverance_Landing_Skycrane.jpg"
-    },
-    {
-      "file": "perseverance-2.jpg",
-      "object": "perseverance",
-      "title": "Ingenuity on Perseverance rover's belly",
-      "artist": "NASA/JPL-Caltech/MSSS",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Ingenuity_on_Perseverance_rover%27s_belly.jpg"
-    },
-    {
       "file": "space-shuttle-1.jpg",
       "object": "space-shuttle",
       "title": "STS120LaunchHiRes-edit1",
@@ -2447,22 +2367,6 @@
       "artist": "Jim Evans",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Saturn_V_Rocket_--_Johnson_Space_Center.jpg"
-    },
-    {
-      "file": "sputnik-1.png",
-      "object": "sputnik",
-      "title": "Sputnik 1 satellite model",
-      "artist": "Soyuz235",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Sputnik_1_satellite_model.png"
-    },
-    {
-      "file": "sputnik-2.jpg",
-      "object": "sputnik",
-      "title": "Sputnik 1 Arming Key",
-      "artist": "Soyuz235",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Sputnik_1_Arming_Key.jpg"
     },
     {
       "file": "lunar-module-1.jpg",
@@ -2511,22 +2415,6 @@
       "artist": "NOAA Fisheries/Lisa Conger",
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Blue-whale.jpg"
-    },
-    {
-      "file": "sperm-whale-1.jpg",
-      "object": "sperm-whale",
-      "title": "Mother and baby sperm whale",
-      "artist": "Gabriel Barathieu",
-      "license": "CC BY-SA 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg"
-    },
-    {
-      "file": "sperm-whale-2.jpg",
-      "object": "sperm-whale",
-      "title": "Mother and baby sperm whale (cropped)",
-      "artist": "Gabriel Barathieu",
-      "license": "CC BY-SA 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale_(cropped).jpg"
     },
     {
       "file": "dugong-1.jpg",
@@ -2641,30 +2529,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Buccinum_undatum_01.JPG"
     },
     {
-      "file": "barnacle-1.jpg",
-      "object": "barnacle",
-      "title": "FMIB 46461 Group of a common species of acorn-shwll or rock barnacle (Balanus balanoides)",
-      "artist": "William Thomas Calman",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:FMIB_46461_Group_of_a_common_species_of_acorn-shwll_or_rock_barnacle_(Balanus_balanoides).jpeg"
-    },
-    {
-      "file": "barnacle-2.jpg",
-      "object": "barnacle",
-      "title": "FMIB 46414 Larval stages of the common rock barnacle (Balanus balanoides)",
-      "artist": "William Thomas Calman",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:FMIB_46414_Larval_stages_of_the_common_rock_barnacle_(Balanus_balanoides).jpeg"
-    },
-    {
-      "file": "periwinkle-1.jpg",
-      "object": "periwinkle",
-      "title": "Littorina littorea 02",
-      "artist": "H. Zell",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Littorina_littorea_02.JPG"
-    },
-    {
       "file": "conch-1.jpg",
       "object": "conch",
       "title": "Lobatus gigas 01",
@@ -2679,22 +2543,6 @@
       "artist": "James St. John",
       "license": "CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Strombus_gigas_(queen_conch)_4_(49051596043).jpg"
-    },
-    {
-      "file": "krill-1.jpg",
-      "object": "krill",
-      "title": "Antarctic krill (Euphausia superba)",
-      "artist": "Krill666.jpg: Uwe Kils I am willing to give the image in 1700 resolution to Wikipedia Uwe Kils",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Antarctic_krill_(Euphausia_superba).jpg"
-    },
-    {
-      "file": "krill-2.png",
-      "object": "krill",
-      "title": "Importance of Antarctic krill in biogeochemical cycles",
-      "artist": "E. L. Cavan et al.",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Importance_of_Antarctic_krill_in_biogeochemical_cycles.png"
     },
     {
       "file": "mantis-shrimp-1.jpg",
@@ -2841,38 +2689,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Spirobranchus_giganteus_(Red_and_white_christmas_tree_worm).jpg"
     },
     {
-      "file": "dumbo-octopus-1.png",
-      "object": "dumbo-octopus",
-      "title": "Dumbo octopus Guayanilla Canyon 16 April 2015",
-      "artist": "NOAA Office of Ocean Exploration and Research, Océano Profundo 2015: Exploring Puerto Rico’s Seamounts, Trenches, and Troughs",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Dumbo_octopus_Guayanilla_Canyon_16_April_2015.png"
-    },
-    {
-      "file": "dumbo-octopus-2.jpg",
-      "object": "dumbo-octopus",
-      "title": "Grimpoteuthis 2108m",
-      "artist": "Renaud.marbet",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Grimpoteuthis_2108m.jpg"
-    },
-    {
-      "file": "sea-snake-1.png",
-      "object": "sea-snake",
-      "title": "Hydrophis belcheri - journal.pone.0027373.g005",
-      "artist": "Rasmussen AR, Murphy JC, Ompi M, Gibbons JW, Uetz P (2011)",
-      "license": "CC BY 2.5",
-      "source": "https://commons.wikimedia.org/wiki/File:Hydrophis_belcheri_-_journal.pone.0027373.g005.png"
-    },
-    {
-      "file": "sea-snake-2.jpg",
-      "object": "sea-snake",
-      "title": "Hydrophis platurus 30117195",
-      "artist": "keesgroenendijk",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Hydrophis_platurus_30117195.jpg"
-    },
-    {
       "file": "marine-iguana-1.jpg",
       "object": "marine-iguana",
       "title": "Iguana marina (Amblyrhynchus cristatus), Las Bachas, isla Santa Cruz, islas Galápagos, Ecuador, 2015-07-23, DD 23",
@@ -2905,46 +2721,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Muri%C3%B3n_(Gymnothorax_unicolor),_Madeira,_Portugal,_2019-05-31,_DD_49.jpg"
     },
     {
-      "file": "mackerel-1.jpg",
-      "object": "mackerel",
-      "title": "Scomber scombrus",
-      "artist": "Hans Hillewaert",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Scomber_scombrus.jpg"
-    },
-    {
-      "file": "mackerel-2.jpg",
-      "object": "mackerel",
-      "title": "Inner structure of Scomber scombrus (1)",
-      "artist": "Chmee2",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Inner_structure_of_Scomber_scombrus_(1).jpg"
-    },
-    {
-      "file": "sardine-1.jpg",
-      "object": "sardine",
-      "title": "Underwater view of the sardine run as a dolphin hunts within dense schools of sardines",
-      "artist": "Stanislav Stelmakhovich",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Underwater_view_of_the_sardine_run_as_a_dolphin_hunts_within_dense_schools_of_sardines.jpg"
-    },
-    {
-      "file": "haddock-1.jpg",
-      "object": "haddock",
-      "title": "Melanogrammus aeglefinus 318932194",
-      "artist": "Vsevolod Rudyi",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Melanogrammus_aeglefinus_318932194.jpg"
-    },
-    {
-      "file": "haddock-2.jpg",
-      "object": "haddock",
-      "title": "Melanogrammus aeglefinus",
-      "artist": "H. L. Todd",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Melanogrammus_aeglefinus.jpg"
-    },
-    {
       "file": "plaice-1.jpg",
       "object": "plaice",
       "title": "Pleuronectes platessa",
@@ -2975,38 +2751,6 @@
       "artist": "Julien Renoult",
       "license": "CC BY 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Dicentrarchus_labrax_177025102.jpg"
-    },
-    {
-      "file": "barracuda-1.jpg",
-      "object": "barracuda",
-      "title": "Bicudas (Sphyraena viridensis), Cabo de Palos, España, 2022-07-15, DD 09",
-      "artist": "Diego Delso",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Bicudas_(Sphyraena_viridensis),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-15,_DD_09.jpg"
-    },
-    {
-      "file": "barracuda-2.jpg",
-      "object": "barracuda",
-      "title": "Banco de gran barracudas (Sphyraena barracuda), parque nacional Ras Muhammad, Egipto, 2022-03-27, DD 116",
-      "artist": "Diego Delso",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Banco_de_gran_barracudas_(Sphyraena_barracuda),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-27,_DD_116.jpg"
-    },
-    {
-      "file": "marlin-1.jpg",
-      "object": "marlin",
-      "title": "Atlantic blue marlin",
-      "artist": "NOAA",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Atlantic_blue_marlin.jpg"
-    },
-    {
-      "file": "marlin-2.jpg",
-      "object": "marlin",
-      "title": "Stamp of Seychelles - Zil Eloigne Sesel - 1980 - Colnect 494218 - Blue Marlin Makaira nigricans",
-      "artist": "Post of Seychelles - Zil Eloigne Sesel",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Stamp_of_Seychelles_-_Zil_Eloigne_Sesel_-_1980_-_Colnect_494218_-_Blue_Marlin_Makaira_nigricans.jpeg"
     },
     {
       "file": "grouper-1.jpg",
@@ -3153,38 +2897,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Heteroconger_hassi_(Spotted_garden_eel).jpg"
     },
     {
-      "file": "great-white-shark-1.jpg",
-      "object": "great-white-shark",
-      "title": "White shark",
-      "artist": "Pterantula (Terry Goss) at en.wikipedia",
-      "license": "CC BY 2.5",
-      "source": "https://commons.wikimedia.org/wiki/File:White_shark.jpg"
-    },
-    {
-      "file": "great-white-shark-2.jpg",
-      "object": "great-white-shark",
-      "title": "Carcharodon carcharias (Linnaeus, 1758) (AM MA120955-3)",
-      "artist": "https://www.aucklandmuseum.com/collections-research/collections/record/am_naturalsciences-object-792543",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Carcharodon_carcharias_(Linnaeus,_1758)_(AM_MA120955-3).jpg"
-    },
-    {
-      "file": "tiger-shark-1.jpg",
-      "object": "tiger-shark",
-      "title": "Tiger shark",
-      "artist": "Albert kok",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Tiger_shark.jpg"
-    },
-    {
-      "file": "tiger-shark-2.png",
-      "object": "tiger-shark",
-      "title": "Galeocerdo cuvier distmap",
-      "artist": "Chris_huh",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Galeocerdo_cuvier_distmap.png"
-    },
-    {
       "file": "basking-shark-1.jpg",
       "object": "basking-shark",
       "title": "Cetorhinus maximus by greg skomal",
@@ -3215,22 +2927,6 @@
       "artist": "Diego Delso",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Tibur%C3%B3n_nodriza_(Ginglymostoma_cirratum),_San_Pedro,_Belice,_2025-12-17,_DD_36.jpg"
-    },
-    {
-      "file": "skate-1.jpg",
-      "object": "skate",
-      "title": "Dipturus laevis",
-      "artist": "NEFSC/NOAA",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Dipturus_laevis.jpg"
-    },
-    {
-      "file": "skate-2.jpg",
-      "object": "skate",
-      "title": "Dipturus laevis 2",
-      "artist": "NMFS/NEFSC Cooperative Monkfish Research Program",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Dipturus_laevis_2.jpg"
     },
     {
       "file": "eagle-ray-1.jpg",
@@ -3409,14 +3105,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Alauda_arvensis_Ehedydd.jpg"
     },
     {
-      "file": "lapwing-1.jpg",
-      "object": "lapwing",
-      "title": "Northern lapwing 2025 09 27 02",
-      "artist": "Alexis Lours",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Northern_lapwing_2025_09_27_02.jpg"
-    },
-    {
       "file": "oystercatcher-1.jpg",
       "object": "oystercatcher",
       "title": "Austernfischer Haematopus ostralegus Iceland RB",
@@ -3463,22 +3151,6 @@
       "artist": "Charles J. Sharp",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Pied_avocet_(Recurvirostra_avosetta).jpg"
-    },
-    {
-      "file": "cormorant-1.jpg",
-      "object": "cormorant",
-      "title": "Phalacrocorax carbo Vic",
-      "artist": "JJ Harrison (https://www.jjharrison.com.au/)",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Phalacrocorax_carbo_Vic.jpg"
-    },
-    {
-      "file": "cormorant-2.jpg",
-      "object": "cormorant",
-      "title": "Phalacrocorax carbo, Hérault River cf01",
-      "artist": "Christian Ferrer",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Phalacrocorax_carbo,_H%C3%A9rault_River_cf01.jpg"
     },
     {
       "file": "gannet-1.jpg",
@@ -3687,22 +3359,6 @@
       "artist": "Zeynel Cebeci",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Streptopelia_decaocto_-_Eurasian_Collared_Dove_05.jpg"
-    },
-    {
-      "file": "partridge-1.jpg",
-      "object": "partridge",
-      "title": "Perdix perdix hispaniensis MHNT PHAS 1996 18",
-      "artist": "Roger Culos",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Perdix_perdix_hispaniensis_MHNT_PHAS_1996_18.jpg"
-    },
-    {
-      "file": "partridge-2.jpg",
-      "object": "partridge",
-      "title": "Alectoris rufa 1873",
-      "artist": "John Gerrard Keulemans",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Alectoris_rufa_1873.jpg"
     },
     {
       "file": "grouse-1.jpg",
