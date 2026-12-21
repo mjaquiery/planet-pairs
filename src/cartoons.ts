@@ -9,6 +9,8 @@ import { SPACE_B } from './drawings/space-b';
 import { SPACE_C } from './drawings/space-c';
 import { SEA_C } from './drawings/sea-c';
 import { SEA_D } from './drawings/sea-d';
+import { SEA_E } from './drawings/sea-e';
+import { SEA_F } from './drawings/sea-f';
 import { BIRDS_C } from './drawings/birds-c';
 import { BIRDS_D } from './drawings/birds-d';
 
@@ -427,6 +429,8 @@ export const DRAWINGS: Partial<Record<PictureId, Drawing>> = {
   ...SEA_B,
   ...SEA_C,
   ...SEA_D,
+  ...SEA_E,
+  ...SEA_F,
   ...BIRDS_A,
   ...BIRDS_B,
   ...BIRDS_C,

@@ -14,6 +14,23 @@ export const THEME_OBJECTS = {
     'sawfish', 'coral',
     // added in the second batch
     'blue-whale', 'sperm-whale', 'porpoise', 'dugong', 'elephant-seal', 'leopard-seal', 'mussel', 'clam', 'limpet', 'whelk', 'barnacle', 'periwinkle', 'conch', 'krill', 'mantis-shrimp', 'spider-crab', 'king-crab', 'horseshoe-crab', 'brittle-star', 'sand-dollar', 'sponge', 'man-o-war', 'christmas-tree-worm', 'dumbo-octopus', 'sea-snake', 'marine-iguana', 'moray-eel', 'mackerel', 'sardine', 'haddock', 'plaice', 'sea-bass', 'barracuda', 'marlin', 'grouper', 'mudskipper', 'triggerfish', 'butterflyfish', 'boxfish', 'frogfish', 'stonefish', 'sea-dragon', 'garden-eel', 'great-white-shark', 'tiger-shark', 'basking-shark', 'nurse-shark', 'skate', 'eagle-ray', 'leatherback-turtle',
+    // fish added for the fish deck
+    'herring', 'john-dory', 'gurnard', 'wrasse', 'lumpsucker', 'pipefish', 'blenny', 'catshark', 'moorish-idol', 'mandarinfish', 'damselfish', 'oarfish', 'coelacanth', 'remora', 'lemon-shark', 'zebra-shark', 'wobbegong', 'mako-shark', 'guitarfish', 'pilot-whale', 'minke-whale',
+  ],
+  // The fish-shaped sea creatures (fish, sharks, rays, whales and dolphins),
+  // for a deck without crabs, shells and the like. A subset of `sea`.
+  fish: [
+    'whale', 'dolphin', 'orca', 'narwhal', 'beluga', 'blue-whale', 'sperm-whale', 'porpoise',
+    'shark', 'hammerhead', 'whale-shark', 'great-white-shark', 'tiger-shark', 'basking-shark',
+    'nurse-shark', 'sawfish', 'stingray', 'manta-ray', 'eagle-ray', 'skate', 'clownfish',
+    'seahorse', 'pufferfish', 'swordfish', 'eel', 'moray-eel', 'garden-eel', 'anglerfish',
+    'flying-fish', 'blobfish', 'lionfish', 'sunfish', 'blue-tang', 'angelfish', 'tuna', 'salmon',
+    'cod', 'parrotfish', 'mackerel', 'sardine', 'haddock', 'plaice', 'sea-bass', 'barracuda',
+    'marlin', 'grouper', 'mudskipper', 'triggerfish', 'butterflyfish', 'boxfish', 'frogfish',
+    'stonefish', 'sea-dragon', 'herring', 'john-dory', 'gurnard', 'wrasse', 'lumpsucker',
+    'pipefish', 'blenny', 'catshark', 'moorish-idol', 'mandarinfish', 'damselfish', 'oarfish',
+    'coelacanth', 'remora', 'lemon-shark', 'zebra-shark', 'wobbegong', 'mako-shark', 'guitarfish',
+    'pilot-whale', 'minke-whale',
   ],
   birds: [
     'owl', 'penguin', 'flamingo', 'parrot', 'duck', 'swan', 'toucan', 'peacock', 'puffin', 'eagle',
@@ -38,11 +55,13 @@ export type NumberId = (typeof THEME_OBJECTS)['numbers'][number];
 export type PictureId = Exclude<ObjectId, NumberId>;
 
 export const THEME_IDS = Object.keys(THEME_OBJECTS) as ThemeId[];
-export const OBJECT_IDS = Object.values(THEME_OBJECTS).flat() as ObjectId[];
+/** Every object once (the fish theme reuses sea objects). */
+export const OBJECT_IDS = [...new Set(Object.values(THEME_OBJECTS).flat())] as ObjectId[];
 
 export const THEMES: Record<ThemeId, { name: string; sample: ObjectId }> = {
   space: { name: 'Space', sample: 'saturn' },
   sea: { name: 'Sea', sample: 'turtle' },
+  fish: { name: 'Fish', sample: 'clownfish' },
   birds: { name: 'Birds', sample: 'owl' },
   numbers: { name: 'Numbers', sample: '7' },
 };
@@ -209,6 +228,27 @@ export const OBJECTS: Record<ObjectId, SpaceObject> = {
   skate: obj('skate', "Skate", '#ffe0cc'),
   'eagle-ray': obj('eagle-ray', "Eagle ray", '#fff0c4'),
   'leatherback-turtle': obj('leatherback-turtle', "Leatherback turtle", '#d0f5ee'),
+  herring: obj('herring', "Herring", '#d4eef7'),
+  'john-dory': obj('john-dory', "John Dory", '#ffe0cc'),
+  gurnard: obj('gurnard', "Gurnard", '#d0f5ee'),
+  wrasse: obj('wrasse', "Wrasse", '#dcecff'),
+  lumpsucker: obj('lumpsucker', "Lumpsucker", '#fff3c2'),
+  pipefish: obj('pipefish', "Pipefish", '#ffd6e0'),
+  blenny: obj('blenny', "Blenny", '#d8f3d0'),
+  catshark: obj('catshark', "Catshark", '#e6dbff'),
+  'moorish-idol': obj('moorish-idol', "Moorish idol", '#d4eef7'),
+  mandarinfish: obj('mandarinfish', "Mandarinfish", '#ffe0cc'),
+  damselfish: obj('damselfish', "Damselfish", '#d0f5ee'),
+  oarfish: obj('oarfish', "Oarfish", '#dcecff'),
+  coelacanth: obj('coelacanth', "Coelacanth", '#fff3c2'),
+  remora: obj('remora', "Remora", '#ffd6e0'),
+  'lemon-shark': obj('lemon-shark', "Lemon shark", '#d8f3d0'),
+  'zebra-shark': obj('zebra-shark', "Zebra shark", '#e6dbff'),
+  wobbegong: obj('wobbegong', "Wobbegong", '#d4eef7'),
+  'mako-shark': obj('mako-shark', "Mako shark", '#ffe0cc'),
+  guitarfish: obj('guitarfish', "Guitarfish", '#d0f5ee'),
+  'pilot-whale': obj('pilot-whale', "Pilot whale", '#dcecff'),
+  'minke-whale': obj('minke-whale', "Minke whale", '#fff3c2'),
   owl: obj('owl', 'Owl', '#efe3d2'),
   penguin: obj('penguin', 'Penguin', '#dcecff'),
   flamingo: obj('flamingo', 'Flamingo', '#ffe0ea'),
