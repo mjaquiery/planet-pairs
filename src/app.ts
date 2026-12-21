@@ -1,5 +1,5 @@
 import { cartoonSvg } from './cartoons';
-import { h, html, onTap, reducedMotion, wait } from './dom';
+import { h, html, onPress, onTap, reducedMotion, wait } from './dom';
 import {
   canPlay,
   cardsForObject,
@@ -72,10 +72,29 @@ export class App {
     el.classList.add('screen', 'entering');
     this.root.append(el);
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('entering')));
+    if (el.classList.contains('menu') && !el.classList.contains('credits')) this.scrollCue(el);
     if (old) {
       old.classList.add('leaving');
       setTimeout(() => old.remove(), 500);
     }
+  }
+
+  /**
+   * Menus scroll when they don't fit (small phones). While more lies below,
+   * the bottom edge fades and a bouncing arrow shows; tapping it scrolls.
+   */
+  private scrollCue(menu: HTMLElement): void {
+    const arrow = h('button', { class: 'scroll-cue-btn', 'aria-label': 'Scroll down' });
+    arrow.innerHTML = ICONS.down;
+    onPress(arrow, () => menu.scrollBy({ top: menu.clientHeight * 0.7, behavior: 'smooth' }));
+    menu.append(h('div', { class: 'scroll-cue' }, arrow));
+    const update = () =>
+      menu.classList.toggle('more-below', menu.scrollTop + menu.clientHeight < menu.scrollHeight - 8);
+    menu.addEventListener('scroll', update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(menu);
+    for (const child of menu.children) ro.observe(child);
+    update();
   }
 
   private showSplash(): void {
@@ -103,7 +122,7 @@ export class App {
     if (back) {
       const b = h('button', { class: 'icon-btn', 'aria-label': 'Back' });
       b.innerHTML = ICONS.back;
-      onTap(b, () => {
+      onPress(b, () => {
         this.sound.tap();
         back();
       });
@@ -115,7 +134,7 @@ export class App {
     const mute = h('button', { class: 'icon-btn', 'aria-label': 'Sound on or off' });
     const paint = () => (mute.innerHTML = this.sound.muted ? ICONS.soundOff : ICONS.soundOn);
     paint();
-    onTap(mute, () => {
+    onPress(mute, () => {
       this.sound.muted = !this.sound.muted;
       this.store.setMuted(this.sound.muted);
       paint();
@@ -125,7 +144,7 @@ export class App {
     if (!back) {
       const info = h('button', { class: 'icon-btn', 'aria-label': 'Picture credits' });
       info.innerHTML = ICONS.info;
-      onTap(info, () => this.showCredits());
+      onPress(info, () => this.showCredits());
       right.append(info);
     }
     bar.append(right);
@@ -143,7 +162,7 @@ export class App {
     if (saved && !isWon(saved)) {
       const resume = h('button', { class: 'choice resume', 'aria-label': 'Carry on playing' });
       resume.innerHTML = `<span class="choice-icon play">${ICONS.play}</span><span class="choice-label">Carry on</span>`;
-      onTap(resume, () => {
+      onPress(resume, () => {
         this.sound.tap();
         this.startGame(restoreGame(saved));
       });
@@ -156,7 +175,7 @@ export class App {
       const mini = h('span', { class: 'mini-grid', style: `--cols:${fit.cols};--rows:${fit.rows}` });
       for (let i = 0; i < size; i++) mini.append(h('span', { class: 'mini-card' }));
       btn.append(mini, h('span', { class: 'choice-label big-number' }, String(size)));
-      onTap(btn, () => {
+      onPress(btn, () => {
         this.sound.tap();
         this.showModeMenu(size);
       });
@@ -215,7 +234,7 @@ export class App {
       pic = `<span class="mode-pic photo">${file ? `<img src="${photoUrl(file)}" alt="">` : ''}</span>`;
     }
     btn.innerHTML = `${pic}<span class="choice-label">${name}</span>`;
-    onTap(btn, () => {
+    onPress(btn, () => {
       if (!ok) return;
       this.sound.tap();
       const game = createGame(size, theme, mode, PHOTO_LIBRARY);
@@ -613,11 +632,11 @@ class GameView {
     again.innerHTML = ICONS.replay;
     const home = h('button', { class: 'big-btn home', 'aria-label': 'Main menu' });
     home.innerHTML = ICONS.home;
-    onTap(again, () => {
+    onPress(again, () => {
       this.sound.tap();
       this.actions.replay();
     });
-    onTap(home, () => {
+    onPress(home, () => {
       this.sound.tap();
       this.actions.home();
     });

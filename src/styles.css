@@ -197,7 +197,72 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3vmin;
+  --menu-gap: 3vmin;
+  gap: var(--menu-gap);
+  /* Menus scroll when they don't fit; everything else stays put. */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.menu > * {
+  flex-shrink: 0;
+}
+
+/* Fade and a bouncing arrow at the bottom while there's more to see. */
+.scroll-cue {
+  position: sticky;
+  bottom: 0;
+  align-self: stretch;
+  height: 0;
+  margin-top: calc(-1 * var(--menu-gap));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.scroll-cue::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  bottom: calc(-1 * max(16px, env(safe-area-inset-bottom)));
+  height: 90px;
+  background: linear-gradient(transparent, var(--space-1) 85%);
+}
+
+.scroll-cue-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  border-radius: 50%;
+  background: #ffffff2e;
+  display: grid;
+  place-items: center;
+  animation: cue-bob 1.4s var(--ease) infinite;
+}
+
+.scroll-cue-btn svg {
+  width: 30px;
+  height: 30px;
+}
+
+.menu.more-below .scroll-cue {
+  opacity: 1;
+}
+
+.menu.more-below .scroll-cue-btn {
+  pointer-events: auto;
+}
+
+@keyframes cue-bob {
+  50% {
+    transform: translateY(6px);
+  }
 }
 
 .topbar {
@@ -236,7 +301,7 @@ svg {
 }
 
 .choices {
-  flex: 1;
+  flex: 1 0 auto;
   width: 100%;
   display: flex;
   flex-wrap: wrap;
@@ -378,6 +443,25 @@ svg {
   align-self: center;
 }
 
+/* Portrait phones: a row per picture theme (cartoon, photo), numbers last. */
+@media (orientation: portrait) {
+  .choices.decks {
+    grid-template-columns: repeat(2, auto);
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+  }
+
+  .choices.decks .choice {
+    --choice-w: clamp(84px, min(34vw, 15vh), 220px);
+  }
+
+  .choices.decks .choice.mode-sums {
+    grid-column: 1 / span 2;
+    grid-row: 5;
+    justify-self: center;
+  }
+}
+
 .choice:active {
   transform: translateY(6px) scale(0.97);
   box-shadow: 0 4px 0 #0003;
@@ -453,6 +537,8 @@ svg {
 
 .credits-body {
   width: min(900px, 100%);
+  flex-shrink: 1;
+  min-height: 0;
   overflow-y: auto;
   touch-action: pan-y;
   flex: 1;
@@ -963,5 +1049,35 @@ svg {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* Short landscape phones: tighter chrome so the menus fit without scrolling. */
+@media (max-height: 500px) {
+  .menu {
+    --menu-gap: 2vmin;
+  }
+
+  .icon-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .icon-btn svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .menu-spacer {
+    display: none;
+  }
+
+  .hard-toggle {
+    padding: 8px 18px;
+    margin-bottom: 0;
+  }
+
+  .choices.decks .choice {
+    --choice-w: clamp(76px, min(16vw, 22vh), 240px);
   }
 }

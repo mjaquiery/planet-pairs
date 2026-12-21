@@ -9,8 +9,8 @@ for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
 document.addEventListener(
   'touchmove',
   (e) => {
-    // Only the credits list is allowed to scroll.
-    if (!(e.target as Element).closest?.('.credits-body')) e.preventDefault();
+    // Only menus and the credits list are allowed to scroll.
+    if (!(e.target as Element).closest?.('.menu, .credits-body')) e.preventDefault();
   },
   { passive: false },
 );
