@@ -450,5 +450,350 @@
   "raven": [
     "File:Corvus corax (NPS).jpg",
     "File:Jubilee and Munin, Ravens, Tower of London 2016-04-30.jpg"
+  ],
+  "ceres": [],
+  "pluto": [
+    "File:Pluto-01 Stern 03 Pluto Color TXT.jpg",
+    "File:Pluto in True Color - High-Res.jpg"
+  ],
+  "haumea": [],
+  "makemake": [],
+  "gonggong": [],
+  "orcus": [
+    "File:Orcus-Vanth discovery.jpg",
+    "File:Orcus-vanth hst.jpg"
+  ],
+  "sedna": [
+    "File:Sedna PRC2004-14d.jpg",
+    "File:The relative reflectance spectrum of (90377) Sedna (black circles) and the spectrum of the nearby sky (geminiann05005a).jpg"
+  ],
+  "eris": [
+    "File:Hubble Dysnomia orbit overlay.jpg",
+    "File:Eris and Dysnomia (captured by the Hubble Space Telescope).jpg"
+  ],
+  "quaoar": [],
+  "io": [
+    "File:Io highest resolution true color.jpg",
+    "File:Io mosaic in true color.png"
+  ],
+  "europa": [],
+  "titan": [],
+  "comet": [
+    "File:Comet NEOWISE (16 July 2020) 2 (50121426266).jpg",
+    "File:Comet NEOWISE (16 July 2020) 1 (50121426166).jpg"
+  ],
+  "asteroid": [],
+  "orion-nebula": [],
+  "crab-nebula": [],
+  "ring-nebula": [
+    "File:M57 The Ring Nebula.JPG",
+    "File:Ring Nebula.jpg"
+  ],
+  "pillars-of-creation": [
+    "File:Pillars of creation 2014 HST WFC3-UVIS full-res denoised.jpg",
+    "File:Pillars of Creation (NIRCam Image).jpg"
+  ],
+  "spiral-galaxy": [
+    "File:M74 Galaxy.png",
+    "File:M74 3.6 5.8 8.0 microns spitzer.png"
+  ],
+  "ring-galaxy": [
+    "File:Hoag's object.jpg",
+    "File:Hoags Object.jpg"
+  ],
+  "milky-way": [],
+  "black-hole": [],
+  "star-cluster": [],
+  "iss": [],
+  "tiangong": [
+    "File:Chinese Tiangong Space Station.jpg",
+    "File:Basic space experiment cabinet of Tiangong space station.jpg"
+  ],
+  "hubble": [],
+  "voyager": [
+    "File:Voyager spacecraft.jpg",
+    "File:Voyager spacecraft (cropped2).jpg"
+  ],
+  "jwst": [],
+  "curiosity": [
+    "File:Curiosity rover first selfie at Rocknest Sol 85 (53095922486).jpg",
+    "File:Curiosity rover selfie at Mont Mercou Sol 3070 (53677088587).jpg"
+  ],
+  "perseverance": [
+    "File:NASA's Ingenuity helicopter on Mars by Perseverance Mastcam-Z, Sol 768 (53475637956).jpg",
+    "File:Perseverance Landing Skycrane.jpg"
+  ],
+  "space-shuttle": [
+    "File:STS120LaunchHiRes-edit1.jpg",
+    "File:Space Shuttle Columbia launching.jpg"
+  ],
+  "saturn-v": [
+    "File:Apollo 11 Launch2.jpg",
+    "File:S-IC engines and Von Braun.jpg"
+  ],
+  "sputnik": [],
+  "lunar-module": [],
+  "astronaut": [
+    "File:STS-116 spacewalk 1.jpg",
+    "File:Bruce McCandless II during EVA in 1984.jpg"
+  ],
+  "blue-whale": [],
+  "sperm-whale": [],
+  "porpoise": [],
+  "dugong": [
+    "File:Dugong Marsa Alam.jpg",
+    "File:Dugong (Dugong dugon) (Ifremer 00617-72913).jpg"
+  ],
+  "elephant-seal": [],
+  "leopard-seal": [
+    "File:Antarctic Sound-2016-Brown Bluff–Leopard seal (Hydrurga leptonyx) 05.jpg",
+    "File:Antarctic Sound-2016-Brown Bluff–Leopard seal (Hydrurga leptonyx) 04.jpg"
+  ],
+  "mussel": [],
+  "clam": [],
+  "limpet": [
+    "File:Altamira Patella vulgata Édouard Harlé MHNT.PRE.20120.0.608.jpg",
+    "File:Patella vulgata 01.JPG"
+  ],
+  "whelk": [
+    "File:Buccinum undatum - Hydractinia echinata 07.JPG",
+    "File:Buccinum undatum 01.JPG"
+  ],
+  "barnacle": [],
+  "periwinkle": [],
+  "conch": [
+    "File:Lobatus gigas 01.jpg",
+    "File:Strombus gigas (queen conch) 4 (49051596043).jpg"
+  ],
+  "krill": [
+    "File:Antarctic krill (Euphausia superba).jpg",
+    "File:Hydrodynamics of the fast-start caridoid escape response in Antarctic krill, Euphausia superba - Figure 9.jpg"
+  ],
+  "mantis-shrimp": [
+    "File:Odontodactylus scyllarus1.jpg",
+    "File:Camarón mantis (Odontodactylus scyllarus), Anilao, Filipinas, 2023-08-24, DD 164.jpg"
+  ],
+  "spider-crab": [
+    "File:Macrocheira kaempferi.jpg",
+    "File:Giant Japanese spider crab (Macrocheira kaempferi) at the Shedd Aquarium, Chicago, IL (6802024350).jpg"
+  ],
+  "king-crab": [
+    "File:Paralithodes camtschaticus, 1.jpg",
+    "File:Paralithodes camtschaticus cheliped.jpg"
+  ],
+  "horseshoe-crab": [],
+  "brittle-star": [
+    "File:Brittle Star Ophiuroidea mouth.jpg",
+    "File:Ophiuroidea Brittle Star arm.jpg"
+  ],
+  "sand-dollar": [],
+  "sponge": [
+    "File:Sponge and strawberry anemones at Windtoy Reef PA180146.jpg",
+    "File:Anemones on Sponge at Bill Liltved's Reef P9030133.jpg"
+  ],
+  "man-o-war": [
+    "File:Physalia physalis.009 - Praia do Ril (Burela).jpg",
+    "File:Physalia physalis.008 - Praia do Perdouro (Burela).jpg"
+  ],
+  "christmas-tree-worm": [
+    "File:Spirobranchus giganteus (Christmastree Worm - yellow variation).jpg",
+    "File:Spirobranchus giganteus (Red and white christmas tree worm).jpg"
+  ],
+  "dumbo-octopus": [
+    "File:Dumbo octopus Guayanilla Canyon 16 April 2015.png",
+    "File:Grimpoteuthis discoveryi.jpg"
+  ],
+  "sea-snake": [],
+  "marine-iguana": [],
+  "moray-eel": [],
+  "mackerel": [],
+  "sardine": [],
+  "haddock": [],
+  "plaice": [
+    "File:Pleuronectes platessa.jpg",
+    "File:Pleuronectidae Pleuronectes platessa 1.jpg"
+  ],
+  "sea-bass": [],
+  "barracuda": [],
+  "marlin": [],
+  "grouper": [
+    "File:Cherna arábiga (Cephalopholis hemistiktos), islas Ad Dimaniyat, Omán, 2024-08-16, DD 65.jpg",
+    "File:Cherna arábiga (Cephalopholis hemistiktos), islas Ad Dimaniyat, Omán, 2024-08-13, DD 92.jpg"
+  ],
+  "mudskipper": [],
+  "triggerfish": [],
+  "butterflyfish": [],
+  "boxfish": [
+    "File:Ostracion cubicus Réunion.jpg",
+    "File:Kofferfisch (Ostracion cubicus) 02.jpg"
+  ],
+  "frogfish": [],
+  "stonefish": [
+    "File:Synanceia verrucosa Prague 2011 2.jpg",
+    "File:Synanceia verrucosa2.jpg"
+  ],
+  "sea-dragon": [
+    "File:A-spectacular-new-species-of-seadragon-(Syngnathidae)-rsos140458-g3.jpg",
+    "File:Oceanário de Lisboa (5) - Mar 2010.jpg"
+  ],
+  "garden-eel": [],
+  "great-white-shark": [
+    "File:White shark.jpg",
+    "File:Carcharodon carcharias skeleton (flipped).jpg"
+  ],
+  "tiger-shark": [
+    "File:Tiger shark.jpg",
+    "File:Tiger shark (Galeocerdo cuvier) autopsy 2.jpg"
+  ],
+  "basking-shark": [
+    "File:Cetorhinus maximus by greg skomal.JPG",
+    "File:Cetorhinus maximus piel axial JGuallart macrofotografia.jpg"
+  ],
+  "nurse-shark": [],
+  "skate": [],
+  "eagle-ray": [
+    "File:Spotted Eagle Ray (Aetobatus narinari)2.jpg",
+    "File:Aetobatus narinari, Hawaii.jpg"
+  ],
+  "leatherback-turtle": [],
+  "snowy-owl": [
+    "File:Búho nival (Bubo scandiacus), Arcos de la Frontera, Cádiz, España, 2015-12-08, DD 03.JPG",
+    "File:Bubo scandiacus - Karlsruhe Zoo 01.jpg"
+  ],
+  "barn-owl": [],
+  "great-tit": [],
+  "long-tailed-tit": [
+    "File:Aegithalos caudatus front-on 2.jpg",
+    "File:Long-tailed tit Gennevilliers 01.jpg"
+  ],
+  "greenfinch": [
+    "File:Chloris chloris (profile).jpg",
+    "File:Chloris chloris female.jpg"
+  ],
+  "nuthatch": [],
+  "song-thrush": [
+    "File:Turdus philomelos MHNT ZOO 2010 11 187 Courtalain.jpg",
+    "File:Song thrush (Turdus philomelos philomelos).jpg"
+  ],
+  "yellowhammer": [],
+  "skylark": [],
+  "lapwing": [],
+  "oystercatcher": [],
+  "curlew": [
+    "File:Curlew (Numenius arquata) in flight.jpg",
+    "File:Numenius arquata MHNT.jpg"
+  ],
+  "avocet": [],
+  "cormorant": [
+    "File:Phalacrocorax carbo Vic.jpg",
+    "File:Phalacrocorax carbo, Egretta garzetta and Mareca strepera in Taudha Lake.jpg"
+  ],
+  "gannet": [
+    "File:Morus bassanus adu.jpg",
+    "File:Morus bassanus - Wilhelma 01.jpg"
+  ],
+  "tern": [
+    "File:Eidersperr sterna paradisaea suchflug.jpg",
+    "File:Sterna paradisaea, Prince William Sound, Alaska 2016-07-06.jpg"
+  ],
+  "moorhen": [
+    "File:Common moorhen (Gallinula chloropus) France.jpg",
+    "File:Common Moorhen 2025 10 25 03.jpg"
+  ],
+  "coot": [
+    "File:Eurasian coot (Fulica atra) with chicks.jpg",
+    "File:Eurasian Coot 2025 11 30 03.jpg"
+  ],
+  "mandarin-duck": [
+    "File:Aix galericulata (Linnaeus 1758).jpg",
+    "File:Mandarin duck (Aix galericulata).jpg"
+  ],
+  "grebe": [],
+  "red-kite": [
+    "File:Milvus migrans head.jpg",
+    "File:Obernberg am Inn Adlerwarte Rotmilan-0136.jpg"
+  ],
+  "buzzard": [],
+  "kestrel": [],
+  "osprey": [
+    "File:OspreyNASA.jpg",
+    "File:Balbuzard pecheur Lac de Tunis.jpg"
+  ],
+  "goldcrest": [
+    "File:Goldcrest 2025 11 21 05.jpg",
+    "File:Goldcrest 1.jpg"
+  ],
+  "jackdaw": [
+    "File:CROP. Corvus monedula, naakka, Naantalin hautausmaa, Naantali, 8.11.2011..jpg",
+    "File:Western Jackdaw 2025 05 23 03.jpg"
+  ],
+  "dove": [],
+  "partridge": [
+    "File:Perdix perdix hispaniensis MHNT PHAS 1996 18.jpg",
+    "File:Perdix perdix MHNT.ZOO.2010.11.5.10.jpg"
+  ],
+  "grouse": [],
+  "quail": [
+    "File:California Quail (49035954988).jpg",
+    "File:Coturnix coturnix confisa MHNT.ZOO.2010.11.7.1.jpg"
+  ],
+  "guinea-fowl": [
+    "File:Helmeted guineafowl (Numida meleagris damarensis) head.jpg",
+    "File:Gallina de Guinea (Numida meleagris), parque nacional Kruger, Sudáfrica, 2018-07-25, DD 48.jpg"
+  ],
+  "macaw": [
+    "File:Ara ararauna Luc Viatour.jpg",
+    "File:Ara ararauna (Linnaeus 1758).jpg"
+  ],
+  "lovebird": [],
+  "cockatiel": [
+    "File:Nymphicus hollandicus MHNT.ZOO.2010.11.148.28.jpg",
+    "File:Nymphicus hollandicus - Forst 01.jpg"
+  ],
+  "hornbill": [],
+  "roadrunner": [],
+  "cassowary": [
+    "File:Casuarius casuarius MHNT.ZOO.2010.11.1.9.jpg",
+    "File:Skull of cassowary (Casuarius casuarius), Paris - 2025.jpg"
+  ],
+  "secretary-bird": [
+    "File:Secretario (Sagittarius serpentarius), parque nacional de Amboseli, Kenia, 2024-05-23, DD 13.jpg",
+    "File:Secretary bird (Sagittarius serpentarius), Buffalo Springs National Reserve.jpg"
+  ],
+  "shoebill": [],
+  "spoonbill": [
+    "File:2019-02-15 074 Roseate spoonbill (Platalea ajaja) at Sian Ka'an Biosphere Reserve, Mexico.jpg",
+    "File:African Spoonbill-001.jpg"
+  ],
+  "ibis": [
+    "File:Scarlet ibis (Eudocimus ruber) roosting.jpg",
+    "File:Ibis rouge (Eudocimus ruber).jpg"
+  ],
+  "egret": [
+    "File:Egretta garzetta of Shenzhen River (6).jpg",
+    "File:Egretta garzetta of Shenzhen River (16).jpg"
+  ],
+  "condor": [],
+  "blue-jay": [
+    "File:Blue jay in PP (30960).jpg",
+    "File:Cyanocitta-cristata-004.jpg"
+  ],
+  "cardinal": [
+    "File:Male northern cardinal in Central Park (52612).jpg",
+    "File:Cardinalis phoeniceus from Venezuela.jpg"
+  ],
+  "kakapo": [
+    "File:Strigops habroptilus 1.jpg",
+    "File:Strigops habroptilus 1-1c.jpg"
+  ],
+  "hoopoe": [],
+  "bee-eater": [],
+  "blue-footed-booby": [
+    "File:Piquero patiazul (Sula nebouxii), isla Lobos, islas Galápagos, Ecuador, 2015-07-25, DD 35.JPG",
+    "File:Piquero patiazul (Sula nebouxii), Punta Pitt, isla de San Cristóbal, islas Galápagos, Ecuador, 2015-07-24, DD 42.JPG"
+  ],
+  "waxwing": [
+    "File:Nederlandsche vogelen (KB) - Bombycilla garrulus (201pl).jpg",
+    "File:Cynffon Sidan Bombycilla garrulus.jpg"
   ]
 }
