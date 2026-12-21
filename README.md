@@ -60,7 +60,9 @@ in `scripts/photo-search.json` (skipping anything in
 source list for review;
 `npm run fetch-photos` downloads them into `public/photos/` (reusing
 photos it already has) and writes the attribution into `src/photos.json`, which the in-app credits screen (ⓘ)
-shows. Only public-domain and Creative Commons files are accepted. An
+shows. Only public-domain and Creative Commons files are accepted. If a
+bundled photo fails to load (and isn't cached), the game shows the same
+photo from Commons instead. An
 object needs at least two photos to be in a photo deck, so a few creatures
 (such as the dodo, and the far-off dwarf planets, which have only been
 seen as dots) are in the cartoon deck only, where Commons has no photos

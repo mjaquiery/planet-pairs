@@ -1,5 +1,6 @@
 import './styles.css';
 import { App } from './app';
+import { useRemotePhotoFallback } from './photos';
 
 // Stop pinch-zoom, double-tap zoom and page bounce on iPad.
 for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
@@ -14,6 +15,8 @@ document.addEventListener(
   { passive: false },
 );
 document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+useRemotePhotoFallback();
 
 new App(document.getElementById('app')!).start();
 
