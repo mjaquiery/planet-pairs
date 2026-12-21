@@ -451,7 +451,10 @@
     "File:Corvus corax (NPS).jpg",
     "File:Jubilee and Munin, Ravens, Tower of London 2016-04-30.jpg"
   ],
-  "ceres": [],
+  "ceres": [
+    "File:Images of the Asteroid Ceres Rotation (opo0527e).jpg",
+    "File:Ceres Rotation.jpg"
+  ],
   "pluto": [
     "File:Pluto-01 Stern 03 Pluto Color TXT.jpg",
     "File:Pluto in True Color - High-Res.jpg"
@@ -461,20 +464,29 @@
     "File:Io mosaic in true color.png"
   ],
   "europa": [
-    "File:PIA19048 realistic color Europa mosaic edited.jpg"
+    "File:PIA19048 realistic color Europa mosaic edited.jpg",
+    "File:The Reddish Bands of Europa (25138492987)-rotated.jpg"
   ],
   "titan": [
     "File:Titan globe.jpg",
     "File:Titan in true color by Kevin M. Gill.jpg"
   ],
   "comet": [
-    "File:Comet McNaught CJB.jpg"
+    "File:Comet McNaught CJB.jpg",
+    "File:Comet McNaught (img 4937).jpg"
   ],
-  "asteroid": [],
+  "asteroid": [
+    "File:Dawn logo.png",
+    "File:Vesta - Dawn (43193614815).png"
+  ],
   "orion-nebula": [
-    "File:Orion Nebula - Hubble 2006 mosaic 18000.jpg"
+    "File:Orion Nebula - Hubble 2006 mosaic 18000.jpg",
+    "File:Hubble Optical Image of Orion Nebula (2007-orion-more-2).jpg"
   ],
-  "crab-nebula": [],
+  "crab-nebula": [
+    "File:Crab Nebula.jpg",
+    "File:M1, NGC 1952, Crab Nebula (noao-02673).jpg"
+  ],
   "ring-nebula": [
     "File:M57 The Ring Nebula.JPG",
     "File:Ring Nebula.jpg"
@@ -492,7 +504,8 @@
     "File:Hoags Object.jpg"
   ],
   "milky-way": [
-    "File:036 Milky Way during Perseids seen from Oeschinensee with water reflections Photo by Giles Laurent.jpg"
+    "File:036 Milky Way during Perseids seen from Oeschinensee with water reflections Photo by Giles Laurent.jpg",
+    "File:Milky Way Front and Center (iotw2334a).jpg"
   ],
   "black-hole": [
     "File:Black hole - Messier 87.jpg",
@@ -527,7 +540,8 @@
     "File:Curiosity rover selfie at Mont Mercou Sol 3070 (53677088587).jpg"
   ],
   "perseverance": [
-    "File:Perseverance Landing Skycrane.jpg"
+    "File:Perseverance Landing Skycrane.jpg",
+    "File:Ingenuity on Perseverance rover's belly.jpg"
   ],
   "space-shuttle": [
     "File:STS120LaunchHiRes-edit1.jpg",
@@ -538,7 +552,8 @@
     "File:Saturn V Rocket -- Johnson Space Center.jpg"
   ],
   "sputnik": [
-    "File:Sputnik 1 satellite model.png"
+    "File:Sputnik 1 satellite model.png",
+    "File:Sputnik 1 Arming Key.jpg"
   ],
   "lunar-module": [
     "File:Apollo 15 flag, rover, LM, Irwin.jpg",
@@ -549,10 +564,12 @@
     "File:Bruce McCandless II during EVA in 1984.jpg"
   ],
   "blue-whale": [
-    "File:Faroe stamp 402 blue whale (Balaenoptera musculus) crop.jpg"
+    "File:Faroe stamp 402 blue whale (Balaenoptera musculus) crop.jpg",
+    "File:Blue-whale.jpg"
   ],
   "sperm-whale": [
-    "File:Mother and baby sperm whale.jpg"
+    "File:Mother and baby sperm whale.jpg",
+    "File:Mother and baby sperm whale (cropped).jpg"
   ],
   "porpoise": [],
   "dugong": [
@@ -568,7 +585,8 @@
     "File:Antarctic Sound-2016-Brown Bluff–Leopard seal (Hydrurga leptonyx) 04.jpg"
   ],
   "mussel": [
-    "File:Mytilus edulis 002.jpg"
+    "File:Mytilus edulis 002.jpg",
+    "File:Mytilus edulis var. flavida 01.jpg"
   ],
   "clam": [
     "File:Mercenaria mercenaria.jpg",
@@ -582,7 +600,10 @@
     "File:Buccinum undatum - Hydractinia echinata 07.JPG",
     "File:Buccinum undatum 01.JPG"
   ],
-  "barnacle": [],
+  "barnacle": [
+    "File:FMIB 46461 Group of a common species of acorn-shwll or rock barnacle (Balanus balanoides).jpeg",
+    "File:FMIB 46414 Larval stages of the common rock barnacle (Balanus balanoides).jpeg"
+  ],
   "periwinkle": [
     "File:Littorina littorea 02.JPG"
   ],
@@ -591,7 +612,8 @@
     "File:Strombus gigas (queen conch) 4 (49051596043).jpg"
   ],
   "krill": [
-    "File:Antarctic krill (Euphausia superba).jpg"
+    "File:Antarctic krill (Euphausia superba).jpg",
+    "File:Importance of Antarctic krill in biogeochemical cycles.png"
   ],
   "mantis-shrimp": [
     "File:Odontodactylus scyllarus1.jpg",
@@ -602,13 +624,17 @@
     "File:Giant Japanese spider crab (Macrocheira kaempferi) at the Shedd Aquarium, Chicago, IL (6802024350).jpg"
   ],
   "king-crab": [
-    "File:Paralithodes camtschaticus, 1.jpg"
+    "File:Paralithodes camtschaticus, 1.jpg",
+    "File:Red king crab paralithodes camtschaticus.jpg"
   ],
   "horseshoe-crab": [
     "File:Limulus polyphemus (aq.).jpg",
     "File:Atlantic horseshoe crab (Limulus polyphemus).jpg"
   ],
-  "brittle-star": [],
+  "brittle-star": [
+    "File:Ophiocoma echinata on Agelas clathordes.jpg",
+    "File:ОФИУРА или ЗМЕЕХВОСТКА.Stachelhäuter (Echinodermata).Ophiuroidea 2H1A5224WI.jpg"
+  ],
   "sand-dollar": [
     "File:Sand dollar (Dendraster excentricus) 01.jpg",
     "File:Eccentrik Sand Dollar - Dendraster excentricus (27806020367).jpg"
@@ -626,10 +652,12 @@
     "File:Spirobranchus giganteus (Red and white christmas tree worm).jpg"
   ],
   "dumbo-octopus": [
-    "File:Dumbo octopus Guayanilla Canyon 16 April 2015.png"
+    "File:Dumbo octopus Guayanilla Canyon 16 April 2015.png",
+    "File:Grimpoteuthis 2108m.jpg"
   ],
   "sea-snake": [
-    "File:Hydrophis belcheri - journal.pone.0027373.g005.png"
+    "File:Hydrophis belcheri - journal.pone.0027373.g005.png",
+    "File:Hydrophis platurus 30117195.jpg"
   ],
   "marine-iguana": [
     "File:Iguana marina (Amblyrhynchus cristatus), Las Bachas, isla Santa Cruz, islas Galápagos, Ecuador, 2015-07-23, DD 23.jpg",
@@ -640,11 +668,15 @@
     "File:Murión (Gymnothorax unicolor), Madeira, Portugal, 2019-05-31, DD 49.jpg"
   ],
   "mackerel": [
-    "File:Scomber scombrus.jpg"
+    "File:Scomber scombrus.jpg",
+    "File:Inner structure of Scomber scombrus (1).jpg"
   ],
-  "sardine": [],
+  "sardine": [
+    "File:Underwater view of the sardine run as a dolphin hunts within dense schools of sardines.jpg"
+  ],
   "haddock": [
-    "File:Melanogrammus aeglefinus 318932194.jpg"
+    "File:Melanogrammus aeglefinus 318932194.jpg",
+    "File:Melanogrammus aeglefinus.jpg"
   ],
   "plaice": [
     "File:Pleuronectes platessa.jpg",
@@ -655,10 +687,12 @@
     "File:Dicentrarchus labrax 177025102.jpg"
   ],
   "barracuda": [
-    "File:Bicudas (Sphyraena viridensis), Cabo de Palos, España, 2022-07-15, DD 09.jpg"
+    "File:Bicudas (Sphyraena viridensis), Cabo de Palos, España, 2022-07-15, DD 09.jpg",
+    "File:Banco de gran barracudas (Sphyraena barracuda), parque nacional Ras Muhammad, Egipto, 2022-03-27, DD 116.jpg"
   ],
   "marlin": [
-    "File:Atlantic blue marlin.jpg"
+    "File:Atlantic blue marlin.jpg",
+    "File:Stamp of Seychelles - Zil Eloigne Sesel - 1980 - Colnect 494218 - Blue Marlin Makaira nigricans.jpeg"
   ],
   "grouper": [
     "File:Cherna arábiga (Cephalopholis hemistiktos), islas Ad Dimaniyat, Omán, 2024-08-16, DD 65.jpg",
@@ -697,20 +731,24 @@
     "File:Heteroconger hassi (Spotted garden eel).jpg"
   ],
   "great-white-shark": [
-    "File:White shark.jpg"
+    "File:White shark.jpg",
+    "File:Carcharodon carcharias (Linnaeus, 1758) (AM MA120955-3).jpg"
   ],
   "tiger-shark": [
-    "File:Tiger shark.jpg"
+    "File:Tiger shark.jpg",
+    "File:Galeocerdo cuvier distmap.png"
   ],
   "basking-shark": [
-    "File:Cetorhinus maximus by greg skomal.JPG"
+    "File:Cetorhinus maximus by greg skomal.JPG",
+    "File:Basking Shark.jpg"
   ],
   "nurse-shark": [
     "File:Tiburón nodriza (Ginglymostoma cirratum), San Pedro, Belice, 2025-12-18, DD 02.jpg",
     "File:Tiburón nodriza (Ginglymostoma cirratum), San Pedro, Belice, 2025-12-17, DD 36.jpg"
   ],
   "skate": [
-    "File:Dipturus laevis.jpg"
+    "File:Dipturus laevis.jpg",
+    "File:Dipturus laevis 2.jpg"
   ],
   "eagle-ray": [
     "File:Spotted Eagle Ray (Aetobatus narinari)2.jpg",
@@ -772,7 +810,8 @@
     "File:Pied avocet (Recurvirostra avosetta).jpg"
   ],
   "cormorant": [
-    "File:Phalacrocorax carbo Vic.jpg"
+    "File:Phalacrocorax carbo Vic.jpg",
+    "File:Phalacrocorax carbo, Hérault River cf01.jpg"
   ],
   "gannet": [
     "File:Morus bassanus adu.jpg",
@@ -827,7 +866,8 @@
     "File:Streptopelia decaocto - Eurasian Collared Dove 05.jpg"
   ],
   "partridge": [
-    "File:Perdix perdix hispaniensis MHNT PHAS 1996 18.jpg"
+    "File:Perdix perdix hispaniensis MHNT PHAS 1996 18.jpg",
+    "File:Alectoris rufa 1873.jpg"
   ],
   "grouse": [
     "File:2014-04-21 Lagopus lagopus scotica, Hawsen Burn 1.jpg",
@@ -846,7 +886,8 @@
     "File:Ara ararauna (Linnaeus 1758).jpg"
   ],
   "lovebird": [
-    "File:Rosy-faced lovebird (Agapornis roseicollis roseicollis).jpg"
+    "File:Rosy-faced lovebird (Agapornis roseicollis roseicollis).jpg",
+    "File:Rosy-faced lovebird (Agapornis roseicollis roseicollis) 2.jpg"
   ],
   "cockatiel": [
     "File:Nymphicus hollandicus - Forst 01.jpg",
@@ -861,7 +902,8 @@
     "File:Grand géocoucou.jpg"
   ],
   "cassowary": [
-    "File:Casuariidae Casuarius casuarius 1.1.jpg"
+    "File:Casuariidae Casuarius casuarius 1.1.jpg",
+    "File:Casuarius casuarius 395138117.jpg"
   ],
   "secretary-bird": [
     "File:Secretario (Sagittarius serpentarius), parque nacional de Amboseli, Kenia, 2024-05-23, DD 13.jpg",
