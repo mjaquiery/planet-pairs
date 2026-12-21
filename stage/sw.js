@@ -5,9 +5,20 @@ const SCOPE = new URL(self.registration.scope);
 const CACHE = 'planet-pairs:' + SCOPE.pathname + ':' + VERSION;
 const STAGE = SCOPE.pathname + 'stage/';
 
+// The app itself must be cached for an update to install; photos are cached
+// one by one, best effort, so one failed download (out of hundreds) can't
+// stop a new version installing and leave the old one in place for good.
+const isPhoto = (f) => f.startsWith('photos/');
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(FILES.map((f) => new URL(f, SCOPE).href))),
+    caches.open(CACHE).then(async (cache) => {
+      // Bypass the HTTP cache: GitHub Pages lets browsers keep files for ten
+      // minutes, and caching a stale index.html here would pin the old
+      // version until the next deploy.
+      const req = (f) => new Request(new URL(f, SCOPE).href, { cache: 'reload' });
+      await cache.addAll(FILES.filter((f) => !isPhoto(f)).map(req));
+      await Promise.allSettled(FILES.filter(isPhoto).map((f) => cache.add(req(f))));
+    }),
   );
   self.skipWaiting();
 });
@@ -28,15 +39,30 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
   if (url.pathname.startsWith(STAGE)) return;
+  const home = new URL('./', SCOPE).href;
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
-      const key = req.mode === 'navigate' ? new URL('./', SCOPE).href : url.href.split('#')[0];
-      const hit = await cache.match(key, { ignoreSearch: true });
+      if (req.mode === 'navigate') {
+        // Network first, so a new deploy is picked up; the cached page offline.
+        try {
+          const res = await fetch(req, { cache: 'no-cache' });
+          if (res.ok) return res;
+        } catch {
+          // Offline: fall through to the cached page.
+        }
+        const page = await cache.match(home);
+        if (page) return page;
+        return fetch(req);
+      }
+      const hit = await cache.match(url.href.split('#')[0], { ignoreSearch: true });
       if (hit) return hit;
       try {
-        return await fetch(req);
+        const res = await fetch(req);
+        // Keep anything fetched late (e.g. a photo that failed at install).
+        if (res.ok) void cache.put(req, res.clone());
+        return res;
       } catch (err) {
-        const fallback = await cache.match(new URL('./', SCOPE).href);
+        const fallback = await cache.match(home);
         if (fallback) return fallback;
         throw err;
       }
