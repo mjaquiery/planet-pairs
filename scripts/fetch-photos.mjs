@@ -50,15 +50,18 @@ async function api(params) {
   return res.json();
 }
 
+// Commons answers a busy search with an error in a 200 reply, so retry.
 async function suggest(name, limit = 12) {
-  const r = await api({
-    action: 'query',
-    list: 'search',
-    srnamespace: '6',
-    srlimit: String(limit),
-    srsearch: `${searches[name] ?? name.replace(/-/g, ' ')} filetype:bitmap`,
-  });
-  return (r.query?.search ?? []).map((s) => s.title);
+  // Leave out eggs, skeletons and diagrams, which a toddler can't match.
+  const srsearch = `${searches[name] ?? name.replace(/-/g, ' ')} -egg -eggs -skeleton -diagram filetype:bitmap`;
+  for (let attempt = 0; ; attempt++) {
+    await sleep(1000);
+    const r = await api({ action: 'query', list: 'search', srnamespace: '6', srlimit: String(limit), srsearch });
+    if (r.query) return r.query.search.map((s) => s.title);
+    console.log(`search for ${name} failed: ${r.error?.code ?? 'no result'} ${r.error?.info ?? ''}`);
+    if (attempt >= 4) return [];
+    await sleep(5000 * 2 ** attempt);
+  }
 }
 
 // Photos from the previous run, by Commons page, so unchanged ones are

@@ -456,32 +456,13 @@
     "File:Pluto-01 Stern 03 Pluto Color TXT.jpg",
     "File:Pluto in True Color - High-Res.jpg"
   ],
-  "haumea": [],
-  "makemake": [],
-  "gonggong": [],
-  "orcus": [
-    "File:Orcus-Vanth discovery.jpg",
-    "File:Orcus-vanth hst.jpg"
-  ],
-  "sedna": [
-    "File:Sedna PRC2004-14d.jpg",
-    "File:The relative reflectance spectrum of (90377) Sedna (black circles) and the spectrum of the nearby sky (geminiann05005a).jpg"
-  ],
-  "eris": [
-    "File:Hubble Dysnomia orbit overlay.jpg",
-    "File:Eris and Dysnomia (captured by the Hubble Space Telescope).jpg"
-  ],
-  "quaoar": [],
   "io": [
     "File:Io highest resolution true color.jpg",
     "File:Io mosaic in true color.png"
   ],
   "europa": [],
   "titan": [],
-  "comet": [
-    "File:Comet NEOWISE (16 July 2020) 2 (50121426266).jpg",
-    "File:Comet NEOWISE (16 July 2020) 1 (50121426166).jpg"
-  ],
+  "comet": [],
   "asteroid": [],
   "orion-nebula": [],
   "crab-nebula": [],
@@ -506,8 +487,7 @@
   "star-cluster": [],
   "iss": [],
   "tiangong": [
-    "File:Chinese Tiangong Space Station.jpg",
-    "File:Basic space experiment cabinet of Tiangong space station.jpg"
+    "File:Chinese Tiangong Space Station.jpg"
   ],
   "hubble": [],
   "voyager": [
@@ -520,7 +500,6 @@
     "File:Curiosity rover selfie at Mont Mercou Sol 3070 (53677088587).jpg"
   ],
   "perseverance": [
-    "File:NASA's Ingenuity helicopter on Mars by Perseverance Mastcam-Z, Sol 768 (53475637956).jpg",
     "File:Perseverance Landing Skycrane.jpg"
   ],
   "space-shuttle": [
@@ -528,8 +507,7 @@
     "File:Space Shuttle Columbia launching.jpg"
   ],
   "saturn-v": [
-    "File:Apollo 11 Launch2.jpg",
-    "File:S-IC engines and Von Braun.jpg"
+    "File:Apollo 11 Launch2.jpg"
   ],
   "sputnik": [],
   "lunar-module": [],
@@ -566,8 +544,7 @@
     "File:Strombus gigas (queen conch) 4 (49051596043).jpg"
   ],
   "krill": [
-    "File:Antarctic krill (Euphausia superba).jpg",
-    "File:Hydrodynamics of the fast-start caridoid escape response in Antarctic krill, Euphausia superba - Figure 9.jpg"
+    "File:Antarctic krill (Euphausia superba).jpg"
   ],
   "mantis-shrimp": [
     "File:Odontodactylus scyllarus1.jpg",
@@ -578,17 +555,12 @@
     "File:Giant Japanese spider crab (Macrocheira kaempferi) at the Shedd Aquarium, Chicago, IL (6802024350).jpg"
   ],
   "king-crab": [
-    "File:Paralithodes camtschaticus, 1.jpg",
-    "File:Paralithodes camtschaticus cheliped.jpg"
+    "File:Paralithodes camtschaticus, 1.jpg"
   ],
   "horseshoe-crab": [],
-  "brittle-star": [
-    "File:Brittle Star Ophiuroidea mouth.jpg",
-    "File:Ophiuroidea Brittle Star arm.jpg"
-  ],
+  "brittle-star": [],
   "sand-dollar": [],
   "sponge": [
-    "File:Sponge and strawberry anemones at Windtoy Reef PA180146.jpg",
     "File:Anemones on Sponge at Bill Liltved's Reef P9030133.jpg"
   ],
   "man-o-war": [
@@ -600,8 +572,7 @@
     "File:Spirobranchus giganteus (Red and white christmas tree worm).jpg"
   ],
   "dumbo-octopus": [
-    "File:Dumbo octopus Guayanilla Canyon 16 April 2015.png",
-    "File:Grimpoteuthis discoveryi.jpg"
+    "File:Dumbo octopus Guayanilla Canyon 16 April 2015.png"
   ],
   "sea-snake": [],
   "marine-iguana": [],
@@ -633,21 +604,17 @@
     "File:Synanceia verrucosa2.jpg"
   ],
   "sea-dragon": [
-    "File:A-spectacular-new-species-of-seadragon-(Syngnathidae)-rsos140458-g3.jpg",
     "File:Oceanário de Lisboa (5) - Mar 2010.jpg"
   ],
   "garden-eel": [],
   "great-white-shark": [
-    "File:White shark.jpg",
-    "File:Carcharodon carcharias skeleton (flipped).jpg"
+    "File:White shark.jpg"
   ],
   "tiger-shark": [
-    "File:Tiger shark.jpg",
-    "File:Tiger shark (Galeocerdo cuvier) autopsy 2.jpg"
+    "File:Tiger shark.jpg"
   ],
   "basking-shark": [
-    "File:Cetorhinus maximus by greg skomal.JPG",
-    "File:Cetorhinus maximus piel axial JGuallart macrofotografia.jpg"
+    "File:Cetorhinus maximus by greg skomal.JPG"
   ],
   "nurse-shark": [],
   "skate": [],
@@ -672,7 +639,6 @@
   ],
   "nuthatch": [],
   "song-thrush": [
-    "File:Turdus philomelos MHNT ZOO 2010 11 187 Courtalain.jpg",
     "File:Song thrush (Turdus philomelos philomelos).jpg"
   ],
   "yellowhammer": [],
@@ -680,13 +646,11 @@
   "lapwing": [],
   "oystercatcher": [],
   "curlew": [
-    "File:Curlew (Numenius arquata) in flight.jpg",
-    "File:Numenius arquata MHNT.jpg"
+    "File:Curlew (Numenius arquata) in flight.jpg"
   ],
   "avocet": [],
   "cormorant": [
-    "File:Phalacrocorax carbo Vic.jpg",
-    "File:Phalacrocorax carbo, Egretta garzetta and Mareca strepera in Taudha Lake.jpg"
+    "File:Phalacrocorax carbo Vic.jpg"
   ],
   "gannet": [
     "File:Morus bassanus adu.jpg",
@@ -729,14 +693,10 @@
   ],
   "dove": [],
   "partridge": [
-    "File:Perdix perdix hispaniensis MHNT PHAS 1996 18.jpg",
-    "File:Perdix perdix MHNT.ZOO.2010.11.5.10.jpg"
+    "File:Perdix perdix hispaniensis MHNT PHAS 1996 18.jpg"
   ],
   "grouse": [],
-  "quail": [
-    "File:California Quail (49035954988).jpg",
-    "File:Coturnix coturnix confisa MHNT.ZOO.2010.11.7.1.jpg"
-  ],
+  "quail": [],
   "guinea-fowl": [
     "File:Helmeted guineafowl (Numida meleagris damarensis) head.jpg",
     "File:Gallina de Guinea (Numida meleagris), parque nacional Kruger, Sudáfrica, 2018-07-25, DD 48.jpg"
@@ -747,15 +707,11 @@
   ],
   "lovebird": [],
   "cockatiel": [
-    "File:Nymphicus hollandicus MHNT.ZOO.2010.11.148.28.jpg",
     "File:Nymphicus hollandicus - Forst 01.jpg"
   ],
   "hornbill": [],
   "roadrunner": [],
-  "cassowary": [
-    "File:Casuarius casuarius MHNT.ZOO.2010.11.1.9.jpg",
-    "File:Skull of cassowary (Casuarius casuarius), Paris - 2025.jpg"
-  ],
+  "cassowary": [],
   "secretary-bird": [
     "File:Secretario (Sagittarius serpentarius), parque nacional de Amboseli, Kenia, 2024-05-23, DD 13.jpg",
     "File:Secretary bird (Sagittarius serpentarius), Buffalo Springs National Reserve.jpg"
@@ -766,12 +722,10 @@
     "File:African Spoonbill-001.jpg"
   ],
   "ibis": [
-    "File:Scarlet ibis (Eudocimus ruber) roosting.jpg",
     "File:Ibis rouge (Eudocimus ruber).jpg"
   ],
   "egret": [
-    "File:Egretta garzetta of Shenzhen River (6).jpg",
-    "File:Egretta garzetta of Shenzhen River (16).jpg"
+    "File:Egretta garzetta of Shenzhen River (6).jpg"
   ],
   "condor": [],
   "blue-jay": [
@@ -783,8 +737,7 @@
     "File:Cardinalis phoeniceus from Venezuela.jpg"
   ],
   "kakapo": [
-    "File:Strigops habroptilus 1.jpg",
-    "File:Strigops habroptilus 1-1c.jpg"
+    "File:Strigops habroptilus 1.jpg"
   ],
   "hoopoe": [],
   "bee-eater": [],
@@ -793,7 +746,6 @@
     "File:Piquero patiazul (Sula nebouxii), Punta Pitt, isla de San Cristóbal, islas Galápagos, Ecuador, 2015-07-24, DD 42.JPG"
   ],
   "waxwing": [
-    "File:Nederlandsche vogelen (KB) - Bombycilla garrulus (201pl).jpg",
     "File:Cynffon Sidan Bombycilla garrulus.jpg"
   ]
 }

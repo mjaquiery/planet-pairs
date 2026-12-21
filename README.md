@@ -61,8 +61,9 @@ source list for review;
 photos it already has) and writes the attribution into `src/photos.json`, which the in-app credits screen (ⓘ)
 shows. Only public-domain and Creative Commons files are accepted. An
 object needs at least two photos to be in a photo deck, so a few creatures
-(such as the dodo) are in the cartoon deck only, where Commons has no
-photos suitable for small children.
+(such as the dodo, and the far-off dwarf planets, which have only been
+seen as dots) are in the cartoon deck only, where Commons has no photos
+suitable for small children.
 
 The **Fetch photos** workflow runs the same script on GitHub whenever the
 source list changes on a branch and commits the result back.

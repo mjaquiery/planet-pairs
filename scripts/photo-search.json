@@ -1,13 +1,6 @@
 {
   "ceres": "Ceres dwarf planet Dawn",
   "pluto": "Pluto New Horizons true color",
-  "haumea": "Haumea dwarf planet",
-  "makemake": "Makemake dwarf planet",
-  "gonggong": "Gonggong 2007 OR10",
-  "orcus": "Orcus Vanth",
-  "sedna": "Sedna 90377",
-  "eris": "Eris Dysnomia",
-  "quaoar": "Quaoar",
   "io": "Io moon Galileo true color",
   "europa": "Europa moon Galileo",
   "titan": "Titan moon Cassini",
@@ -34,7 +27,6 @@
   "sputnik": "Sputnik 1",
   "lunar-module": "Apollo Lunar Module",
   "astronaut": "astronaut spacewalk EVA",
-
   "blue-whale": "Balaenoptera musculus",
   "sperm-whale": "Physeter macrocephalus sperm whale underwater",
   "porpoise": "Phocoena phocoena harbour porpoise",
@@ -85,7 +77,6 @@
   "skate": "Raja clavata OR Dipturus skate",
   "eagle-ray": "Aetobatus narinari",
   "leatherback-turtle": "Dermochelys coriacea",
-
   "snowy-owl": "Bubo scandiacus",
   "barn-owl": "Tyto alba barn owl",
   "great-tit": "Parus major",
