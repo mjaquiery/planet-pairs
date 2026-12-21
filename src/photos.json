@@ -2065,54 +2065,6 @@
       "source": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg"
     },
     {
-      "file": "orcus-1.jpg",
-      "object": "orcus",
-      "title": "Orcus-Vanth discovery",
-      "artist": "Hubble Space Telescope/Michael E. Brown (processing by Nrco0e at English Wikipedia)",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Orcus-Vanth_discovery.jpg"
-    },
-    {
-      "file": "orcus-2.jpg",
-      "object": "orcus",
-      "title": "Orcus-vanth hst",
-      "artist": "Hubble Space Telescope/Keith Noll",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Orcus-vanth_hst.jpg"
-    },
-    {
-      "file": "sedna-1.jpg",
-      "object": "sedna",
-      "title": "Sedna PRC2004-14d",
-      "artist": "NASA",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Sedna_PRC2004-14d.jpg"
-    },
-    {
-      "file": "sedna-2.jpg",
-      "object": "sedna",
-      "title": "The relative reflectance spectrum of (90377) Sedna (black circles) and the spectrum of the nearby sky (geminiann05005a)",
-      "artist": "International Gemini Observatory/NOIRLab/NSF/AURA",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:The_relative_reflectance_spectrum_of_(90377)_Sedna_(black_circles)_and_the_spectrum_of_the_nearby_sky_(geminiann05005a).jpg"
-    },
-    {
-      "file": "eris-1.jpg",
-      "object": "eris",
-      "title": "Hubble Dysnomia orbit overlay",
-      "artist": "NASA, ESA, and M. Brown (California Institute of Technology)",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Hubble_Dysnomia_orbit_overlay.jpg"
-    },
-    {
-      "file": "eris-2.jpg",
-      "object": "eris",
-      "title": "Eris and Dysnomia (captured by the Hubble Space Telescope)",
-      "artist": "NASA, ESA, and M. Brown (California Institute of Technology)",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Eris_and_Dysnomia_(captured_by_the_Hubble_Space_Telescope).jpg"
-    },
-    {
       "file": "io-1.jpg",
       "object": "io",
       "title": "Io highest resolution true color",
@@ -2129,20 +2081,84 @@
       "source": "https://commons.wikimedia.org/wiki/File:Io_mosaic_in_true_color.png"
     },
     {
+      "file": "europa-1.jpg",
+      "object": "europa",
+      "title": "PIA19048 realistic color Europa mosaic edited",
+      "artist": "NASA / Jet Propulsion Lab-Caltech / SETI Institute",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:PIA19048_realistic_color_Europa_mosaic_edited.jpg"
+    },
+    {
+      "file": "europa-2.png",
+      "object": "europa",
+      "title": "Callanish Galileo a",
+      "artist": "NASA/JPL",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Callanish_Galileo_a.png"
+    },
+    {
+      "file": "titan-1.jpg",
+      "object": "titan",
+      "title": "Titan globe",
+      "artist": "NASA/JPL/Space Science Institute",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Titan_globe.jpg"
+    },
+    {
+      "file": "titan-2.jpg",
+      "object": "titan",
+      "title": "Titan in true color by Kevin M. Gill",
+      "artist": "NASA/JPL-Caltech/SSI/Kevin M. Gill",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Titan_in_true_color_by_Kevin_M._Gill.jpg"
+    },
+    {
       "file": "comet-1.jpg",
       "object": "comet",
-      "title": "Comet NEOWISE (16 July 2020) 2 (50121426266)",
-      "artist": "James St. John",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Comet_NEOWISE_(16_July_2020)_2_(50121426266).jpg"
+      "title": "Comet McNaught - Eso0705g",
+      "artist": "ESO",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Comet_McNaught_-_Eso0705g.jpg"
     },
     {
       "file": "comet-2.jpg",
       "object": "comet",
-      "title": "Comet NEOWISE (16 July 2020) 1 (50121426166)",
-      "artist": "James St. John",
+      "title": "Comet McNaught CJB",
+      "artist": "Chris Baird",
       "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Comet_NEOWISE_(16_July_2020)_1_(50121426166).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Comet_McNaught_CJB.jpg"
+    },
+    {
+      "file": "asteroid-1.jpg",
+      "object": "asteroid",
+      "title": "IDA-2 pre-flight",
+      "artist": "NASA",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:IDA-2_pre-flight.jpg"
+    },
+    {
+      "file": "asteroid-2.jpg",
+      "object": "asteroid",
+      "title": "IDA-3 in Dragon's Trunk",
+      "artist": "Cory Huston",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:IDA-3_in_Dragon%27s_Trunk.jpg"
+    },
+    {
+      "file": "orion-nebula-1.jpg",
+      "object": "orion-nebula",
+      "title": "Orion Nebula - Hubble 2006 mosaic 18000",
+      "artist": "NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg"
+    },
+    {
+      "file": "orion-nebula-2.jpg",
+      "object": "orion-nebula",
+      "title": "Orion Nebula - Hubble 2006 mosaic",
+      "artist": "NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic.jpg"
     },
     {
       "file": "ring-nebula-1.jpg",
@@ -2209,6 +2225,70 @@
       "source": "https://commons.wikimedia.org/wiki/File:Hoags_Object.jpg"
     },
     {
+      "file": "milky-way-1.jpg",
+      "object": "milky-way",
+      "title": "Night Sky from Hawai‘i and Chile (iotw2225c)",
+      "artist": "NOIRLab/NSF/AURA/ P. Horálek (Institute of Physics in Opava), T. Slovinský",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Night_Sky_from_Hawai%E2%80%98i_and_Chile_(iotw2225c).jpg"
+    },
+    {
+      "file": "milky-way-2.jpg",
+      "object": "milky-way",
+      "title": "036 Milky Way during Perseids seen from Oeschinensee with water reflections Photo by Giles Laurent",
+      "artist": "Giles Laurent",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:036_Milky_Way_during_Perseids_seen_from_Oeschinensee_with_water_reflections_Photo_by_Giles_Laurent.jpg"
+    },
+    {
+      "file": "black-hole-1.jpg",
+      "object": "black-hole",
+      "title": "Black hole - Messier 87",
+      "artist": "Event Horizon Telescope",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87.jpg"
+    },
+    {
+      "file": "black-hole-2.jpg",
+      "object": "black-hole",
+      "title": "Black hole - Messier 87 crop max res",
+      "artist": "Event Horizon Telescope, uploader cropped and converted TIF to JPG",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg"
+    },
+    {
+      "file": "star-cluster-1.jpg",
+      "object": "star-cluster",
+      "title": "Pleiades large",
+      "artist": "NASA, ESA, AURA/Caltech, Palomar Observatory The science team consists of: D. Soderblom and E. Nelan (STScI), F. Benedict and B. Arthur (U. Texas), and B. Jones (Lick Obs.)",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg"
+    },
+    {
+      "file": "star-cluster-2.jpg",
+      "object": "star-cluster",
+      "title": "Pleiades star cluster",
+      "artist": "Gravitatas",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pleiades_star_cluster.jpg"
+    },
+    {
+      "file": "iss-1.jpg",
+      "object": "iss",
+      "title": "STS-134 International Space Station after undocking",
+      "artist": "NASA",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:STS-134_International_Space_Station_after_undocking.jpg"
+    },
+    {
+      "file": "iss-2.jpg",
+      "object": "iss",
+      "title": "International Space Station after undocking of STS-132",
+      "artist": "NASA/Crew of STS-132",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:International_Space_Station_after_undocking_of_STS-132.jpg"
+    },
+    {
       "file": "tiangong-1.jpg",
       "object": "tiangong",
       "title": "Chinese Tiangong Space Station",
@@ -2219,10 +2299,26 @@
     {
       "file": "tiangong-2.jpg",
       "object": "tiangong",
-      "title": "Basic space experiment cabinet of Tiangong space station",
-      "artist": "Wang Xiang, Zhang Qiao, Wang Wei",
+      "title": "Rear view of Tiangong Space Station",
+      "artist": "China Manned Space Engineering Office",
       "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Basic_space_experiment_cabinet_of_Tiangong_space_station.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Rear_view_of_Tiangong_Space_Station.jpg"
+    },
+    {
+      "file": "hubble-1.jpg",
+      "object": "hubble",
+      "title": "Hubble 2009 close-up",
+      "artist": "NASA",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Hubble_2009_close-up.jpg"
+    },
+    {
+      "file": "hubble-2.jpg",
+      "object": "hubble",
+      "title": "Hubble Space Telescope (27946391011)",
+      "artist": "NASA Hubble Space Telescope",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Hubble_Space_Telescope_(27946391011).jpg"
     },
     {
       "file": "voyager-1.jpg",
@@ -2239,6 +2335,22 @@
       "artist": "NASA/JPL",
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Voyager_spacecraft_(cropped2).jpg"
+    },
+    {
+      "file": "jwst-1.jpg",
+      "object": "jwst",
+      "title": "James Webb Space Telescope Mirror37",
+      "artist": "NASA/MSFC/David Higginbotham/Emmett Given",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:James_Webb_Space_Telescope_Mirror37.jpg"
+    },
+    {
+      "file": "jwst-2.jpg",
+      "object": "jwst",
+      "title": "James Webb Space Telescope Mirrors Will Piece Together Cosmic Puzzles (30108124923)",
+      "artist": "Chris Gunn",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:James_Webb_Space_Telescope_Mirrors_Will_Piece_Together_Cosmic_Puzzles_(30108124923).jpg"
     },
     {
       "file": "curiosity-1.jpg",
@@ -2259,18 +2371,18 @@
     {
       "file": "perseverance-1.jpg",
       "object": "perseverance",
-      "title": "NASA's Ingenuity helicopter on Mars by Perseverance Mastcam-Z, Sol 768 (53475637956)",
-      "artist": "semeion.photo Credit: NASA/JPL-Caltech/ASU/Simeon Schmauß",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z,_Sol_768_(53475637956).jpg"
-    },
-    {
-      "file": "perseverance-2.jpg",
-      "object": "perseverance",
       "title": "Perseverance Landing Skycrane",
       "artist": "NASA",
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Perseverance_Landing_Skycrane.jpg"
+    },
+    {
+      "file": "perseverance-2.png",
+      "object": "perseverance",
+      "title": "Zoomed in, Perseverance rover from Ingenuity during it's third flight",
+      "artist": "NASA / JPL",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Zoomed_in,_Perseverance_rover_from_Ingenuity_during_it%27s_third_flight.png"
     },
     {
       "file": "space-shuttle-1.jpg",
@@ -2299,10 +2411,42 @@
     {
       "file": "saturn-v-2.jpg",
       "object": "saturn-v",
-      "title": "S-IC engines and Von Braun",
-      "artist": "NASA",
+      "title": "Saturn V Rocket -- Johnson Space Center",
+      "artist": "Jim Evans",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Saturn_V_Rocket_--_Johnson_Space_Center.jpg"
+    },
+    {
+      "file": "sputnik-1.png",
+      "object": "sputnik",
+      "title": "Sputnik 1 satellite model",
+      "artist": "Soyuz235",
       "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:S-IC_engines_and_Von_Braun.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Sputnik_1_satellite_model.png"
+    },
+    {
+      "file": "sputnik-2.png",
+      "object": "sputnik",
+      "title": "Sputnik 1 satellite replica",
+      "artist": "Soyuz235",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Sputnik_1_satellite_replica.png"
+    },
+    {
+      "file": "lunar-module-1.jpg",
+      "object": "lunar-module",
+      "title": "Apollo 15 flag, rover, LM, Irwin",
+      "artist": "Astronaut David R. Scott, Apollo 15 commander.",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Apollo_15_flag,_rover,_LM,_Irwin.jpg"
+    },
+    {
+      "file": "lunar-module-2.jpg",
+      "object": "lunar-module",
+      "title": "Apollo 11 Lunar Lander - 5927 NASA",
+      "artist": "Neil Armstrong",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_Lunar_Lander_-_5927_NASA.jpg"
     },
     {
       "file": "astronaut-1.jpg",
@@ -2321,6 +2465,54 @@
       "source": "https://commons.wikimedia.org/wiki/File:Bruce_McCandless_II_during_EVA_in_1984.jpg"
     },
     {
+      "file": "blue-whale-1.jpg",
+      "object": "blue-whale",
+      "title": "Faroe stamp 402 blue whale (Balaenoptera musculus) crop",
+      "artist": "Postverk Føroya - Philatelic Office",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Faroe_stamp_402_blue_whale_(Balaenoptera_musculus)_crop.jpg"
+    },
+    {
+      "file": "blue-whale-2.png",
+      "object": "blue-whale",
+      "title": "Balaenoptera musculus size comparison for Wikipedia",
+      "artist": "ChrisTheWhaleKing & Frederique Lucas",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_size_comparison_for_Wikipedia.png"
+    },
+    {
+      "file": "sperm-whale-1.jpg",
+      "object": "sperm-whale",
+      "title": "Mother and baby sperm whale",
+      "artist": "Gabriel Barathieu",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg"
+    },
+    {
+      "file": "sperm-whale-2.jpg",
+      "object": "sperm-whale",
+      "title": "Sperm whale mother with calf",
+      "artist": "Gabriel Barathieu / Réunion Underwater Photography",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sperm_whale_mother_with_calf.jpg"
+    },
+    {
+      "file": "porpoise-1.jpg",
+      "object": "porpoise",
+      "title": "Beached Black Sea harbour porpoise (Phocoena phocoena ssp. relicta)",
+      "artist": "Dmitry Ivanov",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beached_Black_Sea_harbour_porpoise_(Phocoena_phocoena_ssp._relicta).jpg"
+    },
+    {
+      "file": "porpoise-2.jpg",
+      "object": "porpoise",
+      "title": "Harbour Porpoise (Phocoena phocoena), Haroldswick - geograph.org.uk - 5020071",
+      "artist": "Mike Pennington",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Harbour_Porpoise_(Phocoena_phocoena),_Haroldswick_-_geograph.org.uk_-_5020071.jpg"
+    },
+    {
       "file": "dugong-1.jpg",
       "object": "dugong",
       "title": "Dugong Marsa Alam",
@@ -2337,6 +2529,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Dugong_(Dugong_dugon)_(Ifremer_00617-72913).jpg"
     },
     {
+      "file": "elephant-seal-1.jpg",
+      "object": "elephant-seal",
+      "title": "Mirounga leonina",
+      "artist": "Butterfly austral - Serge Ouachée",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mirounga_leonina.jpg"
+    },
+    {
+      "file": "elephant-seal-2.jpg",
+      "object": "elephant-seal",
+      "title": "Mirounga angustirostris calling 1 edit",
+      "artist": "Grendelkhan",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mirounga_angustirostris_calling_1_edit.jpg"
+    },
+    {
       "file": "leopard-seal-1.jpg",
       "object": "leopard-seal",
       "title": "Antarctic Sound-2016-Brown Bluff–Leopard seal (Hydrurga leptonyx) 05",
@@ -2351,6 +2559,38 @@
       "artist": "Godot13",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Antarctic_Sound-2016-Brown_Bluff%E2%80%93Leopard_seal_(Hydrurga_leptonyx)_04.jpg"
+    },
+    {
+      "file": "mussel-1.jpg",
+      "object": "mussel",
+      "title": "Mytilus edulis 002",
+      "artist": "H. Zell",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mytilus_edulis_002.jpg"
+    },
+    {
+      "file": "mussel-2.jpg",
+      "object": "mussel",
+      "title": "Mytilus edulis 001",
+      "artist": "H. Zell",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mytilus_edulis_001.jpg"
+    },
+    {
+      "file": "clam-1.jpg",
+      "object": "clam",
+      "title": "Mercenaria mercenaria",
+      "artist": "本人",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercenaria_mercenaria.jpg"
+    },
+    {
+      "file": "clam-2.jpg",
+      "object": "clam",
+      "title": "LittleNeck clams USDA96c1862",
+      "artist": "Ken Hammond",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:LittleNeck_clams_USDA96c1862.jpg"
     },
     {
       "file": "limpet-1.jpg",
@@ -2385,6 +2625,38 @@
       "source": "https://commons.wikimedia.org/wiki/File:Buccinum_undatum_01.JPG"
     },
     {
+      "file": "barnacle-1.jpg",
+      "object": "barnacle",
+      "title": "Balanus balanus (YPM IZ 030315)",
+      "artist": "Eric A. Lazo-Wasem",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balanus_balanus_(YPM_IZ_030315).jpeg"
+    },
+    {
+      "file": "barnacle-2.png",
+      "object": "barnacle",
+      "title": "Balanus balanus",
+      "artist": "A. C. Tatarinov",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balanus_balanus.png"
+    },
+    {
+      "file": "periwinkle-1.jpg",
+      "object": "periwinkle",
+      "title": "Littorina littorea 02",
+      "artist": "H. Zell",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Littorina_littorea_02.JPG"
+    },
+    {
+      "file": "periwinkle-2.jpg",
+      "object": "periwinkle",
+      "title": "Littorina littorea 01",
+      "artist": "H. Zell",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Littorina_littorea_01.JPG"
+    },
+    {
       "file": "conch-1.jpg",
       "object": "conch",
       "title": "Lobatus gigas 01",
@@ -2411,10 +2683,10 @@
     {
       "file": "krill-2.jpg",
       "object": "krill",
-      "title": "Hydrodynamics of the fast-start caridoid escape response in Antarctic krill, Euphausia superba - Figure 9",
-      "artist": "Angelica Connor and Donald R Webster",
+      "title": "Euphausia superba 349737136",
+      "artist": "ingvildriska",
       "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Hydrodynamics_of_the_fast-start_caridoid_escape_response_in_Antarctic_krill,_Euphausia_superba_-_Figure_9.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Euphausia_superba_349737136.jpg"
     },
     {
       "file": "mantis-shrimp-1.jpg",
@@ -2459,42 +2731,74 @@
     {
       "file": "king-crab-2.jpg",
       "object": "king-crab",
-      "title": "Paralithodes camtschaticus cheliped",
-      "artist": "Rina Chen",
+      "title": "Paralithodes camtschaticus black-and-white",
+      "artist": "NOAA Central Library Historical Fisheries Collection",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Paralithodes_camtschaticus_black-and-white.jpg"
+    },
+    {
+      "file": "horseshoe-crab-1.jpg",
+      "object": "horseshoe-crab",
+      "title": "Limulus polyphemus (aq.)",
+      "artist": "Hans Hillewaert",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Limulus_polyphemus_(aq.).jpg"
+    },
+    {
+      "file": "horseshoe-crab-2.jpg",
+      "object": "horseshoe-crab",
+      "title": "Atlantic horseshoe crab (Limulus polyphemus)",
+      "artist": "Kaldari",
       "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Paralithodes_camtschaticus_cheliped.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Atlantic_horseshoe_crab_(Limulus_polyphemus).jpg"
     },
     {
       "file": "brittle-star-1.jpg",
       "object": "brittle-star",
-      "title": "Brittle Star Ophiuroidea mouth",
+      "title": "Brittle Star Ophiuroidea Oral Side",
       "artist": "The Other 95%",
       "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Brittle_Star_Ophiuroidea_mouth.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Brittle_Star_Ophiuroidea_Oral_Side.jpg"
     },
     {
-      "file": "brittle-star-2.jpg",
+      "file": "brittle-star-2.png",
       "object": "brittle-star",
-      "title": "Ophiuroidea Brittle Star arm",
-      "artist": "The Other 95%",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ophiuroidea_Brittle_Star_arm.jpg"
+      "title": "Brittle star on lace coral April 2015",
+      "artist": "NOAA Office of Ocean Exploration and Research, Exploring Puerto Rico’s Seamounts, Trenches, and Troughs",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Brittle_star_on_lace_coral_April_2015.png"
+    },
+    {
+      "file": "sand-dollar-1.jpg",
+      "object": "sand-dollar",
+      "title": "Sand dollar (Dendraster excentricus) 01",
+      "artist": "Tewy",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Sand_dollar_(Dendraster_excentricus)_01.jpg"
+    },
+    {
+      "file": "sand-dollar-2.jpg",
+      "object": "sand-dollar",
+      "title": "Eccentrik Sand Dollar - Dendraster excentricus (27806020367)",
+      "artist": "Björn S...",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eccentrik_Sand_Dollar_-_Dendraster_excentricus_(27806020367).jpg"
     },
     {
       "file": "sponge-1.jpg",
-      "object": "sponge",
-      "title": "Sponge and strawberry anemones at Windtoy Reef PA180146",
-      "artist": "Pbsouthwood",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sponge_and_strawberry_anemones_at_Windtoy_Reef_PA180146.jpg"
-    },
-    {
-      "file": "sponge-2.jpg",
       "object": "sponge",
       "title": "Anemones on Sponge at Bill Liltved's Reef P9030133",
       "artist": "Pbsouthwood",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Anemones_on_Sponge_at_Bill_Liltved%27s_Reef_P9030133.jpg"
+    },
+    {
+      "file": "sponge-2.jpg",
+      "object": "sponge",
+      "title": "Sea fan and sponges at Bill Liltved's Reef P9030130",
+      "artist": "Pbsouthwood",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sea_fan_and_sponges_at_Bill_Liltved%27s_Reef_P9030130.jpg"
     },
     {
       "file": "man-o-war-1.jpg",
@@ -2537,12 +2841,84 @@
       "source": "https://commons.wikimedia.org/wiki/File:Dumbo_octopus_Guayanilla_Canyon_16_April_2015.png"
     },
     {
-      "file": "dumbo-octopus-2.jpg",
-      "object": "dumbo-octopus",
-      "title": "Grimpoteuthis discoveryi",
-      "artist": "Mike Vecchione, NOAA",
+      "file": "sea-snake-1.png",
+      "object": "sea-snake",
+      "title": "Hydrophis belcheri - journal.pone.0027373.g005",
+      "artist": "Rasmussen AR, Murphy JC, Ompi M, Gibbons JW, Uetz P (2011)",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Hydrophis_belcheri_-_journal.pone.0027373.g005.png"
+    },
+    {
+      "file": "sea-snake-2.jpg",
+      "object": "sea-snake",
+      "title": "Hydrophis platurus 422125",
+      "artist": "Jacky Judas",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hydrophis_platurus_422125.jpg"
+    },
+    {
+      "file": "marine-iguana-1.jpg",
+      "object": "marine-iguana",
+      "title": "Iguana marina (Amblyrhynchus cristatus), Las Bachas, isla Santa Cruz, islas Galápagos, Ecuador, 2015-07-23, DD 23",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Iguana_marina_(Amblyrhynchus_cristatus),_Las_Bachas,_isla_Santa_Cruz,_islas_Gal%C3%A1pagos,_Ecuador,_2015-07-23,_DD_23.jpg"
+    },
+    {
+      "file": "marine-iguana-2.jpg",
+      "object": "marine-iguana",
+      "title": "Iguana marina (Amblyrhynchus cristatus), isla Lobos, islas Galápagos, Ecuador, 2015-07-25, DD 47",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Iguana_marina_(Amblyrhynchus_cristatus),_isla_Lobos,_islas_Gal%C3%A1pagos,_Ecuador,_2015-07-25,_DD_47.JPG"
+    },
+    {
+      "file": "moray-eel-1.jpg",
+      "object": "moray-eel",
+      "title": "Green Moray Eel (Gymnothorax funebris), Cozumel",
+      "artist": "P.Lindgren",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_Moray_Eel_(Gymnothorax_funebris),_Cozumel.jpg"
+    },
+    {
+      "file": "moray-eel-2.jpg",
+      "object": "moray-eel",
+      "title": "Murión (Gymnothorax unicolor), Madeira, Portugal, 2019-05-31, DD 49",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Muri%C3%B3n_(Gymnothorax_unicolor),_Madeira,_Portugal,_2019-05-31,_DD_49.jpg"
+    },
+    {
+      "file": "mackerel-1.jpg",
+      "object": "mackerel",
+      "title": "Atlantic mackerel (Scomber scombrus)",
+      "artist": "Petar Milošević",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Atlantic_mackerel_(Scomber_scombrus).jpg"
+    },
+    {
+      "file": "mackerel-2.jpg",
+      "object": "mackerel",
+      "title": "Scomber scombrus",
+      "artist": "Hans Hillewaert",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Scomber_scombrus.jpg"
+    },
+    {
+      "file": "haddock-1.png",
+      "object": "haddock",
+      "title": "Melanogrammus aeglefinus",
+      "artist": "Unknown authorUnknown author",
       "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Grimpoteuthis_discoveryi.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Melanogrammus_aeglefinus.png"
+    },
+    {
+      "file": "haddock-2.jpg",
+      "object": "haddock",
+      "title": "Melanogrammus aeglefinus 318932194",
+      "artist": "Vsevolod Rudyi",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Melanogrammus_aeglefinus_318932194.jpg"
     },
     {
       "file": "plaice-1.jpg",
@@ -2561,6 +2937,54 @@
       "source": "https://commons.wikimedia.org/wiki/File:Pleuronectidae_Pleuronectes_platessa_1.jpg"
     },
     {
+      "file": "sea-bass-1.jpg",
+      "object": "sea-bass",
+      "title": "Dicentrarchus labrax 316467200",
+      "artist": "Pavel Kacl",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dicentrarchus_labrax_316467200.jpg"
+    },
+    {
+      "file": "sea-bass-2.jpg",
+      "object": "sea-bass",
+      "title": "Dicentrarchus labrax 177025102",
+      "artist": "Julien Renoult",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dicentrarchus_labrax_177025102.jpg"
+    },
+    {
+      "file": "barracuda-1.jpg",
+      "object": "barracuda",
+      "title": "Banco de gran barracudas (Sphyraena barracuda), parque nacional Ras Muhammad, Egipto, 2022-03-27, DD 115",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Banco_de_gran_barracudas_(Sphyraena_barracuda),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-27,_DD_115.jpg"
+    },
+    {
+      "file": "barracuda-2.jpg",
+      "object": "barracuda",
+      "title": "Bicudas (Sphyraena viridensis), Cabo de Palos, España, 2022-07-15, DD 09",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bicudas_(Sphyraena_viridensis),_Cabo_de_Palos,_Espa%C3%B1a,_2022-07-15,_DD_09.jpg"
+    },
+    {
+      "file": "marlin-1.jpg",
+      "object": "marlin",
+      "title": "Atlantic blue marlin",
+      "artist": "NOAA",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Atlantic_blue_marlin.jpg"
+    },
+    {
+      "file": "marlin-2.jpg",
+      "object": "marlin",
+      "title": "Makaira nigricans 255527405",
+      "artist": "Brian Oakes Haiti Hunter",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Makaira_nigricans_255527405.jpg"
+    },
+    {
       "file": "grouper-1.jpg",
       "object": "grouper",
       "title": "Cherna arábiga (Cephalopholis hemistiktos), islas Ad Dimaniyat, Omán, 2024-08-16, DD 65",
@@ -2577,6 +3001,54 @@
       "source": "https://commons.wikimedia.org/wiki/File:Cherna_ar%C3%A1biga_(Cephalopholis_hemistiktos),_islas_Ad_Dimaniyat,_Om%C3%A1n,_2024-08-13,_DD_92.jpg"
     },
     {
+      "file": "mudskipper-1.jpg",
+      "object": "mudskipper",
+      "title": "Schlammspringer Periophthalmus sp",
+      "artist": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Schlammspringer_Periophthalmus_sp.jpg"
+    },
+    {
+      "file": "mudskipper-2.jpg",
+      "object": "mudskipper",
+      "title": "Periophthalmus novemradiatus, (Pearse's Mudskipper or Indian Dwarf Mudskipper) - Museon - Omniversum, The Hague, the Netherlands",
+      "artist": "Bj.schoenmakers",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Periophthalmus_novemradiatus,_(Pearse%27s_Mudskipper_or_Indian_Dwarf_Mudskipper)_-_Museon_-_Omniversum,_The_Hague,_the_Netherlands.jpg"
+    },
+    {
+      "file": "triggerfish-1.jpg",
+      "object": "triggerfish",
+      "title": "Balistoides conspicillum 01",
+      "artist": "H. Zell",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balistoides_conspicillum_01.jpg"
+    },
+    {
+      "file": "triggerfish-2.jpg",
+      "object": "triggerfish",
+      "title": "Clown Triggerfish Balistoides conspicillum Side 1888px",
+      "artist": "Photo by and (C)2007 Derek Ramsey (Ram-Man)",
+      "license": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Clown_Triggerfish_Balistoides_conspicillum_Side_1888px.jpg"
+    },
+    {
+      "file": "butterflyfish-1.jpg",
+      "object": "butterflyfish",
+      "title": "Pacific double-saddle butterflyfish (Chaetodon ulietensis) and other Chaetodon Moorea",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pacific_double-saddle_butterflyfish_(Chaetodon_ulietensis)_and_other_Chaetodon_Moorea.jpg"
+    },
+    {
+      "file": "butterflyfish-2.jpg",
+      "object": "butterflyfish",
+      "title": "Pez mariposa de lomo rojo (Chaetodon paucifasciatus), mar Rojo, Egipto, 2023-04-15, DD 97",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pez_mariposa_de_lomo_rojo_(Chaetodon_paucifasciatus),_mar_Rojo,_Egipto,_2023-04-15,_DD_97.jpg"
+    },
+    {
       "file": "boxfish-1.jpg",
       "object": "boxfish",
       "title": "Ostracion cubicus Réunion",
@@ -2591,6 +3063,22 @@
       "artist": "Norbert Potensky",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Kofferfisch_(Ostracion_cubicus)_02.jpg"
+    },
+    {
+      "file": "frogfish-1.jpg",
+      "object": "frogfish",
+      "title": "Antennarius pictus - Painted FrogFish",
+      "artist": "Steve Childs",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Antennarius_pictus_-_Painted_FrogFish.jpg"
+    },
+    {
+      "file": "frogfish-2.jpg",
+      "object": "frogfish",
+      "title": "Ranisapo de Commerson (Antennarius commerson), Zanzíbar, Tanzania, 2024-05-31, DD 10",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ranisapo_de_Commerson_(Antennarius_commerson),_Zanz%C3%ADbar,_Tanzania,_2024-05-31,_DD_10.jpg"
     },
     {
       "file": "stonefish-1.jpg",
@@ -2611,18 +3099,34 @@
     {
       "file": "sea-dragon-1.jpg",
       "object": "sea-dragon",
-      "title": "A-spectacular-new-species-of-seadragon-(Syngnathidae)-rsos140458-g3",
-      "artist": "Stiller J, Wilson N, Rouse G",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:A-spectacular-new-species-of-seadragon-(Syngnathidae)-rsos140458-g3.jpg"
-    },
-    {
-      "file": "sea-dragon-2.jpg",
-      "object": "sea-dragon",
       "title": "Oceanário de Lisboa (5) - Mar 2010",
       "artist": "Ricardo Tulio Gandelman",
       "license": "CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Ocean%C3%A1rio_de_Lisboa_(5)_-_Mar_2010.jpg"
+    },
+    {
+      "file": "sea-dragon-2.jpg",
+      "object": "sea-dragon",
+      "title": "Phyllopteryx taeniolatus1",
+      "artist": "Richard Ling &lt;wikipedia@rling.com&gt; --&gt;Rling",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Phyllopteryx_taeniolatus1.jpg"
+    },
+    {
+      "file": "garden-eel-1.jpg",
+      "object": "garden-eel",
+      "title": "Heteroconger luteolus",
+      "artist": "Marco Almbauer",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Heteroconger_luteolus.jpg"
+    },
+    {
+      "file": "garden-eel-2.jpg",
+      "object": "garden-eel",
+      "title": "Heteroconger hassi (Spotted garden eel)",
+      "artist": "Hans Hillewaert",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Heteroconger_hassi_(Spotted_garden_eel).jpg"
     },
     {
       "file": "great-white-shark-1.jpg",
@@ -2635,10 +3139,10 @@
     {
       "file": "great-white-shark-2.jpg",
       "object": "great-white-shark",
-      "title": "Carcharodon carcharias skeleton (flipped)",
-      "artist": "AnonymousUnknown author",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Carcharodon_carcharias_skeleton_(flipped).jpg"
+      "title": "Carcharodon carcharias (Linnaeus, 1758) (AM MA120955-1)",
+      "artist": "https://www.aucklandmuseum.com/collections-research/collections/record/am_naturalsciences-object-792543",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Carcharodon_carcharias_(Linnaeus,_1758)_(AM_MA120955-1).jpg"
     },
     {
       "file": "tiger-shark-1.jpg",
@@ -2651,10 +3155,10 @@
     {
       "file": "tiger-shark-2.jpg",
       "object": "tiger-shark",
-      "title": "Tiger shark (Galeocerdo cuvier) autopsy 2",
-      "artist": "Tanguy Carpaye-Taïlamée",
+      "title": "Requin tigre (Galeocerdo cuvier) (Ifremer 00756-86782)",
+      "artist": "Fanchon Varenne (IFREMER, Délégation océan Indien (DOI), Département Ressources Biologiques et Environnement (RBE), F-97420 Le Port, France)",
       "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Tiger_shark_(Galeocerdo_cuvier)_autopsy_2.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Requin_tigre_(Galeocerdo_cuvier)_(Ifremer_00756-86782).jpg"
     },
     {
       "file": "basking-shark-1.jpg",
@@ -2667,10 +3171,42 @@
     {
       "file": "basking-shark-2.jpg",
       "object": "basking-shark",
-      "title": "Cetorhinus maximus piel axial JGuallart macrofotografia",
+      "title": "Cetorhinus maximus piel axial JGuallart cenital",
       "artist": "Jguallart",
       "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Cetorhinus_maximus_piel_axial_JGuallart_macrofotografia.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Cetorhinus_maximus_piel_axial_JGuallart_cenital.jpg"
+    },
+    {
+      "file": "nurse-shark-1.jpg",
+      "object": "nurse-shark",
+      "title": "Tiburón nodriza (Ginglymostoma cirratum), San Pedro, Belice, 2025-12-18, DD 02",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tibur%C3%B3n_nodriza_(Ginglymostoma_cirratum),_San_Pedro,_Belice,_2025-12-18,_DD_02.jpg"
+    },
+    {
+      "file": "nurse-shark-2.jpg",
+      "object": "nurse-shark",
+      "title": "Tiburón nodriza (Ginglymostoma cirratum), San Pedro, Belice, 2025-12-17, DD 36",
+      "artist": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tibur%C3%B3n_nodriza_(Ginglymostoma_cirratum),_San_Pedro,_Belice,_2025-12-17,_DD_36.jpg"
+    },
+    {
+      "file": "skate-1.jpg",
+      "object": "skate",
+      "title": "Vangst van een vleet",
+      "artist": "Peter van der Sluijs",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Vangst_van_een_vleet.jpg"
+    },
+    {
+      "file": "skate-2.jpg",
+      "object": "skate",
+      "title": "Dipturus laevis",
+      "artist": "NEFSC/NOAA",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Dipturus_laevis.jpg"
     },
     {
       "file": "eagle-ray-1.jpg",
@@ -2689,6 +3225,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Aetobatus_narinari,_Hawaii.jpg"
     },
     {
+      "file": "leatherback-turtle-1.jpg",
+      "object": "leatherback-turtle",
+      "title": "Taxidermied Leatherback sea turtle (Dermochelys coriacea), Lee Kong Chian Natural History Museum (104136)",
+      "artist": "Moheen Reeyad",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Taxidermied_Leatherback_sea_turtle_(Dermochelys_coriacea),_Lee_Kong_Chian_Natural_History_Museum_(104136).jpg"
+    },
+    {
+      "file": "leatherback-turtle-2.jpg",
+      "object": "leatherback-turtle",
+      "title": "Close up of dermochelys coriacea leatherback turtle",
+      "artist": "Rabon David, U.S. Fish and Wildlife Service",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Close_up_of_dermochelys_coriacea_leatherback_turtle.jpg"
+    },
+    {
       "file": "snowy-owl-1.jpg",
       "object": "snowy-owl",
       "title": "Búho nival (Bubo scandiacus), Arcos de la Frontera, Cádiz, España, 2015-12-08, DD 03",
@@ -2703,6 +3255,38 @@
       "artist": "H. Zell",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Bubo_scandiacus_-_Karlsruhe_Zoo_01.jpg"
+    },
+    {
+      "file": "barn-owl-1.jpg",
+      "object": "barn-owl",
+      "title": "Tyto alba (Scopoli, 1769)",
+      "artist": "Michael Gäbler",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tyto_alba_(Scopoli,_1769).jpg"
+    },
+    {
+      "file": "barn-owl-2.jpg",
+      "object": "barn-owl",
+      "title": "Tyto alba - Cetrería - 01",
+      "artist": "Carlos Delgado",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tyto_alba_-_Cetrer%C3%ADa_-_01.jpg"
+    },
+    {
+      "file": "great-tit-1.jpg",
+      "object": "great-tit",
+      "title": "Parus major m",
+      "artist": "Sławek Staszczuk",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Parus_major_m.jpg"
+    },
+    {
+      "file": "great-tit-2.jpg",
+      "object": "great-tit",
+      "title": "Great Tit (Parus major) 1",
+      "artist": "Darkone",
+      "license": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Great_Tit_(Parus_major)_1.jpg"
     },
     {
       "file": "long-tailed-tit-1.jpg",
@@ -2737,20 +3321,100 @@
       "source": "https://commons.wikimedia.org/wiki/File:Chloris_chloris_female.jpg"
     },
     {
-      "file": "song-thrush-1.jpg",
-      "object": "song-thrush",
-      "title": "Turdus philomelos MHNT ZOO 2010 11 187 Courtalain",
-      "artist": "Didier Descouens",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Turdus_philomelos_MHNT_ZOO_2010_11_187_Courtalain.jpg"
+      "file": "nuthatch-1.jpg",
+      "object": "nuthatch",
+      "title": "Sitta europaea wildlife 3",
+      "artist": "Paweł Kuźniar (User:Jojo)",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sitta_europaea_wildlife_3.jpg"
     },
     {
-      "file": "song-thrush-2.jpg",
+      "file": "nuthatch-2.jpg",
+      "object": "nuthatch",
+      "title": "Kleiber (Sitta europaea caesia) Val Roseg",
+      "artist": "Chme82",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kleiber_(Sitta_europaea_caesia)_Val_Roseg.jpg"
+    },
+    {
+      "file": "song-thrush-1.jpg",
       "object": "song-thrush",
       "title": "Song thrush (Turdus philomelos philomelos)",
       "artist": "Charles J. Sharp",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Song_thrush_(Turdus_philomelos_philomelos).jpg"
+    },
+    {
+      "file": "song-thrush-2.jpg",
+      "object": "song-thrush",
+      "title": "Song Thrush Turdus philomelos",
+      "artist": "Andreas Trepte",
+      "license": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Song_Thrush_Turdus_philomelos.jpg"
+    },
+    {
+      "file": "yellowhammer-1.jpg",
+      "object": "yellowhammer",
+      "title": "Yellowhammer (Emberiza citrinella)",
+      "artist": "Alexis Lours",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Yellowhammer_(Emberiza_citrinella).jpg"
+    },
+    {
+      "file": "yellowhammer-2.jpg",
+      "object": "yellowhammer",
+      "title": "Yellowhammer (Emberiza citrinella) male",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Yellowhammer_(Emberiza_citrinella)_male.jpg"
+    },
+    {
+      "file": "skylark-1.jpg",
+      "object": "skylark",
+      "title": "Alouette des champs Zaghouan001",
+      "artist": "El Golli Mohamed",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alouette_des_champs_Zaghouan001.jpg"
+    },
+    {
+      "file": "skylark-2.jpg",
+      "object": "skylark",
+      "title": "Alauda arvensis Ehedydd",
+      "artist": "Alun Williams333",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alauda_arvensis_Ehedydd.jpg"
+    },
+    {
+      "file": "lapwing-1.jpg",
+      "object": "lapwing",
+      "title": "Vanellus miles miles",
+      "artist": "Toby Hudson",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Vanellus_miles_miles.jpg"
+    },
+    {
+      "file": "lapwing-2.jpg",
+      "object": "lapwing",
+      "title": "Northern lapwing 2025 09 27 02",
+      "artist": "Alexis Lours",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Northern_lapwing_2025_09_27_02.jpg"
+    },
+    {
+      "file": "oystercatcher-1.jpg",
+      "object": "oystercatcher",
+      "title": "Austernfischer Haematopus ostralegus Iceland RB",
+      "artist": "Richard Bartz",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Austernfischer_Haematopus_ostralegus_Iceland_RB.jpg"
+    },
+    {
+      "file": "oystercatcher-2.jpg",
+      "object": "oystercatcher",
+      "title": "Oystercatcher (Haematopus ostralegus) adult feeding with juvenile",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Oystercatcher_(Haematopus_ostralegus)_adult_feeding_with_juvenile.jpg"
     },
     {
       "file": "curlew-1.jpg",
@@ -2763,10 +3427,26 @@
     {
       "file": "curlew-2.jpg",
       "object": "curlew",
-      "title": "Numenius arquata MHNT",
-      "artist": "Didier Descouens",
+      "title": "Curlew (Numenius arquata) (12)",
+      "artist": "Ken Billington",
       "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Numenius_arquata_MHNT.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Curlew_(Numenius_arquata)_(12).jpg"
+    },
+    {
+      "file": "avocet-1.jpg",
+      "object": "avocet",
+      "title": "Avocette élégante Thyna019",
+      "artist": "El Golli Mohamed",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Avocette_%C3%A9l%C3%A9gante_Thyna019.jpg"
+    },
+    {
+      "file": "avocet-2.jpg",
+      "object": "avocet",
+      "title": "Pied avocet (Recurvirostra avosetta)",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pied_avocet_(Recurvirostra_avosetta).jpg"
     },
     {
       "file": "cormorant-1.jpg",
@@ -2779,10 +3459,10 @@
     {
       "file": "cormorant-2.jpg",
       "object": "cormorant",
-      "title": "Phalacrocorax carbo, Egretta garzetta and Mareca strepera in Taudha Lake",
-      "artist": "Prasan Shrestha",
+      "title": "Great cormorants (Phalacrocorax carbo) Lapmezciems",
+      "artist": "Charles J. Sharp",
       "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Phalacrocorax_carbo,_Egretta_garzetta_and_Mareca_strepera_in_Taudha_Lake.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Great_cormorants_(Phalacrocorax_carbo)_Lapmezciems.jpg"
     },
     {
       "file": "gannet-1.jpg",
@@ -2865,6 +3545,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Mandarin_duck_(Aix_galericulata).jpg"
     },
     {
+      "file": "grebe-1.jpg",
+      "object": "grebe",
+      "title": "Podiceps cristatus 2 - Lake Dulverton",
+      "artist": "JJ Harrison (https://www.jjharrison.com.au/)",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Podiceps_cristatus_2_-_Lake_Dulverton.jpg"
+    },
+    {
+      "file": "grebe-2.jpg",
+      "object": "grebe",
+      "title": "Great crested grebe 2025 10 16 03",
+      "artist": "Alexis Lours",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Great_crested_grebe_2025_10_16_03.jpg"
+    },
+    {
       "file": "red-kite-1.jpg",
       "object": "red-kite",
       "title": "Milvus migrans head",
@@ -2879,6 +3575,38 @@
       "artist": "Isiwal",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Obernberg_am_Inn_Adlerwarte_Rotmilan-0136.jpg"
+    },
+    {
+      "file": "buzzard-1.jpg",
+      "object": "buzzard",
+      "title": "Buteo buteo juv Log (2)",
+      "artist": "Yerpo",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Buteo_buteo_juv_Log_(2).jpg"
+    },
+    {
+      "file": "buzzard-2.jpg",
+      "object": "buzzard",
+      "title": "Steppe buzzard (Buteo buteo vulpinus)",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Steppe_buzzard_(Buteo_buteo_vulpinus).jpg"
+    },
+    {
+      "file": "kestrel-1.jpg",
+      "object": "kestrel",
+      "title": "Common kestrel falco tinnunculus",
+      "artist": "Andreas Trepte",
+      "license": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_kestrel_falco_tinnunculus.jpg"
+    },
+    {
+      "file": "kestrel-2.jpg",
+      "object": "kestrel",
+      "title": "Common kestrel (Falco tinnunculus) female (IMGP1648r2-DNA)",
+      "artist": "Alexey V. Kurochkin",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_kestrel_(Falco_tinnunculus)_female_(IMGP1648r2-DNA).jpg"
     },
     {
       "file": "osprey-1.jpg",
@@ -2929,6 +3657,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Western_Jackdaw_2025_05_23_03.jpg"
     },
     {
+      "file": "dove-1.jpg",
+      "object": "dove",
+      "title": "Eurasian collared dove (Streptopelia decaocto) Rajasthan",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_collared_dove_(Streptopelia_decaocto)_Rajasthan.jpg"
+    },
+    {
+      "file": "dove-2.jpg",
+      "object": "dove",
+      "title": "Streptopelia decaocto - Eurasian Collared Dove 05",
+      "artist": "Zeynel Cebeci",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Streptopelia_decaocto_-_Eurasian_Collared_Dove_05.jpg"
+    },
+    {
       "file": "partridge-1.jpg",
       "object": "partridge",
       "title": "Perdix perdix hispaniensis MHNT PHAS 1996 18",
@@ -2939,26 +3683,42 @@
     {
       "file": "partridge-2.jpg",
       "object": "partridge",
-      "title": "Perdix perdix MHNT.ZOO.2010.11.5.10",
-      "artist": "Roger Culos",
+      "title": "EB1911 - Flight - Fig. 15",
+      "artist": "AnonymousUnknown author",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:EB1911_-_Flight_-_Fig._15.jpg"
+    },
+    {
+      "file": "grouse-1.jpg",
+      "object": "grouse",
+      "title": "2014-04-21 Lagopus lagopus scotica, Hawsen Burn 1",
+      "artist": "MPF",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2014-04-21_Lagopus_lagopus_scotica,_Hawsen_Burn_1.jpg"
+    },
+    {
+      "file": "grouse-2.jpg",
+      "object": "grouse",
+      "title": "Lagopus lagopus scotica (red grouse)",
+      "artist": "Dunpharlain",
       "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Perdix_perdix_MHNT.ZOO.2010.11.5.10.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Lagopus_lagopus_scotica_(red_grouse).jpg"
     },
     {
       "file": "quail-1.jpg",
       "object": "quail",
-      "title": "California Quail (49035954988)",
-      "artist": "Thomas Quine",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:California_Quail_(49035954988).jpg"
+      "title": "Coturnix coturnix, Fraunberg, Bayern, Deutschland 2, Ausschnitt",
+      "artist": "christoph_moning",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Coturnix_coturnix,_Fraunberg,_Bayern,_Deutschland_2,_Ausschnitt.jpg"
     },
     {
       "file": "quail-2.jpg",
       "object": "quail",
-      "title": "Coturnix coturnix confisa MHNT.ZOO.2010.11.7.1",
-      "artist": "Roger Culos",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Coturnix_coturnix_confisa_MHNT.ZOO.2010.11.7.1.jpg"
+      "title": "Coturnix coturnix, Somerset East District, Eastern Cape, South Africa 1",
+      "artist": "baldcoot",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Coturnix_coturnix,_Somerset_East_District,_Eastern_Cape,_South_Africa_1.jpg"
     },
     {
       "file": "guinea-fowl-1.jpg",
@@ -2993,15 +3753,23 @@
       "source": "https://commons.wikimedia.org/wiki/File:Ara_ararauna_(Linnaeus_1758).jpg"
     },
     {
-      "file": "cockatiel-1.jpg",
-      "object": "cockatiel",
-      "title": "Nymphicus hollandicus MHNT.ZOO.2010.11.148.28",
-      "artist": "Roger Culos",
+      "file": "lovebird-1.jpg",
+      "object": "lovebird",
+      "title": "Rosy-faced lovebird (Agapornis roseicollis roseicollis)",
+      "artist": "Charles J. Sharp",
       "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Nymphicus_hollandicus_MHNT.ZOO.2010.11.148.28.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Rosy-faced_lovebird_(Agapornis_roseicollis_roseicollis).jpg"
     },
     {
-      "file": "cockatiel-2.jpg",
+      "file": "lovebird-2.jpg",
+      "object": "lovebird",
+      "title": "Rosy-faced lovebirds (Agapornis roseicollis roseicollis) composite",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rosy-faced_lovebirds_(Agapornis_roseicollis_roseicollis)_composite.jpg"
+    },
+    {
+      "file": "cockatiel-1.jpg",
       "object": "cockatiel",
       "title": "Nymphicus hollandicus - Forst 01",
       "artist": "H. Zell",
@@ -3009,20 +3777,60 @@
       "source": "https://commons.wikimedia.org/wiki/File:Nymphicus_hollandicus_-_Forst_01.jpg"
     },
     {
+      "file": "cockatiel-2.jpg",
+      "object": "cockatiel",
+      "title": "Nymphicus hollandicus 162198224",
+      "artist": "Rolf Lawrenz",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nymphicus_hollandicus_162198224.jpg"
+    },
+    {
+      "file": "hornbill-1.jpg",
+      "object": "hornbill",
+      "title": "Great Hornbill Goa",
+      "artist": "Rajan Hatiskar",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Great_Hornbill_Goa.jpg"
+    },
+    {
+      "file": "hornbill-2.jpg",
+      "object": "hornbill",
+      "title": "Great Hornbill (Buceros bicornis)",
+      "artist": "Malyasri Bhattacharya",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Great_Hornbill_(Buceros_bicornis).jpg"
+    },
+    {
+      "file": "roadrunner-1.jpg",
+      "object": "roadrunner",
+      "title": "2025-02-02 02 Greater roadrunner (Geococcyx californianus) - AZ USA",
+      "artist": "Gordon Leggett",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2025-02-02_02_Greater_roadrunner_(Geococcyx_californianus)_-_AZ_USA.jpg"
+    },
+    {
+      "file": "roadrunner-2.jpg",
+      "object": "roadrunner",
+      "title": "Grand géocoucou",
+      "artist": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grand_g%C3%A9ocoucou.jpg"
+    },
+    {
       "file": "cassowary-1.jpg",
       "object": "cassowary",
-      "title": "Casuarius casuarius MHNT.ZOO.2010.11.1.9",
-      "artist": "Roger Culos",
+      "title": "Skull of cassowary (Casuarius casuarius) - Paris, 2025",
+      "artist": "Titlutin",
       "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Casuarius_casuarius_MHNT.ZOO.2010.11.1.9.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Skull_of_cassowary_(Casuarius_casuarius)_-_Paris,_2025.jpg"
     },
     {
       "file": "cassowary-2.jpg",
       "object": "cassowary",
-      "title": "Skull of cassowary (Casuarius casuarius), Paris - 2025",
-      "artist": "Titlutin",
+      "title": "Casuariidae Casuarius casuarius 1.1",
+      "artist": "NasserHalaweh",
       "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Skull_of_cassowary_(Casuarius_casuarius),_Paris_-_2025.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Casuariidae_Casuarius_casuarius_1.1.jpg"
     },
     {
       "file": "secretary-bird-1.jpg",
@@ -3039,6 +3847,22 @@
       "artist": "Hobbyfotowiki",
       "license": "CC0",
       "source": "https://commons.wikimedia.org/wiki/File:Secretary_bird_(Sagittarius_serpentarius),_Buffalo_Springs_National_Reserve.jpg"
+    },
+    {
+      "file": "shoebill-1.jpg",
+      "object": "shoebill",
+      "title": "Balaeniceps rex - Weltvogelpark Walsrode 09-2010",
+      "artist": "Olaf Oliviero Riemer",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balaeniceps_rex_-_Weltvogelpark_Walsrode_09-2010.jpg"
+    },
+    {
+      "file": "shoebill-2.jpg",
+      "object": "shoebill",
+      "title": "Balaeniceps rex (Schuhschnabel - Shoebill) - Weltvogelpark Walsrode 2010-10",
+      "artist": "Olaf Oliviero Riemer",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balaeniceps_rex_(Schuhschnabel_-_Shoebill)_-_Weltvogelpark_Walsrode_2010-10.jpg"
     },
     {
       "file": "spoonbill-1.jpg",
@@ -3059,18 +3883,18 @@
     {
       "file": "ibis-1.jpg",
       "object": "ibis",
-      "title": "Scarlet ibis (Eudocimus ruber) roosting",
-      "artist": "Charles J. Sharp",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Scarlet_ibis_(Eudocimus_ruber)_roosting.jpg"
-    },
-    {
-      "file": "ibis-2.jpg",
-      "object": "ibis",
       "title": "Ibis rouge (Eudocimus ruber)",
       "artist": "Clément Bardot",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Ibis_rouge_(Eudocimus_ruber).jpg"
+    },
+    {
+      "file": "ibis-2.jpg",
+      "object": "ibis",
+      "title": "Ibis rouge (Eudocimus ruber) (1)",
+      "artist": "Gzen92",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ibis_rouge_(Eudocimus_ruber)_(1).jpg"
     },
     {
       "file": "egret-1.jpg",
@@ -3083,10 +3907,26 @@
     {
       "file": "egret-2.jpg",
       "object": "egret",
-      "title": "Egretta garzetta of Shenzhen River (16)",
-      "artist": "Dinkun Chen",
+      "title": "Eastern great egret (Ardea alba modesta) and Little egret (Egretta garzetta)",
+      "artist": "Shino jacob koottanad",
       "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Egretta_garzetta_of_Shenzhen_River_(16).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Eastern_great_egret_(Ardea_alba_modesta)_and_Little_egret_(Egretta_garzetta).jpg"
+    },
+    {
+      "file": "condor-1.jpg",
+      "object": "condor",
+      "title": "California-Condor3-Szmurlo edit",
+      "artist": "Chuck Szmurlo",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:California-Condor3-Szmurlo_edit.jpg"
+    },
+    {
+      "file": "condor-2.jpg",
+      "object": "condor",
+      "title": "Gymnogyps californianus -San Diego Zoo-8a",
+      "artist": "Stacy from San Diego",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gymnogyps_californianus_-San_Diego_Zoo-8a.jpg"
     },
     {
       "file": "blue-jay-1.jpg",
@@ -3131,10 +3971,42 @@
     {
       "file": "kakapo-2.jpg",
       "object": "kakapo",
-      "title": "Strigops habroptilus 1-1c",
-      "artist": "derivative work: Snowmanradio (talk) Strigops_habroptilus_1.jpg: Mnolf",
+      "title": "Ma - Strigops habroptilus - 6",
+      "artist": "Emőke Dénes",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ma_-_Strigops_habroptilus_-_6.jpg"
+    },
+    {
+      "file": "hoopoe-1.jpg",
+      "object": "hoopoe",
+      "title": "Eurasian hoopoe (Upupa epops) juvenile in nest box 2",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_hoopoe_(Upupa_epops)_juvenile_in_nest_box_2.jpg"
+    },
+    {
+      "file": "hoopoe-2.jpg",
+      "object": "hoopoe",
+      "title": "Upupa in posa",
+      "artist": "Pamyd85",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Upupa_in_posa.jpg"
+    },
+    {
+      "file": "bee-eater-1.jpg",
+      "object": "bee-eater",
+      "title": "Merops apiaster 04",
+      "artist": "Pierre Dalous",
       "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Strigops_habroptilus_1-1c.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Merops_apiaster_04.jpg"
+    },
+    {
+      "file": "bee-eater-2.jpg",
+      "object": "bee-eater",
+      "title": "European bee-eaters (Merops apiaster) with dragonflies",
+      "artist": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:European_bee-eaters_(Merops_apiaster)_with_dragonflies.jpg"
     },
     {
       "file": "blue-footed-booby-1.jpg",
@@ -3155,18 +4027,18 @@
     {
       "file": "waxwing-1.jpg",
       "object": "waxwing",
-      "title": "Nederlandsche vogelen (KB) - Bombycilla garrulus (201pl)",
-      "artist": "Cornelius Nozeman / Christiaan Andreas Sepp / Jan Christiaan Sepp / Martinus Houttuyn",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Nederlandsche_vogelen_(KB)_-_Bombycilla_garrulus_(201pl).jpg"
-    },
-    {
-      "file": "waxwing-2.jpg",
-      "object": "waxwing",
       "title": "Cynffon Sidan Bombycilla garrulus",
       "artist": "Alun Williams333",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Cynffon_Sidan_Bombycilla_garrulus.jpg"
+    },
+    {
+      "file": "waxwing-2.jpg",
+      "object": "waxwing",
+      "title": "Bombycilla garrulus CT2",
+      "artist": "Cephas",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bombycilla_garrulus_CT2.jpg"
     }
   ]
 }
