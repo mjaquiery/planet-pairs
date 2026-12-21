@@ -1,12 +1,15 @@
 name: Fetch photos
 
 # Downloads the photo deck from Wikimedia Commons whenever the source list
-# changes on a branch, and commits the images and credits back to it.
+# changes on a branch, and commits the images, credits and any files it
+# picked automatically from a search back to it.
 on:
   push:
     branches-ignore: [main, gh-pages]
     paths:
       - scripts/photo-sources.json
+      - scripts/photo-search.json
+      - scripts/photo-rejects.json
       - scripts/fetch-photos.mjs
       - .github/workflows/fetch-photos.yml
   workflow_dispatch:
@@ -38,7 +41,7 @@ jobs:
             echo "The fetch did not finish; not committing."
             exit 0
           fi
-          git add public/photos src/photos.json
+          git add public/photos src/photos.json scripts/photo-sources.json
           if git diff --cached --quiet; then
             echo "No photo changes."
           else

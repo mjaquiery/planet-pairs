@@ -41,3 +41,36 @@ export function onTap(el: HTMLElement, fn: (e: PointerEvent) => void): void {
     if (e.detail === 0) fn(e as PointerEvent);
   });
 }
+
+/** How far (px) a finger may drift before a press counts as a scroll. */
+const PRESS_SLOP = 10;
+
+/**
+ * Fire when a finger lifts without having moved, as menu buttons need:
+ * a swipe that starts on a button scrolls the menu instead of choosing it.
+ * Game cards keep onTap, which answers at once.
+ */
+export function onPress(el: HTMLElement, fn: (e: Event) => void): void {
+  let start: { id: number; x: number; y: number } | null = null;
+  el.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button > 0) return;
+    start = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (start?.id === e.pointerId && Math.hypot(e.clientX - start.x, e.clientY - start.y) > PRESS_SLOP) {
+      start = null;
+    }
+  });
+  const cancel = () => (start = null);
+  el.addEventListener('pointercancel', cancel);
+  el.addEventListener('pointerleave', cancel);
+  el.addEventListener('pointerup', (e) => {
+    if (start?.id !== e.pointerId) return;
+    start = null;
+    e.preventDefault();
+    fn(e);
+  });
+  el.addEventListener('click', (e) => {
+    if (e.detail === 0) fn(e);
+  });
+}

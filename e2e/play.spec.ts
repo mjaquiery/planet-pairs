@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function chooseGame(page: Page, size: number, deck: string) {
   await page.goto('./');
-  await page.getByRole('button', { name: `${size} cards` }).click();
+  await page.getByRole('button', { name: `${size} cards`, exact: true }).click();
   await page.getByRole('button', { name: deck }).click();
   await expect(page.locator('.board .card')).toHaveCount(size);
 }
@@ -39,7 +39,7 @@ test('a mismatch turns back over and a full game reaches the win screen', async 
 });
 
 test('a game in progress can be resumed after reload', async ({ page }) => {
-  await chooseGame(page, 8, 'Planets cartoons');
+  await chooseGame(page, 8, 'Space cartoons');
   const [a, b] = (await cardPairs(page))[0];
   await page.click(`[data-id="${a}"]`);
   await page.click(`[data-id="${b}"]`);
@@ -50,9 +50,9 @@ test('a game in progress can be resumed after reload', async ({ page }) => {
   await expect(page.locator('.board .card.down')).toHaveCount(6);
 });
 
-for (const theme of ['Planets', 'Sea', 'Birds']) test(`${theme} photo pairs match on the object, not the picture`, async ({ page }) => {
+for (const theme of ['Space', 'Sea', 'Fish', 'Birds']) test(`${theme} photo pairs match on the object, not the picture`, async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: '12 cards' }).click();
+  await page.getByRole('button', { name: '12 cards', exact: true }).click();
   const photos = page.getByRole('button', { name: `${theme} photos` });
   test.skip((await photos.getAttribute('aria-disabled')) !== null, 'photo deck not bundled');
   await photos.click();

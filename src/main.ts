@@ -1,5 +1,6 @@
 import './styles.css';
 import { App } from './app';
+import { useRemotePhotoFallback } from './photos';
 
 // Stop pinch-zoom, double-tap zoom and page bounce on iPad.
 for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
@@ -8,12 +9,14 @@ for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
 document.addEventListener(
   'touchmove',
   (e) => {
-    // Only the credits list is allowed to scroll.
-    if (!(e.target as Element).closest?.('.credits-body')) e.preventDefault();
+    // Only menus and the credits list are allowed to scroll.
+    if (!(e.target as Element).closest?.('.menu, .credits-body')) e.preventDefault();
   },
   { passive: false },
 );
 document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+useRemotePhotoFallback();
 
 new App(document.getElementById('app')!).start();
 

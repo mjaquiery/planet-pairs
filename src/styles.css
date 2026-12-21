@@ -197,7 +197,72 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3vmin;
+  --menu-gap: 3vmin;
+  gap: var(--menu-gap);
+  /* Menus scroll when they don't fit; everything else stays put. */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.menu > * {
+  flex-shrink: 0;
+}
+
+/* Fade and a bouncing arrow at the bottom while there's more to see. */
+.scroll-cue {
+  position: sticky;
+  bottom: 0;
+  align-self: stretch;
+  height: 0;
+  margin-top: calc(-1 * var(--menu-gap));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.scroll-cue::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  bottom: calc(-1 * max(16px, env(safe-area-inset-bottom)));
+  height: 90px;
+  background: linear-gradient(transparent, var(--space-1) 85%);
+}
+
+.scroll-cue-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  border-radius: 50%;
+  background: #ffffff2e;
+  display: grid;
+  place-items: center;
+  animation: cue-bob 1.4s var(--ease) infinite;
+}
+
+.scroll-cue-btn svg {
+  width: 30px;
+  height: 30px;
+}
+
+.menu.more-below .scroll-cue {
+  opacity: 1;
+}
+
+.menu.more-below .scroll-cue-btn {
+  pointer-events: auto;
+}
+
+@keyframes cue-bob {
+  50% {
+    transform: translateY(6px);
+  }
 }
 
 .topbar {
@@ -236,7 +301,7 @@ svg {
 }
 
 .choices {
-  flex: 1;
+  flex: 1 0 auto;
   width: 100%;
   display: flex;
   flex-wrap: wrap;
@@ -260,7 +325,7 @@ svg {
   align-items: center;
   justify-content: center;
   gap: 6%;
-  padding: 8%;
+  padding: calc(var(--choice-w) * 0.08);
   transition:
     transform 0.25s var(--ease),
     box-shadow 0.25s var(--ease);
@@ -287,21 +352,114 @@ svg {
   animation-delay: 0.6s;
 }
 
+.app-version {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.45;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hard-toggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 22px;
+  margin-bottom: 3vmin;
+  border-radius: 999px;
+  background: #ffffff14;
+  font-size: clamp(18px, 3vmin, 28px);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hard-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hard-box {
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 10px;
+  border: 3px solid #ffffff80;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+
+.hard-input:checked + .hard-box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.hard-input:checked + .hard-box::after {
+  content: '';
+  width: 0.35em;
+  height: 0.7em;
+  border: solid #2a1f6e;
+  border-width: 0 0.18em 0.18em 0;
+  transform: translateY(-0.08em) rotate(45deg);
+}
+
+.hard-input:focus-visible + .hard-box {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Up to six size choices: one row in landscape, two in portrait. */
+.choices.sizes {
+  gap: 3vmin;
+}
+
+.choices.sizes .choice {
+  --choice-w: clamp(100px, min(13.5vw, 36vh), 260px);
+}
+
+@media (orientation: portrait) {
+  .choices.sizes .choice {
+    --choice-w: clamp(100px, min(26vw, 22vh), 280px);
+  }
+}
+
 /* A column per picture theme, cartoons above photos, then numbers. */
 .choices.decks {
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(5, auto);
   gap: 3vmin;
 }
 
 .choices.decks .choice {
-  --choice-w: clamp(100px, min(20vw, 19vh), 240px);
+  --choice-w: clamp(90px, min(16vw, 25vh), 240px);
 }
 
 .choices.decks .choice.mode-sums {
-  grid-column: 4;
+  grid-column: 5;
   grid-row: 1 / span 2;
   align-self: center;
+}
+
+/* Portrait phones: a row per picture theme (cartoon, photo), numbers last. */
+@media (orientation: portrait) {
+  .choices.decks {
+    grid-template-columns: repeat(2, auto);
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+  }
+
+  .choices.decks .choice {
+    --choice-w: clamp(84px, min(34vw, 15vh), 220px);
+  }
+
+  .choices.decks .choice.mode-sums {
+    grid-column: 1 / span 2;
+    grid-row: 5;
+    justify-self: center;
+  }
 }
 
 .choice:active {
@@ -379,6 +537,8 @@ svg {
 
 .credits-body {
   width: min(900px, 100%);
+  flex-shrink: 1;
+  min-height: 0;
   overflow-y: auto;
   touch-action: pan-y;
   flex: 1;
@@ -540,19 +700,10 @@ svg {
     opacity 0.4s var(--ease),
     transform 0.3s var(--ease);
   animation: deal 0.7s var(--ease) backwards;
+  /* Deal in order, but quicker per card in big games. */
+  animation-delay: calc(var(--i, 0) * var(--deal-step, 0.05s));
 }
 
-.card:nth-child(2) { animation-delay: 0.05s; }
-.card:nth-child(3) { animation-delay: 0.1s; }
-.card:nth-child(4) { animation-delay: 0.15s; }
-.card:nth-child(5) { animation-delay: 0.2s; }
-.card:nth-child(6) { animation-delay: 0.25s; }
-.card:nth-child(7) { animation-delay: 0.3s; }
-.card:nth-child(8) { animation-delay: 0.35s; }
-.card:nth-child(9) { animation-delay: 0.4s; }
-.card:nth-child(10) { animation-delay: 0.45s; }
-.card:nth-child(11) { animation-delay: 0.5s; }
-.card:nth-child(12) { animation-delay: 0.55s; }
 
 @keyframes deal {
   from {
@@ -596,6 +747,21 @@ svg {
 .card.matched {
   opacity: 0;
   pointer-events: none;
+}
+
+/* Hard mode: two face-down cards swapping places. */
+.card.swapping {
+  position: relative;
+  z-index: 2;
+}
+
+.card.swapping-top {
+  z-index: 3;
+}
+
+/* The flying copy takes over at once, so don't fade out behind it. */
+.card.gone {
+  transition: none;
 }
 
 .face {
@@ -687,15 +853,13 @@ svg {
   padding-top: 14%;
 }
 
-.face.flying {
+.flying-card {
   position: fixed;
   z-index: 20;
-  transform-origin: 0 0;
-  margin: 0;
   pointer-events: none;
 }
 
-.face.front.flying {
+.flying-card .face.front {
   transform: none;
 }
 
@@ -726,6 +890,19 @@ svg {
   border-width: 3px;
   border-radius: 10px;
   box-shadow: 0 4px 0 #0004;
+}
+
+/* Tray cards keep the same proportions as board cards, however small. */
+.stack-card .label {
+  font-size: calc(var(--card-w) * 0.11);
+}
+
+.stack-card .face.sums .label {
+  font-size: max(9px, calc(var(--card-w) * 0.11));
+}
+
+.stack.arriving {
+  z-index: 3;
 }
 
 .stack.landed {
@@ -761,12 +938,11 @@ svg {
 }
 
 .dancers {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), var(--slot-w));
   justify-content: center;
-  gap: 5vmin;
+  gap: var(--gap, 5vmin);
   max-width: 92vw;
-  --slot-w: clamp(70px, 15vmin, 160px);
 }
 
 .dancer {
@@ -873,5 +1049,35 @@ svg {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* Short landscape phones: tighter chrome so the menus fit without scrolling. */
+@media (max-height: 500px) {
+  .menu {
+    --menu-gap: 2vmin;
+  }
+
+  .icon-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .icon-btn svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .menu-spacer {
+    display: none;
+  }
+
+  .hard-toggle {
+    padding: 8px 18px;
+    margin-bottom: 0;
+  }
+
+  .choices.decks .choice {
+    --choice-w: clamp(76px, min(16vw, 22vh), 240px);
   }
 }

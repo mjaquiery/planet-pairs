@@ -1,13 +1,15 @@
 # Planet Pairs
 
-A gentle card-matching game for toddlers. There are three themes (planets,
+A gentle card-matching game for toddlers. There are three themes (space,
 sea creatures and birds), each with a cartoon deck and a photo deck, plus a
-numbers deck. The sea and bird themes have about 50 creatures each, chosen
-from the ones British children are most likely to know; every game deals a
-random handful of them. Built to be played full screen on an iPad, and it works
-offline once it has loaded.
+numbers deck. Space has the planets, dwarf planets, a few moons, comets,
+nebulae, galaxies and famous spacecraft; the sea and bird themes have
+over 100 creatures each, chosen from the ones British children are most
+likely to know. A fish theme deals only the fish-shaped sea creatures
+(fish, sharks, rays, whales and dolphins). Every game deals a random handful of them. Built to be played full
+screen on an iPad, and it works offline once it has loaded.
 
-- Pick **4, 8 or 12** cards, then a deck: planets, sea or birds, as
+- Pick **4, 8, 12, 24 or 32** cards, then a deck: space, sea, fish or birds, as
   **cartoons** (top row) or **photos** (bottom row), or **numbers**.
 - Tap a card to turn it over, then tap another. A matching pair flies to
   the tray at the side; a mismatch turns back over.
@@ -22,6 +24,8 @@ offline once it has loaded.
 
 Grown-up details:
 
+- The home screen shows the version and the commit it was built from
+  (e.g. `v1.0.0 · 1ee4df0`, bottom right), so a new deploy is easy to spot.
 - The home button in a game needs a one-second press and hold, so stray
   taps don't end the game.
 - A game in progress is saved in the browser and can be carried on after a
@@ -49,15 +53,22 @@ every built file for offline play.
 
 ### Photos
 
-The photo decks come from Wikimedia Commons (planets mostly NASA, public
-domain; animals a mix of public domain and Creative Commons).
+The photo decks come from Wikimedia Commons (space mostly NASA and ESA;
+animals a mix of public domain and Creative Commons).
 `scripts/photo-sources.json` lists the Commons files for each object;
+an object listed with fewer than two files is topped up from its search
+in `scripts/photo-search.json` (skipping anything in
+`scripts/photo-rejects.json`), and the picks are written back to the
+source list for review;
 `npm run fetch-photos` downloads them into `public/photos/` (reusing
 photos it already has) and writes the attribution into `src/photos.json`, which the in-app credits screen (ⓘ)
-shows. Only public-domain and Creative Commons files are accepted. An
+shows. Only public-domain and Creative Commons files are accepted. If a
+bundled photo fails to load (and isn't cached), the game shows the same
+photo from Commons instead. An
 object needs at least two photos to be in a photo deck, so a few creatures
-(such as the dodo) are in the cartoon deck only, where Commons has no
-photos suitable for small children.
+(such as the dodo, and the far-off dwarf planets, which have only been
+seen as dots) are in the cartoon deck only, where Commons has no photos
+suitable for small children.
 
 The **Fetch photos** workflow runs the same script on GitHub whenever the
 source list changes on a branch and commits the result back.

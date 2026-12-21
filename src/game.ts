@@ -8,8 +8,8 @@ export type DeckMode = 'cartoon' | 'photo' | 'sums';
 export function themeModes(theme: ThemeId): DeckMode[] {
   return theme === 'numbers' ? ['sums'] : ['cartoon', 'photo'];
 }
-export type GameSize = 4 | 8 | 12;
-export const GAME_SIZES: readonly GameSize[] = [4, 8, 12];
+export type GameSize = 4 | 8 | 12 | 24 | 32;
+export const GAME_SIZES: readonly GameSize[] = [4, 8, 12, 24, 32];
 
 export type CardState = 'down' | 'up' | 'matched';
 
@@ -33,6 +33,8 @@ export interface GameState {
   matched: ObjectId[];
   flips: number;
   startedAt: number;
+  /** Hard mode: after a mismatch two face-down cards swap places. */
+  hard?: boolean;
 }
 
 export type Rng = () => number;
@@ -144,6 +146,21 @@ export function restoreGame(game: GameState): GameState {
   game.flipped = [];
   game.theme ??= 'space';
   return game;
+}
+
+/**
+ * Hard mode: pick two face-down cards (not the ones being looked at) and
+ * swap their places on the board. Returns their ids, or null if there
+ * aren't two to swap.
+ */
+export function swapTwoDown(game: GameState, rng: Rng = Math.random): [string, string] | null {
+  const down = game.cards
+    .map((c, i) => ({ c, i }))
+    .filter(({ c }) => c.state === 'down' && !game.flipped.includes(c.id));
+  if (down.length < 2) return null;
+  const [a, b] = shuffle(down, rng);
+  [game.cards[a.i], game.cards[b.i]] = [game.cards[b.i], game.cards[a.i]];
+  return [a.c.id, b.c.id];
 }
 
 export function cardsForObject(game: GameState, objectId: ObjectId): Card[] {
