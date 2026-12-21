@@ -867,18 +867,6 @@
     "File:Cynffon Sidan Bombycilla garrulus.jpg",
     "File:Bombycilla garrulus CT2.jpg"
   ],
-  "herring": [
-    "File:Clupea harengus Gervais.flipped.jpg",
-    "File:Larves de hareng (Clupea harengus) (Ifremer 00728-83996 - 37122).jpg"
-  ],
-  "john-dory": [
-    "File:Zeus.faber.jpg",
-    "File:Tête de Saint Pierre (Zeus faber) (Ifremer 00704-81571 - 48904).jpg"
-  ],
-  "gurnard": [
-    "File:Rode poon (Chelidonichthys lucerna) Roobaerd. Coccyx bellonii Cuculus Rouget (titel op object), RP-T-BR-2017-1-6-22.jpg",
-    "File:Grondin rouge, ou red gurnard, Marseille.jpg"
-  ],
   "wrasse": [
     "File:Chiribito (Labrus mixtus), parque natural de la Arrábida, Portugal, 2020-07-21, DD 80.jpg",
     "File:Maragota (Labrus bergylta), Parque natural de la Arrábida, Portugal, 2020-07-21, DD 20.jpg"
@@ -895,7 +883,6 @@
     "File:Lipophrys pholis France.jpg",
     "File:Lipophrys pholis 1.jpg"
   ],
-  "catshark": [],
   "moorish-idol": [
     "File:Ídolo moro (Zanclus cornutus), Anilao, Filipinas, 2023-08-25, DD 233.jpg",
     "File:Idole des Maures (Zanclus cornutus).jpg"
@@ -904,25 +891,9 @@
     "File:Synchiropus splendidus 2 Luc Viatour.jpg",
     "File:Peces mandarín (Synchiropus splendidus), Anilao, Filipinas, 2023-08-24, DD 233.jpg"
   ],
-  "damselfish": [
-    "File:Damisela neón (Pomacentrus coelestis), Anilao, Filipinas, 2023-08-23, DD 45.jpg",
-    "File:Damisela neón (Pomacentrus coelestis), Anilao, Filipinas, 2023-08-23, DD 46.jpg"
-  ],
-  "oarfish": [
-    "File:Regalecus glesne, Naturhistorisches Museum Wien.jpg",
-    "File:Regalecus glesne NZ.jpg"
-  ],
   "coelacanth": [
     "File:Latimeria Chalumnae - Coelacanth - NHMW.jpg",
     "File:Latimeria Paris.jpg"
-  ],
-  "remora": [
-    "File:Rémora rayada (Echeneis naucrates) en un pez loro (Sparisoma viride), San Pedro, Belice, 2025-12-18, DD 56.jpg",
-    "File:Rémora rayada (Echeneis naucrates) en un pez loro (Sparisoma viride), San Pedro, Belice, 2025-12-18, DD 91.jpg"
-  ],
-  "lemon-shark": [
-    "File:Negaprion brevirostris Tamiami.jpg",
-    "File:Lemon shark2.jpg"
   ],
   "zebra-shark": [
     "File:Stegostoma fasciatum mozambique.jpg",
@@ -932,17 +903,8 @@
     "File:Orectolobus halei forster.jpg",
     "File:Spotted wobbegong.jpg"
   ],
-  "mako-shark": [],
   "guitarfish": [
     "File:Pseudobatos productus Aquarium of the Pacific.jpg",
     "File:Rhinobatos productus.jpg"
-  ],
-  "pilot-whale": [
-    "File:PilotWhale.jpg",
-    "File:Short-finned Pilot Whale (8790153918).jpg"
-  ],
-  "minke-whale": [
-    "File:Heart of a Minke whale (Balaenoptera acutorostrata).jpg",
-    "File:Balaenoptera acutorostrata Saint-Laurent 02.jpg"
   ]
 }
