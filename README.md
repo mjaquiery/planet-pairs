@@ -24,6 +24,8 @@ screen on an iPad, and it works offline once it has loaded.
 
 Grown-up details:
 
+- The home screen shows the version and the commit it was built from
+  (e.g. `v1.0.0 · 1ee4df0`, bottom right), so a new deploy is easy to spot.
 - The home button in a game needs a one-second press and hold, so stray
   taps don't end the game.
 - A game in progress is saved in the browser and can be carried on after a

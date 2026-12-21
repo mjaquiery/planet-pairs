@@ -28,6 +28,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+        env:
+          # The commit shown on the home screen: a pull request's own head,
+          # not the merge commit GitHub builds.
+          APP_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
         env:

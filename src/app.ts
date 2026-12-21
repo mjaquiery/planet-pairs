@@ -162,7 +162,7 @@ export class App {
       });
       choices.append(btn);
     }
-    el.append(choices, this.hardToggle());
+    el.append(choices, this.hardToggle(), h('div', { class: 'app-version' }, __APP_VERSION__));
     this.show(el);
   }
 
