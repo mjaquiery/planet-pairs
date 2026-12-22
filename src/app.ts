@@ -398,8 +398,11 @@ class GameView {
     return btn;
   }
 
-  /** A card's face: just the picture. The viewer shows its name. */
-  private faceEl(card: Pick<Card, 'objectId' | 'image'>): HTMLElement {
+  /**
+   * A card's face: just the picture. The viewer shows its name, and the
+   * whole of a photo, so there it isn't `framed` around its subject.
+   */
+  private faceEl(card: Pick<Card, 'objectId' | 'image'>, framed = true): HTMLElement {
     const obj = OBJECTS[card.objectId];
     const face = h('div', { class: 'face front' });
     if (this.game.mode === 'sums') {
@@ -413,7 +416,7 @@ class GameView {
       // Planets sit on black space; animal photos look better filling the card.
       if (this.game.theme !== 'space') face.classList.add('fill');
       const img = h('img', { src: photoUrl(card.image), alt: obj.name, draggable: 'false' });
-      const focus = photoFocus(card.image);
+      const focus = framed ? photoFocus(card.image) : null;
       if (focus) {
         // Show the whole subject, not just whatever is in the middle.
         const frame = framePhoto(focus, CARD_ASPECT);
@@ -463,7 +466,7 @@ class GameView {
     const obj = OBJECTS[card.objectId];
     // A number card's picture is its text; showAnswer adds to a matched sum.
     const text = this.game.mode === 'sums' ? '' : obj.name;
-    const face = this.faceEl(card);
+    const face = this.faceEl(card, false);
     face.classList.remove('face', 'front');
     face.classList.add('view-face');
     face.append(h('div', { class: 'view-label' }, h('span', { class: 'view-text' }, text)));

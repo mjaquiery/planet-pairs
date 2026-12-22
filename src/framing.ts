@@ -17,11 +17,8 @@ export interface Frame {
   covers: boolean;
 }
 
-/** Keep the subject this far from the card's edges (fractions of the card). */
-const SIDE = 0.03;
-const TOP = 0.03;
-/** The name is written across the bottom. */
-const BOTTOM = 0.15;
+/** Keep the subject this far from the card's edges (a fraction of the card). */
+const MARGIN = 0.03;
 /** Don't enlarge a photo more than this beyond filling the card, or it looks blurry. */
 const MAX_ZOOM = 2.5;
 
@@ -35,8 +32,8 @@ export function framePhoto({ box, aspect }: Focus, cardAspect: number): Frame {
   // Work in card widths: the card is 1 × cardAspect, the photo w × w / aspect.
   const cover = Math.max(1, cardAspect * aspect);
   const fit = Math.min(
-    (1 - 2 * SIDE) / (x1 - x0),
-    ((1 - TOP - BOTTOM) * cardAspect * aspect) / (y1 - y0),
+    (1 - 2 * MARGIN) / (x1 - x0),
+    ((1 - 2 * MARGIN) * cardAspect * aspect) / (y1 - y0),
   );
   // The margins are only for looks: give them up if that lets the photo fill
   // the card, and don't shrink a photo that already fits whole.
@@ -45,17 +42,14 @@ export function framePhoto({ box, aspect }: Focus, cardAspect: number): Frame {
   const w = Math.min(Math.max(fit, least), cover * MAX_ZOOM);
   const h = w / aspect / cardAspect; // now as a fraction of the card's height
 
-  // Aim the subject's middle at `target`, but keep all of it on the card and
-  // leave no gap at the photo's edges.
-  const place = (size: number, from: number, to: number, target: number) => {
+  // Centre the subject, but leave no gap at the photo's edges.
+  const place = (size: number, from: number, to: number) => {
     if (size <= 1) return (1 - size) / 2;
-    const aim = target - ((from + to) / 2) * size;
-    const onCard = Math.max(-from * size, Math.min(1 - to * size, aim));
-    return Math.min(0, Math.max(1 - size, onCard));
+    return Math.min(0, Math.max(1 - size, 0.5 - ((from + to) / 2) * size));
   };
   return {
-    left: place(w, x0, x1, 0.5) * 100,
-    top: place(h, y0, y1, (TOP + 1 - BOTTOM) / 2) * 100,
+    left: place(w, x0, x1) * 100,
+    top: place(h, y0, y1) * 100,
     width: w * 100,
     height: h * 100,
     covers: w >= 0.999 && h >= 0.999,
