@@ -20,7 +20,8 @@ import { ICONS } from './icons';
 import { fitGrid, gameLayout } from './layout';
 import { numberSvg } from './numbers';
 import { OBJECTS, THEME_IDS, THEME_OBJECTS, THEMES, type ObjectId, type ThemeId } from './objects';
-import { PHOTO_LIBRARY, PHOTOS, photoUrl } from './photos';
+import { framePhoto } from './framing';
+import { PHOTO_LIBRARY, PHOTOS, photoFocus, photoUrl } from './photos';
 import { Sound } from './sound';
 import { Store } from './storage';
 
@@ -397,8 +398,11 @@ class GameView {
     return btn;
   }
 
-  /** A card's face: just the picture. The viewer shows its name. */
-  private faceEl(card: Pick<Card, 'objectId' | 'image'>): HTMLElement {
+  /**
+   * A card's face: just the picture. The viewer shows its name, and the
+   * whole of a photo, so there it isn't `framed` around its subject.
+   */
+  private faceEl(card: Pick<Card, 'objectId' | 'image'>, framed = true): HTMLElement {
     const obj = OBJECTS[card.objectId];
     const face = h('div', { class: 'face front' });
     if (this.game.mode === 'sums') {
@@ -411,7 +415,20 @@ class GameView {
       face.classList.add('photo');
       // Planets sit on black space; animal photos look better filling the card.
       if (this.game.theme !== 'space') face.classList.add('fill');
-      face.append(h('img', { src: photoUrl(card.image), alt: obj.name, draggable: 'false' }));
+      const img = h('img', { src: photoUrl(card.image), alt: obj.name, draggable: 'false' });
+      const focus = framed ? photoFocus(card.image) : null;
+      if (focus) {
+        // Show the whole subject, not just whatever is in the middle.
+        const frame = framePhoto(focus, CARD_ASPECT);
+        img.classList.add('framed');
+        for (const side of ['left', 'top', 'width', 'height'] as const) img.style[side] = `${frame[side]}%`;
+        if (!frame.covers && this.game.theme !== 'space') {
+          const blur = h('div', { class: 'photo-blur' });
+          blur.style.backgroundImage = `url("${photoUrl(card.image)}")`;
+          face.append(blur);
+        }
+      }
+      face.append(img);
     } else {
       face.style.background = obj.colour;
       face.innerHTML = crayonImg(card.objectId);
@@ -449,7 +466,7 @@ class GameView {
     const obj = OBJECTS[card.objectId];
     // A number card's picture is its text; showAnswer adds to a matched sum.
     const text = this.game.mode === 'sums' ? '' : obj.name;
-    const face = this.faceEl(card);
+    const face = this.faceEl(card, false);
     face.classList.remove('face', 'front');
     face.classList.add('view-face');
     face.append(h('div', { class: 'view-label' }, h('span', { class: 'view-text' }, text)));

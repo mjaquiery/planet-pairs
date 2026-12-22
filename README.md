@@ -72,6 +72,13 @@ object needs at least two photos to be in a photo deck, so a few creatures
 seen as dots) are in the cartoon deck only, where Commons has no photos
 suitable for small children.
 
+`src/photo-focus.json` marks where the subject is in each photo, so that a
+card shows all of it (`src/framing.ts`). Each entry is a Commons file name and
+`[left, top, right, bottom, aspect]`: the box around the subject as
+percentages of the photo, and the photo's width ÷ height. Add an entry when
+adding a photo; without one, animal photos are cropped around their middle
+and space photos are shown whole.
+
 The **Fetch photos** workflow runs the same script on GitHub whenever the
 source list changes on a branch and commits the result back.
 
