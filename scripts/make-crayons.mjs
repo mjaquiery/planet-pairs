@@ -1,7 +1,8 @@
 // Colour in the SVG drawings (src/cartoons.ts and src/drawings/) with crayon
 // and save them as public/crayons/<id>.webp, which is what the game shows.
 // Run with `npm run make-crayons` after changing a drawing; add ids to redo
-// just those (`npm run make-crayons -- robin sun`). The scribbles are random
+// just those (`npm run make-crayons -- robin sun`), or `backs` for the card backs
+// (src/drawings/backs.ts), saved as public/backs/<theme>-crayon.webp. The scribbles are random
 // but seeded by id, so a drawing always comes out the same.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
@@ -9,29 +10,45 @@ import { chromium } from '@playwright/test';
 import { createServer } from 'vite';
 
 const OUT = 'public/crayons';
+const BACKS = 'public/backs';
 const SIZE = 512;
+const BACK_SIZE = 640;
 const WORKERS = Math.min(4, availableParallelism());
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 const { DRAWINGS, cartoonSvg } = await vite.ssrLoadModule('/src/cartoons.ts');
+const { BACK_DRAWINGS } = await vite.ssrLoadModule('/src/drawings/backs.ts');
 const all = Object.keys(DRAWINGS);
-const only = process.argv.slice(2);
+const args = process.argv.slice(2);
+const only = args.filter((a) => a !== 'backs');
 const unknown = only.filter((id) => !all.includes(id));
 if (unknown.length) throw new Error(`No drawing called ${unknown.join(', ')}`);
 
 mkdirSync(OUT, { recursive: true });
-if (!only.length) {
+mkdirSync(BACKS, { recursive: true });
+if (!args.length) {
   for (const f of readdirSync(OUT)) if (!all.includes(f.replace(/\.webp$/, ''))) rmSync(`${OUT}/${f}`);
 }
 
-const queue = only.length ? [...only] : [...all];
+const queue = (args.length ? only : all).map((id) => ({
+  file: `${OUT}/${id}.webp`,
+  drawing: { id, svg: cartoonSvg(id), width: SIZE, height: SIZE },
+}));
+if (!args.length || args.includes('backs')) {
+  for (const [theme, { svg, paper }] of Object.entries(BACK_DRAWINGS)) {
+    queue.push({
+      file: `${BACKS}/${theme}-crayon.webp`,
+      drawing: { id: `back-${theme}`, svg, paper, width: BACK_SIZE, height: BACK_SIZE * 1.25 },
+    });
+  }
+}
 await Promise.all(
   Array.from({ length: Math.min(WORKERS, queue.length) }, async () => {
     const browser = await chromium.launch();
     const page = await browser.newPage();
-    for (let id = queue.shift(); id; id = queue.shift()) {
-      const data = await page.evaluate(crayon, { id, svg: cartoonSvg(id), size: SIZE });
-      writeFileSync(`${OUT}/${id}.webp`, Buffer.from(data, 'base64'));
+    for (let job = queue.shift(); job; job = queue.shift()) {
+      const data = await page.evaluate(crayon, job.drawing);
+      writeFileSync(job.file, Buffer.from(data, 'base64'));
     }
     await browser.close();
   }),
@@ -39,7 +56,7 @@ await Promise.all(
 await vite.close();
 
 /** Runs in the browser: redraws one SVG in crayon, returning base64 WebP. */
-async function crayon({ id, svg, size }) {
+async function crayon({ id, svg, paper, width, height }) {
   const NS = 'http://www.w3.org/2000/svg';
   let seed = [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2147483647, 7) || 1;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -48,8 +65,8 @@ async function crayon({ id, svg, size }) {
   document.body.innerHTML = svg;
   const root = document.body.firstElementChild;
   root.setAttribute('xmlns', NS);
-  root.setAttribute('width', size);
-  root.setAttribute('height', size);
+  root.setAttribute('width', width);
+  root.setAttribute('height', height);
 
   const make = (name, attrs, ...kids) => {
     const el = document.createElementNS(NS, name);
@@ -180,7 +197,13 @@ async function crayon({ id, svg, size }) {
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(root))}`;
   await img.decode();
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
-  canvas.getContext('2d').drawImage(img, 0, 0, size, size);
+  canvas.width = width;
+  canvas.height = height;
+  const out = canvas.getContext('2d');
+  if (paper) {
+    out.fillStyle = paper;
+    out.fillRect(0, 0, width, height);
+  }
+  out.drawImage(img, 0, 0, width, height);
   return canvas.toDataURL('image/webp', 0.65).split(',')[1];
 }

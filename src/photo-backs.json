@@ -1,0 +1,34 @@
+[
+  {
+    "theme": "space",
+    "title": "NASA-HS201427a-HubbleUltraDeepField2014-20140603",
+    "artist": "NASA, ESA, H. Teplitz and M. Rafelski (IPAC/Caltech), A. Koekemoer (STScI), R. Windhorst (Arizona State University), and Z. Levay (STScI)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA-HS201427a-HubbleUltraDeepField2014-20140603.jpg",
+    "crop": [18, 0, 100]
+  },
+  {
+    "theme": "sea",
+    "title": "Baleine à bosse et son baleineau 2",
+    "artist": "Jérémie Silvestro (If you can improve this photo development, ask me the RAW.)",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Baleine_%C3%A0_bosse_et_son_baleineau_2.jpg",
+    "crop": [2, 66, 34]
+  },
+  {
+    "theme": "fish",
+    "title": "Quoy's parrotfish (Scarus quoyi) (26887272167)",
+    "artist": "Rickard Zerpe",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quoy%27s_parrotfish_(Scarus_quoyi)_(26887272167).jpg",
+    "crop": [44, 43, 24]
+  },
+  {
+    "theme": "birds",
+    "title": "Paonroue",
+    "artist": "Jebulon",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paonroue.JPG",
+    "crop": [2, 2, 60]
+  }
+]

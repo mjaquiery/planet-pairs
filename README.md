@@ -22,6 +22,9 @@ screen on an iPad, and it works offline once it has loaded.
   + − × ÷, so `20` goes with `10×2`. The sums are made up fresh for every
   game. Additions, subtractions, multiplications and divisions come up
   roughly 6 : 3 : 1 : 1.
+- Each deck has its own card back (stars, waves, fish scales, sky or feathers,
+  and squared paper for the numbers), which is also its picture in the deck
+  menu.
 - When every pair is found they dance, then you can play again or go home.
 
 Grown-up details:
@@ -96,6 +99,16 @@ The game shows them as crayon drawings, wobbly lines and all.
 `npm run make-crayons` colours in every drawing and saves it to
 `public/crayons/`; run it after changing a drawing (or
 `npm run make-crayons -- robin` for just one) and commit the result.
+
+### Card backs
+
+The crayon backs, and the numbers one, are drawn in `src/drawings/backs.ts`;
+run `npm run make-crayons -- backs` after changing one. The photo backs are
+cropped from full-size Commons photos: `src/photo-backs.json` has each one's
+credit and `crop` (left, top and height, as percentages of the photo), and
+`npm run make-photo-backs` downloads the photos and cuts them out (add theme
+names to do just those). Both save to `public/backs/`. Backs show places and
+textures, not whole objects, so they aren't mistaken for fronts.
 
 ## Deployment
 
