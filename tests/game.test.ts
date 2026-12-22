@@ -3,6 +3,7 @@ import {
   canPlay,
   createGame,
   flipCard,
+  GAME_SIZES,
   isWon,
   playableObjects,
   restoreGame,
@@ -32,7 +33,7 @@ function pairOf(game: GameState, cardId: string) {
 }
 
 describe('createGame', () => {
-  it.each([4, 8, 12, 24, 32] as const)('deals %i cards as pairs of distinct objects', (size) => {
+  it.each(GAME_SIZES)('deals %i cards as pairs of distinct objects', (size) => {
     const game = createGame(size, 'space', 'cartoon', {}, seeded());
     expect(game.cards).toHaveLength(size);
     const counts = new Map<string, number>();
@@ -56,8 +57,8 @@ describe('createGame', () => {
     const sparse: PhotoLibrary = { sun: ['a', 'b'], moon: ['c', 'd'], mars: ['e'] };
     expect(playableObjects('space', 'photo', sparse)).toEqual(['sun', 'moon']);
     expect(canPlay('space', 'photo', 4, sparse)).toBe(true);
-    expect(canPlay('space', 'photo', 8, sparse)).toBe(false);
-    expect(() => createGame(8, 'space', 'photo', sparse)).toThrow();
+    expect(canPlay('space', 'photo', 6, sparse)).toBe(false);
+    expect(() => createGame(6, 'space', 'photo', sparse)).toThrow();
   });
 
   it.each(THEME_IDS)('deals only %s objects for that theme', (theme) => {
@@ -116,7 +117,7 @@ describe('turns', () => {
   });
 
   it('ignores taps on face-up cards and a third card', () => {
-    const game = createGame(8, 'space', 'cartoon', {}, seeded());
+    const game = createGame(6, 'space', 'cartoon', {}, seeded());
     const [a, b, c] = game.cards;
     flipCard(game, a.id);
     expect(flipCard(game, a.id)).toBe('ignored');
@@ -126,14 +127,14 @@ describe('turns', () => {
   });
 
   it('is won once every pair is matched', () => {
-    const game = createGame(8, 'space', 'cartoon', {}, seeded());
+    const game = createGame(6, 'space', 'cartoon', {}, seeded());
     while (!isWon(game)) {
       const card = game.cards.find((c) => c.state === 'down')!;
       flipCard(game, card.id);
       flipCard(game, pairOf(game, card.id).id);
       settle(game);
     }
-    expect(game.matched).toHaveLength(4);
+    expect(game.matched).toHaveLength(3);
   });
 });
 

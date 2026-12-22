@@ -8,8 +8,12 @@ export type DeckMode = 'cartoon' | 'photo' | 'sums';
 export function themeModes(theme: ThemeId): DeckMode[] {
   return theme === 'numbers' ? ['sums'] : ['cartoon', 'photo'];
 }
-export type GameSize = 4 | 8 | 12 | 24 | 32;
-export const GAME_SIZES: readonly GameSize[] = [4, 8, 12, 24, 32];
+/**
+ * Sizes whose grids (2×2, 3×2, 4×3, 5×4, 6×5) fill the board next to the
+ * panel. Games saved by older versions may have other sizes (8, 24, 32).
+ */
+export type GameSize = 4 | 6 | 12 | 20 | 30;
+export const GAME_SIZES: readonly GameSize[] = [4, 6, 12, 20, 30];
 
 export type CardState = 'down' | 'up' | 'matched';
 

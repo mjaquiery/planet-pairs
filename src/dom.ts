@@ -74,3 +74,22 @@ export function onPress(el: HTMLElement, fn: (e: Event) => void): void {
     if (e.detail === 0) fn(e);
   });
 }
+
+/**
+ * Set the largest font size (up to `max` px) at which `text` fits inside
+ * `box`, wrapping between words but never inside one.
+ */
+export function fitText(text: HTMLElement, box: HTMLElement, max: number): void {
+  const fits = (size: number) => {
+    text.style.fontSize = `${size}px`;
+    return text.scrollWidth <= box.clientWidth && text.offsetHeight <= box.clientHeight;
+  };
+  let lo = 6;
+  let hi = Math.max(lo, Math.floor(max));
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (fits(mid)) lo = mid;
+    else hi = mid - 1;
+  }
+  text.style.fontSize = `${lo}px`;
+}

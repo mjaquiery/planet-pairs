@@ -592,7 +592,7 @@ img.cartoon {
   flex: 1;
   min-height: 0;
   display: flex;
-  gap: 2vmin;
+  gap: var(--play-gap, 12px);
 }
 
 .game.portrait .play-area {
@@ -610,10 +610,33 @@ img.cartoon {
   align-content: center;
 }
 
-.tray {
-  flex: 0 0 22%;
+/* Beside the board (below it in portrait): home button, then the stage. */
+.panel {
+  flex: 0 0 var(--panel, 27%);
   min-width: 0;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.game.portrait .panel {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tray {
+  position: absolute;
+  inset: 0;
   border-radius: 28px;
   background: #ffffff12;
   border: 3px dashed #ffffff30;
@@ -626,8 +649,111 @@ img.cartoon {
   transition: opacity 0.6s var(--ease);
 }
 
-.game.portrait .tray {
-  flex-basis: 18%;
+.tray.dimmed {
+  opacity: 0.3;
+}
+
+/* The turned cards, large, over the tray: first on top, second below. */
+.viewer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  grid-template: 'first' minmax(0, 1fr) 'second' minmax(0, 1fr) / minmax(0, 1fr);
+  gap: var(--play-gap, 12px);
+  pointer-events: none;
+}
+
+.game.portrait .viewer {
+  grid-template: 'first second' minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.view {
+  container-type: size;
+  transition: opacity 0.3s var(--ease);
+  animation: view-in 0.4s var(--ease) backwards 0.2s;
+}
+
+.view.first {
+  grid-area: first;
+}
+
+.view.second {
+  grid-area: second;
+}
+
+.view.leaving {
+  opacity: 0;
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.view-face {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: var(--radius);
+  color: #3a2c6b;
+}
+
+.view-face.photo {
+  background: #0b0d2a;
+  color: #fff;
+}
+
+.view-face > .cartoon,
+.view-face > img {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+/* A fixed share of the view, so a long name can't squash the picture. */
+.view-label {
+  flex: 0 0 24%;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+/* Sized by fitText() to fill the label without breaking a word. */
+.view-text {
+  max-width: 100%;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Short, wide views (phones on their side): name beside the picture. */
+@container (min-aspect-ratio: 8 / 5) {
+  .view-face {
+    flex-direction: row;
+  }
+
+  .view-face > .cartoon,
+  .view-face > img {
+    height: 100%;
+  }
+
+  .view-label {
+    flex-basis: 45%;
+    height: 100%;
+  }
 }
 
 .tray.emptied {
@@ -643,10 +769,8 @@ img.cartoon {
 }
 
 .hold-home {
-  position: absolute;
-  z-index: 5;
-  top: max(10px, env(safe-area-inset-top));
-  left: max(10px, env(safe-area-inset-left));
+  position: relative;
+  flex: none;
   width: 56px;
   height: 56px;
   border-radius: 50%;
@@ -686,14 +810,6 @@ img.cartoon {
 .hold-home.holding .ring circle {
   transition: stroke-dashoffset 1s linear;
   stroke-dashoffset: 0;
-}
-
-.game.landscape .board {
-  padding-left: 64px;
-}
-
-.game.portrait .board {
-  padding-top: 64px;
 }
 
 /* ---------- cards ---------- */
@@ -773,12 +889,13 @@ img.cartoon {
 .face {
   position: absolute;
   inset: 0;
-  border-radius: var(--radius);
+  border-radius: min(var(--radius), calc(var(--card-w, 100px) * 0.13));
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   overflow: hidden;
-  border: 5px solid #fff;
-  box-shadow: 0 8px 0 #0004;
+  /* Thinner on small cards, to leave more room for the picture. */
+  border: clamp(2px, calc(var(--card-w, 100px) * 0.035), 5px) solid #fff;
+  box-shadow: 0 min(8px, calc(var(--card-w, 100px) * 0.05)) 0 #0004;
 }
 
 .face.back {
@@ -804,7 +921,7 @@ img.cartoon {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 6% 6% 0;
+  padding: 4%;
 }
 
 .face.front .cartoon {
@@ -813,16 +930,6 @@ img.cartoon {
   min-height: 0;
   object-fit: contain;
   pointer-events: none;
-}
-
-.face.front.sums {
-  padding: 4%;
-}
-
-.face.front.sums .label {
-  position: absolute;
-  bottom: 0;
-  padding: 0 0 4%;
 }
 
 .face.front.photo {
@@ -840,25 +947,6 @@ img.cartoon {
 
 .face.front.photo.fill img {
   object-fit: cover;
-}
-
-.label {
-  font-weight: 800;
-  font-size: max(11px, calc(var(--card-w, 100px) * 0.11));
-  color: #3a2c6b;
-  padding: 2% 0 6%;
-  white-space: nowrap;
-}
-
-.face.photo .label {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: #fff;
-  background: linear-gradient(transparent, #000c);
-  padding-top: 14%;
 }
 
 .flying-card {
@@ -898,15 +986,6 @@ img.cartoon {
   border-width: 3px;
   border-radius: 10px;
   box-shadow: 0 4px 0 #0004;
-}
-
-/* Tray cards keep the same proportions as board cards, however small. */
-.stack-card .label {
-  font-size: calc(var(--card-w) * 0.11);
-}
-
-.stack-card .face.sums .label {
-  font-size: max(9px, calc(var(--card-w) * 0.11));
 }
 
 .stack.arriving {
@@ -1057,6 +1136,14 @@ img.cartoon {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* Phones: a smaller home button leaves more room for the turned cards. */
+@media (max-height: 500px), (max-width: 500px) {
+  .hold-home {
+    width: 40px;
+    height: 40px;
   }
 }
 

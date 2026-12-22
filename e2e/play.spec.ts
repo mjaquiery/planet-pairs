@@ -39,7 +39,7 @@ test('a mismatch turns back over and a full game reaches the win screen', async 
 });
 
 test('a game in progress can be resumed after reload', async ({ page }) => {
-  await chooseGame(page, 8, 'Space cartoons');
+  await chooseGame(page, 6, 'Space cartoons');
   const [a, b] = (await cardPairs(page))[0];
   await page.click(`[data-id="${a}"]`);
   await page.click(`[data-id="${b}"]`);
@@ -47,7 +47,7 @@ test('a game in progress can be resumed after reload', async ({ page }) => {
   await page.reload();
   await page.getByRole('button', { name: 'Carry on playing' }).click();
   await expect(page.locator('.tray .stack')).toHaveCount(1);
-  await expect(page.locator('.board .card.down')).toHaveCount(6);
+  await expect(page.locator('.board .card.down')).toHaveCount(4);
 });
 
 for (const theme of ['Space', 'Sea', 'Fish', 'Birds']) test(`${theme} photo pairs match on the object, not the picture`, async ({ page }) => {
@@ -69,6 +69,8 @@ test('a numbers game matches sums on their value', async ({ page }) => {
   for (const [a, b] of pairs) {
     await page.click(`[data-id="${a}"]`);
     await page.click(`[data-id="${b}"]`);
+    // Whichever card came first, the sum gets its answer.
+    await expect(page.locator('.viewer')).toHaveText(/= \d+$/);
     await expect(page.locator(`[data-id="${a}"]`)).toHaveClass(/matched/, { timeout: 5000 });
     await expect(page.locator('.board.busy')).toHaveCount(0, { timeout: 10_000 });
   }

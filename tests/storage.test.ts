@@ -7,7 +7,7 @@ describe('Store', () => {
 
   it('saves and reloads a game in progress', () => {
     const store = new Store(localStorage);
-    const game = createGame(8, 'space', 'cartoon', {});
+    const game = createGame(6, 'space', 'cartoon', {});
     flipCard(game, game.cards[0].id);
     store.setCurrent(game);
     const reloaded = new Store(localStorage);
