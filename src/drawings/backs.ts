@@ -60,29 +60,45 @@ const scales = () => {
 };
 
 const GREENS = ['#1f9d55', '#5cbf3a', '#12877a'];
-/** One peacock feather: loose wisps either side of a thin quill, and a big eye. */
-const peacockFeather = () => {
-  const wisp = (d: string, i: number) =>
-    `<path d="${d}" stroke="${GREENS[i % GREENS.length]}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-  const sides = Array.from({ length: 13 }, (_, i) => {
-    const y = 226 - i * 9;
-    const reach = 46 + 26 * Math.sin((i / 12) * 2.4);
-    return [-1, 1].map((side) => wisp(`M100 ${y} Q${100 + side * reach * 0.55} ${y - 8} ${100 + side * reach} ${y - 40 - (i % 2) * 7}`, i)).join('');
+/**
+ * A peacock feather with its eye at (x, y), leaning over by `lean` degrees:
+ * a long, slightly bent quill with wisps either side, and more wisps fanning
+ * out round the eye.
+ */
+const peacockFeather = (x: number, y: number, lean: number, length: number) => {
+  const line = (d: string, colour: string, width: number) =>
+    `<path d="${d}" stroke="${colour}" stroke-width="${width}" fill="none" stroke-linecap="round"/>`;
+  const bend = (down: number) => 9 * Math.sin((down / length) * Math.PI);
+  const count = Math.round((length - 50) / 6);
+  const sides = Array.from({ length: count }, (_, i) => {
+    const down = length - 22 - i * 6;
+    const reach = 17 + 13 * (i / count);
+    const from = bend(down);
+    return [-1, 1]
+      .map((side) =>
+        line(
+          `M${from.toFixed(1)} ${down} q${(side * reach * 0.6).toFixed(1)} -3 ${(side * reach).toFixed(1)} ${i % 2 ? -23 : -19}`,
+          GREENS[i % GREENS.length],
+          3,
+        ),
+      )
+      .join('');
   }).join('');
-  // Wisps fanning out all round the top of the eye.
-  const top = Array.from({ length: 19 }, (_, i) => {
-    const a = ((-198 + i * 12) * Math.PI) / 180;
-    const out = i % 2 ? 1 : 0.92;
-    const p = (rx: number, ry: number) => `${(100 + rx * Math.cos(a)).toFixed(1)} ${(82 + ry * Math.sin(a)).toFixed(1)}`;
-    return wisp(`M${p(36, 42)} L${p(70 * out, 72 * out)}`, i);
+  const fringe = Array.from({ length: 21 }, (_, i) => {
+    const a = ((-205 + i * 11.5) * Math.PI) / 180;
+    const p = (r: number) => `${(r * Math.cos(a)).toFixed(1)} ${(r * 1.1 * Math.sin(a)).toFixed(1)}`;
+    return line(`M${p(26)} L${p(i % 2 ? 43 : 38)}`, GREENS[i % GREENS.length], 3);
   }).join('');
-  return `<g transform="rotate(8 100 125)">
-    ${sides}${top}
-    <path d="M100 120 Q102 190 94 262" stroke="#fff3cf" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <ellipse cx="100" cy="82" rx="46" ry="52" fill="#7cc242"/>
-    <ellipse cx="100" cy="84" rx="36" ry="42" fill="#d98a2b"/>
-    <ellipse cx="100" cy="88" rx="26" ry="30" fill="#1fc0d0"/>
-    <path d="M100 104 C94 112 82 104 83 90 C84 76 92 70 100 70 C108 70 116 76 117 90 C118 104 106 112 100 104 Z" fill="#2b2f96"/>
+  const quill = Array.from({ length: 9 }, (_, i) => {
+    const down = 24 + ((length - 24) * i) / 8;
+    return `${bend(down).toFixed(1)} ${down.toFixed(1)}`;
+  });
+  return `<g transform="translate(${x} ${y}) rotate(${lean})">
+    ${sides}${fringe}${line(`M${quill.join(' L')}`, '#a8743a', 4)}
+    <ellipse cx="0" cy="0" rx="28" ry="32" fill="#7cc242"/>
+    <ellipse cx="0" cy="1" rx="22" ry="26" fill="#d98a2b"/>
+    <ellipse cx="0" cy="4" rx="16" ry="18.5" fill="#1fc0d0"/>
+    <path d="M0 13 C-4 18 -11 13 -10 5 C-10 -4 -5 -7 0 -7 C5 -7 10 -4 10 5 C11 13 4 18 0 13 Z" fill="#2b2f96"/>
   </g>`;
 };
 
@@ -105,7 +121,10 @@ export const BACK_DRAWINGS: Record<ThemeId, BackDrawing> = {
   ),
   sea: back('#d9f3fb', cover('#a5e3f3') + ['#6fd0e6', '#46b9dc', '#2b9fd0', '#1f86c0', '#1a6eac', '#16589a'].map(wave).join('')),
   fish: back('#ffe3b8', cover('#ff9f55') + scales()),
-  birds: back('#f3e6ff', cover('#cbb2f2') + peacockFeather()),
+  birds: back(
+    '#fff6d6',
+    cover('#ffe07a') + peacockFeather(50, 54, 9, 222) + peacockFeather(154, 158, 55, 180) + peacockFeather(138, 68, 33, 238),
+  ),
   numbers: back(
     '#fffdf4',
     squares() +
