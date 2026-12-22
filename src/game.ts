@@ -39,6 +39,24 @@ export interface GameState {
   startedAt: number;
   /** Hard mode: after a mismatch two face-down cards swap places. */
   hard?: boolean;
+  /** Missing in games saved before stats were kept. */
+  stats?: GameStats;
+}
+
+/** What happened during a game, kept for the stats screen. */
+export interface GameStats {
+  /** Time spent with the game on screen (ms), up to the last flip or pause. */
+  playMs: number;
+  /** Columns the board was laid out in, to make sense of positions. */
+  cols?: number;
+  /** By board position: which flip of the game (from 1) first turned it over; 0 for never. */
+  firstFlips: number[];
+  /** By board position: how many times it was turned over. */
+  flipsAt: number[];
+  /** By card id: how many times it was turned over. */
+  turned: Record<string, number>;
+  /** Flips of an already seen card in a turn that didn't make a pair. */
+  mistakes: number;
 }
 
 export type Rng = () => number;
@@ -104,6 +122,13 @@ export function createGame(
     matched: [],
     flips: 0,
     startedAt: now,
+    stats: {
+      playMs: 0,
+      firstFlips: Array<number>(size).fill(0),
+      flipsAt: Array<number>(size).fill(0),
+      turned: {},
+      mistakes: 0,
+    },
   };
 }
 
@@ -120,9 +145,18 @@ export function flipCard(game: GameState, cardId: string): FlipResult {
   card.state = 'up';
   game.flipped.push(card.id);
   game.flips++;
+  const { stats } = game;
+  if (stats) {
+    const place = game.cards.indexOf(card);
+    stats.firstFlips[place] ||= game.flips;
+    stats.flipsAt[place]++;
+    stats.turned[card.id] = (stats.turned[card.id] ?? 0) + 1;
+  }
   if (game.flipped.length === 1) return 'first';
   const [a, b] = game.flipped.map((id) => game.cards.find((c) => c.id === id)!);
-  return a.objectId === b.objectId ? 'match' : 'mismatch';
+  if (a.objectId === b.objectId) return 'match';
+  if (stats) stats.mistakes += [a, b].filter((c) => stats.turned[c.id] > 1).length;
+  return 'mismatch';
 }
 
 /** Resolve the two face-up cards: keep a match, turn a mismatch back down. */

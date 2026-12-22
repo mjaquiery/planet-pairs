@@ -10,5 +10,6 @@ export const ICONS = {
   soundOn: svg('<path d="M8 18h7l10-8v28l-10-8H8z"/><path d="M32 17a9 9 0 0 1 0 14"/><path d="M37 11a17 17 0 0 1 0 26"/>'),
   soundOff: svg('<path d="M8 18h7l10-8v28l-10-8H8z"/><path d="m32 19 10 10M42 19 32 29"/>'),
   info: svg('<circle cx="24" cy="24" r="18"/><path d="M24 22v11"/><path d="M24 15h.01"/>'),
+  stats: svg('<path d="M10 40V26M24 40V8M38 40V18"/>'),
   star: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5.9 12.6 13.6 1.7-10 9.4 2.6 13.5L24 34.6 11.9 41.2l2.6-13.5-10-9.4 13.6-1.7z" fill="currentColor"/></svg>',
 };

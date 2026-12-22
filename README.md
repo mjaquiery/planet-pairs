@@ -31,9 +31,14 @@ Grown-up details:
 - The home button in a game needs a one-second press and hold, so stray
   taps don't end the game.
 - A game in progress is saved in the browser and can be carried on after a
-  reload. Finished games are logged (size, deck, flips, time) in local
-  storage, ready for future profiles or progress features; nothing is shown
-  yet.
+  reload.
+- The bar chart button on the home screen shows stats: average time, flips
+  and mistakes for each game size, how many games were played with each deck,
+  which place on the board gets turned first, and a breakdown of any game. A
+  mistake is a flip of an already seen card in a turn that doesn't make a
+  pair. Only time with the game on screen counts. A game left unfinished is
+  added once another is started. Stats stay on the device, in IndexedDB
+  (local storage if that isn't available).
 - Object names are spoken on a match using the device's built-in voice.
   The speaker button mutes all sound.
 - To install on an iPad: open the site in Safari → Share → **Add to Home
