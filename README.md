@@ -22,7 +22,7 @@ screen on an iPad, and it works offline once it has loaded.
   + − × ÷, so `20` goes with `10×2`. The sums are made up fresh for every
   game. Additions, subtractions, multiplications and divisions come up
   roughly 6 : 3 : 1 : 1.
-- Each deck has its own card back (stars, waves, fish scales, sky or feathers,
+- Each deck has its own card back (stars, waves, fish scales or feathers,
   and squared paper for the numbers), which is also its picture in the deck
   menu.
 - When every pair is found they dance, then you can play again or go home.

@@ -59,8 +59,32 @@ const scales = () => {
   return out;
 };
 
-const cloud = (x: number, y: number, scale: number) =>
-  `<path transform="translate(${x} ${y}) scale(${scale})" d="M-44 16 C-62 14 -60 -10 -40 -10 C-38 -32 -10 -36 -2 -20 C10 -34 36 -26 34 -8 C56 -10 58 16 40 16 Z" fill="#ffffff"/>`;
+const GREENS = ['#1f9d55', '#5cbf3a', '#12877a'];
+/** One peacock feather: loose wisps either side of a thin quill, and a big eye. */
+const peacockFeather = () => {
+  const wisp = (d: string, i: number) =>
+    `<path d="${d}" stroke="${GREENS[i % GREENS.length]}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  const sides = Array.from({ length: 13 }, (_, i) => {
+    const y = 226 - i * 9;
+    const reach = 46 + 26 * Math.sin((i / 12) * 2.4);
+    return [-1, 1].map((side) => wisp(`M100 ${y} Q${100 + side * reach * 0.55} ${y - 8} ${100 + side * reach} ${y - 40 - (i % 2) * 7}`, i)).join('');
+  }).join('');
+  // Wisps fanning out all round the top of the eye.
+  const top = Array.from({ length: 19 }, (_, i) => {
+    const a = ((-198 + i * 12) * Math.PI) / 180;
+    const out = i % 2 ? 1 : 0.92;
+    const p = (rx: number, ry: number) => `${(100 + rx * Math.cos(a)).toFixed(1)} ${(82 + ry * Math.sin(a)).toFixed(1)}`;
+    return wisp(`M${p(36, 42)} L${p(70 * out, 72 * out)}`, i);
+  }).join('');
+  return `<g transform="rotate(8 100 125)">
+    ${sides}${top}
+    <path d="M100 120 Q102 190 94 262" stroke="#fff3cf" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="100" cy="82" rx="46" ry="52" fill="#7cc242"/>
+    <ellipse cx="100" cy="84" rx="36" ry="42" fill="#d98a2b"/>
+    <ellipse cx="100" cy="88" rx="26" ry="30" fill="#1fc0d0"/>
+    <path d="M100 104 C94 112 82 104 83 90 C84 76 92 70 100 70 C108 70 116 76 117 90 C118 104 106 112 100 104 Z" fill="#2b2f96"/>
+  </g>`;
+};
 
 const squares = () => {
   const lines = Array.from({ length: 11 }, (_, i) => i * 25);
@@ -81,11 +105,7 @@ export const BACK_DRAWINGS: Record<ThemeId, BackDrawing> = {
   ),
   sea: back('#d9f3fb', cover('#a5e3f3') + ['#6fd0e6', '#46b9dc', '#2b9fd0', '#1f86c0', '#1a6eac', '#16589a'].map(wave).join('')),
   fish: back('#ffe3b8', cover('#ff9f55') + scales()),
-  birds: back(
-    '#d6efff',
-    cover('#6cc0f5') +
-      cloud(58, 52, 1) + cloud(158, 98, 0.78) + cloud(46, 150, 0.7) + cloud(136, 200, 1.1) + cloud(172, 20, 0.45) + cloud(20, 232, 0.5),
-  ),
+  birds: back('#f3e6ff', cover('#cbb2f2') + peacockFeather()),
   numbers: back(
     '#fffdf4',
     squares() +
