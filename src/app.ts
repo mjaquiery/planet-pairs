@@ -16,6 +16,7 @@ import {
   type GameSize,
   type GameState,
 } from './game';
+import { History } from './history';
 import { ICONS } from './icons';
 import { fitGrid, gameLayout } from './layout';
 import { numberSvg } from './numbers';
@@ -23,7 +24,8 @@ import { OBJECTS, THEME_IDS, THEME_OBJECTS, THEMES, type ObjectId, type ThemeId 
 import { framePhoto } from './framing';
 import { PHOTO_LIBRARY, PHOTOS, photoFocus, photoUrl } from './photos';
 import { Sound } from './sound';
-import { Store } from './storage';
+import { gameBody, statsBody } from './stats-view';
+import { Store, type RunRecord } from './storage';
 
 /** Timings (ms). Slow and calm on purpose. */
 const T = {
@@ -41,6 +43,7 @@ const CARD_ASPECT = 1.25;
 
 export class App {
   private readonly store = new Store();
+  private readonly history = new History(this.store);
   private readonly sound = new Sound(this.store.data.settings.muted);
   private screen: HTMLElement | null = null;
   private game: GameView | null = null;
@@ -64,6 +67,8 @@ export class App {
   }
 
   start(): void {
+    this.store.onRecord = () => void this.history.flush();
+    void this.history.flush();
     this.showSplash();
   }
 
@@ -143,6 +148,13 @@ export class App {
     });
     right.append(mute);
     if (!back) {
+      const stats = h('button', { class: 'icon-btn', 'aria-label': 'Game stats' });
+      stats.innerHTML = ICONS.stats;
+      onPress(stats, () => {
+        this.sound.tap();
+        void this.showStats();
+      });
+      right.append(stats);
       const info = h('button', { class: 'icon-btn', 'aria-label': 'Picture credits' });
       info.innerHTML = ICONS.info;
       onPress(info, () => this.showCredits());
@@ -159,13 +171,16 @@ export class App {
     el.append(h('h1', { class: 'title small' }, 'Planet Pairs'));
     const choices = h('div', { class: 'choices sizes' });
 
-    const saved = this.store.data.current;
-    if (saved && !isWon(saved)) {
+    // Restoring finishes a turn that was cut short, which may have won the game.
+    const saved = this.store.data.current && restoreGame(this.store.data.current);
+    if (saved && isWon(saved)) {
+      this.store.recordWin(saved);
+    } else if (saved) {
       const resume = h('button', { class: 'choice resume', 'aria-label': 'Carry on playing' });
       resume.innerHTML = `<span class="choice-icon play">${ICONS.play}</span><span class="choice-label">Carry on</span>`;
       onPress(resume, () => {
         this.sound.tap();
-        this.startGame(restoreGame(saved));
+        this.startGame(saved);
       });
       choices.append(resume);
     }
@@ -267,7 +282,31 @@ export class App {
     this.show(el);
   }
 
+  /** For grown-ups: averages over all games, and a list of them to look into. */
+  private async showStats(limit = 0, scrollTop = 0): Promise<void> {
+    const el = h('div', { class: 'menu stats' }, this.header(() => this.showSizeMenu()));
+    el.append(h('h1', { class: 'title small' }, 'Game stats'));
+    const place = h('div', { class: 'stats-body' });
+    el.append(place);
+    this.show(el);
+    const records = await this.history.all();
+    place.replaceWith(
+      statsBody(records, limit, (r, shown) => {
+        // Come back to the same place in the list.
+        const top = el.scrollTop;
+        this.showGameStats(r, () => void this.showStats(shown, top));
+      }),
+    );
+    el.scrollTop = scrollTop;
+  }
+
+  private showGameStats(record: RunRecord, back: () => void): void {
+    this.show(h('div', { class: 'menu stats' }, this.header(back), gameBody(record)));
+  }
+
   private startGame(game: GameState): void {
+    // Stop the old game's clock before it can be put into the history.
+    this.game?.destroy();
     this.store.setCurrent(game);
     this.wantFullscreen = true;
     const view = new GameView(game, this.store, this.sound, {
@@ -278,7 +317,6 @@ export class App {
         this.startGame(next);
       },
     });
-    this.game?.destroy();
     this.game = view;
     this.show(view.el);
     requestAnimationFrame(() => view.layout());
@@ -299,6 +337,8 @@ class GameView {
   private readonly cardEls = new Map<string, HTMLElement>();
   private _busy = false;
   private alive = true;
+  /** When the play time was last added up; null while the page is hidden. */
+  private clock: number | null = document.hidden ? null : performance.now();
 
   private get busy(): boolean {
     return this._busy;
@@ -340,10 +380,29 @@ class GameView {
     const stage = h('div', { class: 'stage' }, this.tray, this.viewer);
     const panel = h('div', { class: 'panel' }, this.homeButton(), stage);
     this.el.append(h('div', { class: 'play-area' }, this.board, panel));
+    document.addEventListener('visibilitychange', this.onVisibility);
   }
 
   destroy(): void {
+    if (!this.alive) return;
     this.alive = false;
+    document.removeEventListener('visibilitychange', this.onVisibility);
+    this.addPlayTime();
+    this.store.save();
+  }
+
+  /** Time with the page hidden (tablet asleep, another app) isn't playing. */
+  private readonly onVisibility = () => {
+    this.addPlayTime();
+    this.clock = document.hidden ? null : performance.now();
+    this.store.save();
+  };
+
+  private addPlayTime(): void {
+    if (this.clock === null) return;
+    const now = performance.now();
+    if (this.game.stats) this.game.stats.playMs += now - this.clock;
+    this.clock = now;
   }
 
   /** Size cards and tray slots to fill the screen. */
@@ -356,6 +415,7 @@ class GameView {
     this.el.style.setProperty('--panel', `${panel}px`);
     this.el.style.setProperty('--play-gap', `${gap}px`);
     this.board.style.setProperty('--cols', String(fit.cols));
+    if (this.game.stats && !this.game.flips) this.game.stats.cols = fit.cols;
     this.board.style.setProperty('--gap', `${gap}px`);
     this.board.style.setProperty('--card-w', `${fit.width}px`);
 
@@ -513,6 +573,7 @@ class GameView {
     const result = flipCard(this.game, id);
     if (result === 'ignored') return;
     const card = this.game.cards.find((c) => c.id === id)!;
+    this.addPlayTime();
     this.setState(card);
     this.sound.flip();
     this.store.setCurrent(this.game);
@@ -532,14 +593,13 @@ class GameView {
       const objectId = settle(this.game)!;
       pair.forEach((c) => this.setState(c));
       this.sound.say(OBJECTS[objectId].name);
-      this.store.setCurrent(this.game);
+      const won = isWon(this.game);
+      if (won) this.store.recordWin(this.game);
+      else this.store.setCurrent(this.game);
       this.clearViewer();
       await this.flyToTray(pair, objectId);
       if (!this.alive) return;
-      if (isWon(this.game)) {
-        this.store.recordWin(this.game);
-        await this.celebrateWin();
-      }
+      if (won) await this.celebrateWin();
     } else {
       await wait(T.flip + T.lookAtMismatch);
       if (!this.alive) return;
