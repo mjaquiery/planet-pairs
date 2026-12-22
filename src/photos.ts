@@ -1,4 +1,6 @@
 import manifest from './photos.json';
+import focus from './photo-focus.json';
+import type { Focus } from './framing';
 import { OBJECT_IDS, type ObjectId } from './objects';
 import type { PhotoLibrary } from './game';
 
@@ -24,13 +26,24 @@ export function photoUrl(file: string): string {
 
 const SOURCES = new Map(PHOTOS.map((p) => [p.file, p.source]));
 
+/** The Commons file name in a photo's source link, still URL-encoded. */
+const commonsName = (source?: string) => source?.split('/wiki/')[1]?.replace(/^File:/, '');
+
+/** Where the subject is in a photo, if it has been marked in photo-focus.json. */
+export function photoFocus(file: string): Focus | null {
+  const name = commonsName(SOURCES.get(file));
+  const entry = name && (focus as Record<string, number[]>)[decodeURIComponent(name)];
+  if (!entry) return null;
+  const [x0, y0, x1, y1, aspect] = entry as [number, number, number, number, number];
+  return { box: [x0, y0, x1, y1], aspect };
+}
+
 /**
  * The same photo hosted on Wikimedia Commons (a 640px copy, like the bundled
  * one), or null if the file isn't one of ours.
  */
 export function remotePhotoUrl(file: string): string | null {
-  const source = SOURCES.get(file);
-  const name = source?.split('/wiki/')[1]?.replace(/^File:/, '');
+  const name = commonsName(SOURCES.get(file));
   return name ? `https://commons.wikimedia.org/wiki/Special:FilePath/${name}?width=640` : null;
 }
 

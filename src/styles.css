@@ -949,6 +949,21 @@ img.cartoon {
   object-fit: cover;
 }
 
+/* Placed around its subject by framePhoto(). */
+.face.front.photo img.framed {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* Fills the bars beside a photo too long or tall for the card. */
+.photo-blur {
+  position: absolute;
+  inset: -10%;
+  background: center / cover;
+  filter: blur(calc(var(--card-w, 100px) * 0.06)) brightness(0.8);
+}
+
 .flying-card {
   position: fixed;
   z-index: 20;

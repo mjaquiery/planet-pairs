@@ -20,7 +20,8 @@ import { ICONS } from './icons';
 import { fitGrid, gameLayout } from './layout';
 import { numberSvg } from './numbers';
 import { OBJECTS, THEME_IDS, THEME_OBJECTS, THEMES, type ObjectId, type ThemeId } from './objects';
-import { PHOTO_LIBRARY, PHOTOS, photoUrl } from './photos';
+import { framePhoto } from './framing';
+import { PHOTO_LIBRARY, PHOTOS, photoFocus, photoUrl } from './photos';
 import { Sound } from './sound';
 import { Store } from './storage';
 
@@ -411,7 +412,20 @@ class GameView {
       face.classList.add('photo');
       // Planets sit on black space; animal photos look better filling the card.
       if (this.game.theme !== 'space') face.classList.add('fill');
-      face.append(h('img', { src: photoUrl(card.image), alt: obj.name, draggable: 'false' }));
+      const img = h('img', { src: photoUrl(card.image), alt: obj.name, draggable: 'false' });
+      const focus = photoFocus(card.image);
+      if (focus) {
+        // Show the whole subject, not just whatever is in the middle.
+        const frame = framePhoto(focus, CARD_ASPECT);
+        img.classList.add('framed');
+        for (const side of ['left', 'top', 'width', 'height'] as const) img.style[side] = `${frame[side]}%`;
+        if (!frame.covers && this.game.theme !== 'space') {
+          const blur = h('div', { class: 'photo-blur' });
+          blur.style.backgroundImage = `url("${photoUrl(card.image)}")`;
+          face.append(blur);
+        }
+      }
+      face.append(img);
     } else {
       face.style.background = obj.colour;
       face.innerHTML = crayonImg(card.objectId);
