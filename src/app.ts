@@ -476,10 +476,10 @@ class GameView {
     }
   }
 
-  /** Make each name in the viewer as large as fits. */
+  /** Names are small, so the picture gets the room; smaller still if they don't fit. */
   private fitLabels(): void {
     for (const text of this.viewer.querySelectorAll<HTMLElement>('.view-text')) {
-      fitText(text, text.parentElement!, 60);
+      fitText(text, text.parentElement!, 24);
     }
   }
 

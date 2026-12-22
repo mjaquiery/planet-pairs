@@ -48,7 +48,7 @@ for (const { name, width, height } of SCREENS) {
             const view = t.closest('.view')!;
             // The name keeps to its share, leaving the rest for the picture.
             const share = (box.clientWidth * box.clientHeight) / (view.clientWidth * view.clientHeight);
-            if (share > 0.45) problems.push(`${n} squashes the picture`);
+            if (share > 0.36) problems.push(`${n} squashes the picture`);
             const font = parseFloat(t.style.fontSize);
             if (t.scrollWidth > box.clientWidth || t.offsetHeight > box.clientHeight) problems.push(`${n} overflows`);
             if (font < 14) problems.push(`${n} is only ${font}px`);
