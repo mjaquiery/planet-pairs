@@ -1,3 +1,4 @@
+import { backImg, backUrl, PHOTO_BACKS } from './backs';
 import { crayonImg } from './crayons';
 import { fitText, h, html, onPress, onTap, reducedMotion, wait } from './dom';
 import {
@@ -20,7 +21,7 @@ import { History } from './history';
 import { ICONS } from './icons';
 import { fitGrid, gameLayout } from './layout';
 import { numberSvg } from './numbers';
-import { OBJECTS, THEME_IDS, THEME_OBJECTS, THEMES, type ObjectId, type ThemeId } from './objects';
+import { OBJECTS, THEME_IDS, THEMES, type ObjectId, type ThemeId } from './objects';
 import { framePhoto } from './framing';
 import { PHOTO_LIBRARY, PHOTOS, photoFocus, photoUrl } from './photos';
 import { Sound } from './sound';
@@ -230,7 +231,7 @@ export class App {
   }
 
   private deckButton(size: GameSize, theme: ThemeId, mode: DeckMode): HTMLElement {
-    const { name, sample } = THEMES[theme];
+    const { name } = THEMES[theme];
     const ok = canPlay(theme, mode, size, PHOTO_LIBRARY);
     const kind = { cartoon: ' cartoons', photo: ' photos', sums: '' }[mode];
     const btn = h('button', {
@@ -238,18 +239,7 @@ export class App {
       'aria-label': `${name}${kind}`,
       'aria-disabled': !ok,
     });
-    let pic: string;
-    if (mode === 'sums') {
-      pic = `<span class="mode-pic" style="background:${OBJECTS[sample].colour}">${numberSvg('3+4')}</span>`;
-    } else if (mode === 'cartoon') {
-      pic = `<span class="mode-pic" style="background:${OBJECTS[sample].colour}">${crayonImg(sample)}</span>`;
-    } else {
-      const file =
-        PHOTO_LIBRARY[sample]?.[0] ??
-        THEME_OBJECTS[theme].map((id) => PHOTO_LIBRARY[id]?.[0]).find(Boolean);
-      pic = `<span class="mode-pic photo">${file ? `<img src="${photoUrl(file)}" alt="">` : ''}</span>`;
-    }
-    btn.innerHTML = `${pic}<span class="choice-label">${name}</span>`;
+    btn.innerHTML = `<span class="mode-pic">${backImg(theme, mode)}</span><span class="choice-label">${name}</span>`;
     onPress(btn, () => {
       if (!ok) return;
       this.sound.tap();
@@ -269,6 +259,13 @@ export class App {
     );
     if (PHOTOS.length) {
       const list = h('ul');
+      for (const b of PHOTO_BACKS) {
+        const li = h('li');
+        li.innerHTML = `<img src="${backUrl(b.theme, 'photo')}" alt=""><span><strong>${escapeHtml(
+          THEMES[b.theme].name,
+        )} card back</strong>: ${escapeHtml(b.title)} (cropped)<br>${escapeHtml(b.artist)} · ${escapeHtml(b.license)}<br><small>${escapeHtml(b.source)}</small></span>`;
+        list.append(li);
+      }
       for (const p of PHOTOS) {
         const li = h('li');
         li.innerHTML = `<img src="${photoUrl(p.file)}" alt=""><span><strong>${escapeHtml(
@@ -504,7 +501,7 @@ class GameView {
       'aria-label': 'Card',
     });
     const back = h('div', { class: 'face back' });
-    back.innerHTML = `<span class="back-star">${ICONS.star}</span>`;
+    back.innerHTML = backImg(this.game.theme, this.game.mode);
     el.append(h('div', { class: 'card-inner' }, back, this.faceEl(card)));
     onTap(el, () => void this.tapCard(card.id));
     return el;
@@ -804,12 +801,13 @@ function restingPose(transform: string, box: DOMRect): Pose {
 }
 
 function preloadPhotos(): Promise<unknown> {
-  const loads = PHOTOS.map(
-    (p) =>
+  const backs = THEME_IDS.flatMap((theme) => themeModes(theme).map((mode) => backUrl(theme, mode)));
+  const loads = [...backs, ...PHOTOS.map((p) => photoUrl(p.file))].map(
+    (src) =>
       new Promise<void>((resolve) => {
         const img = new Image();
         img.onload = img.onerror = () => resolve();
-        img.src = photoUrl(p.file);
+        img.src = src;
       }),
   );
   // Don't hold the splash forever on a slow first load.

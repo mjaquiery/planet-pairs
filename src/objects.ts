@@ -58,12 +58,12 @@ export const THEME_IDS = Object.keys(THEME_OBJECTS) as ThemeId[];
 /** Every object once (the fish theme reuses sea objects). */
 export const OBJECT_IDS = [...new Set(Object.values(THEME_OBJECTS).flat())] as ObjectId[];
 
-export const THEMES: Record<ThemeId, { name: string; sample: ObjectId }> = {
-  space: { name: 'Space', sample: 'saturn' },
-  sea: { name: 'Sea', sample: 'turtle' },
-  fish: { name: 'Fish', sample: 'clownfish' },
-  birds: { name: 'Birds', sample: 'owl' },
-  numbers: { name: 'Numbers', sample: '7' },
+export const THEMES: Record<ThemeId, { name: string }> = {
+  space: { name: 'Space' },
+  sea: { name: 'Sea' },
+  fish: { name: 'Fish' },
+  birds: { name: 'Birds' },
+  numbers: { name: 'Numbers' },
 };
 
 export interface SpaceObject {

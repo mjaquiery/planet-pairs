@@ -57,8 +57,8 @@ for (const theme of ['Space', 'Sea', 'Fish', 'Birds']) test(`${theme} photo pair
   test.skip((await photos.getAttribute('aria-disabled')) !== null, 'photo deck not bundled');
   await photos.click();
   for (const [a, b] of await cardPairs(page)) {
-    const srcA = await page.locator(`[data-id="${a}"] img`).getAttribute('src');
-    const srcB = await page.locator(`[data-id="${b}"] img`).getAttribute('src');
+    const srcA = await page.locator(`[data-id="${a}"] .front img`).getAttribute('src');
+    const srcB = await page.locator(`[data-id="${b}"] .front img`).getAttribute('src');
     expect(srcA).not.toBe(srcB);
   }
 });
