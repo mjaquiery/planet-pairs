@@ -77,7 +77,8 @@ for (const { name, width, height } of SCREENS) {
   }
 }
 
-test('every number and sum fits its card', async ({ page }) => {
+// The game's own font, and a wide one that some devices fall back to.
+for (const font of ['', 'DejaVu Sans, sans-serif']) test(`every number and sum fits its card (${font || 'default font'})`, async ({ page }) => {
   const exprs = new Set<string>();
   for (let n = MIN; n <= MAX; n++) {
     exprs.add(String(n));
@@ -85,11 +86,12 @@ test('every number and sum fits its card', async ({ page }) => {
   }
   await page.goto('./');
   const bad = await page.evaluate(
-    (cards) =>
+    ([cards, font]) =>
       cards
         .filter(([, svg]) => {
           const div = document.createElement('div');
           div.style.width = '200px';
+          div.style.fontFamily = font;
           div.innerHTML = svg;
           document.body.append(div);
           const box = div.querySelector('text')!.getBBox();
@@ -97,7 +99,7 @@ test('every number and sum fits its card', async ({ page }) => {
           return box.x < 0 || box.x + box.width > 200;
         })
         .map(([expr]) => expr),
-    [...exprs].map((e) => [e, numberSvg(e)] as const),
+    [[...exprs].map((e) => [e, numberSvg(e)] as const), font] as const,
   );
   expect(bad).toEqual([]);
 });
