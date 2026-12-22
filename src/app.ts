@@ -1,4 +1,4 @@
-import { cartoonSvg } from './cartoons';
+import { crayonImg } from './crayons';
 import { h, html, onPress, onTap, reducedMotion, wait } from './dom';
 import {
   canPlay,
@@ -100,7 +100,7 @@ export class App {
   private showSplash(): void {
     const orbit = (id: ObjectId, r: number, dur: number, size: number) => `
       <div class="orbit" style="--r:${r}vmin;--dur:${dur}s;--size:${size}vmin">
-        <div class="orbiter">${cartoonSvg(id)}</div>
+        <div class="orbiter">${crayonImg(id)}</div>
       </div>`;
     const el = html(`
       <div class="splash">
@@ -108,7 +108,7 @@ export class App {
           ${orbit('earth', 22, 7, 9)}
           ${orbit('saturn', 34, 11, 12)}
           ${orbit('moon', 13, 5, 6)}
-          <div class="splash-sun">${cartoonSvg('sun')}</div>
+          <div class="splash-sun">${crayonImg('sun')}</div>
         </div>
         <h1 class="title">Planet Pairs</h1>
       </div>`);
@@ -226,7 +226,7 @@ export class App {
     if (mode === 'sums') {
       pic = `<span class="mode-pic" style="background:${OBJECTS[sample].colour}">${numberSvg('3+4')}</span>`;
     } else if (mode === 'cartoon') {
-      pic = `<span class="mode-pic" style="background:${OBJECTS[sample].colour}">${cartoonSvg(sample)}</span>`;
+      pic = `<span class="mode-pic" style="background:${OBJECTS[sample].colour}">${crayonImg(sample)}</span>`;
     } else {
       const file =
         PHOTO_LIBRARY[sample]?.[0] ??
@@ -249,7 +249,7 @@ export class App {
     const body = h('div', { class: 'credits-body' });
     body.append(
       h('h2', {}, 'Pictures'),
-      h('p', {}, 'The cartoon pictures were drawn for Planet Pairs.'),
+      h('p', {}, 'The crayon pictures were drawn for Planet Pairs.'),
     );
     if (PHOTOS.length) {
       const list = h('ul');
@@ -408,7 +408,7 @@ class GameView {
       face.append(h('img', { src: photoUrl(card.image), alt: obj.name, draggable: 'false' }));
     } else {
       face.style.background = obj.colour;
-      face.innerHTML = cartoonSvg(card.objectId);
+      face.innerHTML = crayonImg(card.objectId);
     }
     face.append(h('span', { class: 'label' }, obj.name));
     return face;
