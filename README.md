@@ -9,10 +9,12 @@ likely to know. A fish theme deals only the fish-shaped sea creatures
 (fish, sharks, rays, whales and dolphins). Every game deals a random handful of them. Built to be played full
 screen on an iPad, and it works offline once it has loaded.
 
-- Pick **4, 8, 12, 24 or 32** cards, then a deck: space, sea, fish or birds, as
+- Pick **4, 6, 12, 20 or 30** cards, then a deck: space, sea, fish or birds, as
   **cartoons** (top row) or **photos** (bottom row), or **numbers**.
-- Tap a card to turn it over, then tap another. A matching pair flies to
-  the tray at the side; a mismatch turns back over.
+- Tap a card to turn it over, then tap another. Each turned card is also
+  shown large with its name in the side panel, the first at the top and the
+  second below (left and right, under the board, in portrait). A matching
+  pair flies to the tray in the same panel; a mismatch turns back over.
 - In the photo deck the two cards of a pair are *different* photos of the
   same object, so the match is on the object, not the picture.
 - In the numbers deck each pair is a number from 1 to 20 written plainly

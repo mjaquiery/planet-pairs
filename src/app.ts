@@ -1,5 +1,5 @@
 import { crayonImg } from './crayons';
-import { h, html, onPress, onTap, reducedMotion, wait } from './dom';
+import { fitText, h, html, onPress, onTap, reducedMotion, wait } from './dom';
 import {
   canPlay,
   cardsForObject,
@@ -17,7 +17,7 @@ import {
   type GameState,
 } from './game';
 import { ICONS } from './icons';
-import { fitGrid } from './layout';
+import { fitGrid, gameLayout } from './layout';
 import { numberSvg } from './numbers';
 import { OBJECTS, THEME_IDS, THEME_OBJECTS, THEMES, type ObjectId, type ThemeId } from './objects';
 import { PHOTO_LIBRARY, PHOTOS, photoUrl } from './photos';
@@ -293,6 +293,7 @@ class GameView {
   readonly el: HTMLElement;
   private readonly board: HTMLElement;
   private readonly tray: HTMLElement;
+  private readonly viewer: HTMLElement;
   private readonly slots: HTMLElement[] = [];
   private readonly cardEls = new Map<string, HTMLElement>();
   private _busy = false;
@@ -316,6 +317,8 @@ class GameView {
     this.el = h('div', { class: `game mode-${game.mode}${game.hard ? ' hard' : ''}` });
     this.board = h('div', { class: 'board' });
     this.tray = h('div', { class: 'tray' });
+    // The cards themselves already carry the names for screen readers.
+    this.viewer = h('div', { class: 'viewer', 'aria-hidden': 'true' });
     for (let i = 0; i < game.size / 2; i++) {
       const slot = h('div', { class: 'slot' });
       this.slots.push(slot);
@@ -332,7 +335,10 @@ class GameView {
       this.board.append(el);
     });
     game.matched.forEach((id, i) => this.slots[i].append(this.stackEl(id)));
-    this.el.append(this.homeButton(), h('div', { class: 'play-area' }, this.board, this.tray));
+    // The panel shows the tray, covered by the turned cards while they're up.
+    const stage = h('div', { class: 'stage' }, this.tray, this.viewer);
+    const panel = h('div', { class: 'panel' }, this.homeButton(), stage);
+    this.el.append(h('div', { class: 'play-area' }, this.board, panel));
   }
 
   destroy(): void {
@@ -342,12 +348,12 @@ class GameView {
   /** Size cards and tray slots to fill the screen. */
   layout(): void {
     if (!this.alive) return;
-    const landscape = innerWidth >= innerHeight;
+    const { width, height } = contentSize(this.el);
+    const { landscape, gap, panel, fit } = gameLayout(this.game.size, width, height, CARD_ASPECT);
     this.el.classList.toggle('landscape', landscape);
     this.el.classList.toggle('portrait', !landscape);
-    const b = contentSize(this.board);
-    const gap = Math.max(10, Math.min(b.width, b.height) * 0.03);
-    const fit = fitGrid(this.game.size, b.width, b.height, gap, CARD_ASPECT);
+    this.el.style.setProperty('--panel', `${panel}px`);
+    this.el.style.setProperty('--play-gap', `${gap}px`);
     this.board.style.setProperty('--cols', String(fit.cols));
     this.board.style.setProperty('--gap', `${gap}px`);
     this.board.style.setProperty('--card-w', `${fit.width}px`);
@@ -360,6 +366,7 @@ class GameView {
     this.tray.style.setProperty('--cols', String(tFit.cols));
     this.tray.style.setProperty('--gap', `${tGap}px`);
     this.tray.style.setProperty('--slot-w', `${slotW}px`);
+    this.fitLabels();
   }
 
   private homeButton(): HTMLElement {
@@ -390,15 +397,14 @@ class GameView {
     return btn;
   }
 
-  /** A card's face; `inTray` adds the answer under a sum once it's matched. */
-  private faceEl(card: Pick<Card, 'objectId' | 'image'>, inTray = false): HTMLElement {
+  /** A card's face: just the picture. The viewer shows its name. */
+  private faceEl(card: Pick<Card, 'objectId' | 'image'>): HTMLElement {
     const obj = OBJECTS[card.objectId];
     const face = h('div', { class: 'face front' });
     if (this.game.mode === 'sums') {
       face.classList.add('sums');
       face.style.background = obj.colour;
       face.innerHTML = numberSvg(card.image);
-      if (inTray && card.image !== card.objectId) face.append(h('span', { class: 'label' }, `= ${obj.name}`));
       return face;
     }
     if (this.game.mode === 'photo') {
@@ -410,7 +416,6 @@ class GameView {
       face.style.background = obj.colour;
       face.innerHTML = crayonImg(card.objectId);
     }
-    face.append(h('span', { class: 'label' }, obj.name));
     return face;
   }
 
@@ -431,9 +436,51 @@ class GameView {
   private stackEl(objectId: ObjectId): HTMLElement {
     const stack = h('div', { class: 'stack', 'data-object': objectId });
     for (const card of cardsForObject(this.game, objectId)) {
-      stack.append(h('div', { class: 'stack-card', 'data-card': card.id }, this.faceEl(card, true)));
+      stack.append(h('div', { class: 'stack-card', 'data-card': card.id }, this.faceEl(card)));
     }
     return stack;
+  }
+
+  /**
+   * Show a turned card large in the panel: the first of a turn at the top
+   * (left in portrait), the second below it (right in portrait).
+   */
+  private showInViewer(card: Card, place: 'first' | 'second'): void {
+    const obj = OBJECTS[card.objectId];
+    // A number card's picture is its text; showAnswer adds to a matched sum.
+    const text = this.game.mode === 'sums' ? '' : obj.name;
+    const face = this.faceEl(card);
+    face.classList.remove('face', 'front');
+    face.classList.add('view-face');
+    face.append(h('div', { class: 'view-label' }, h('span', { class: 'view-text' }, text)));
+    this.viewer.append(h('div', { class: `view ${place}`, 'data-card': card.id }, face));
+    this.tray.classList.add('dimmed');
+    this.fitLabels();
+  }
+
+  /** Write the answer under the sum of a matched number pair. */
+  private showAnswer(pair: Card[]): void {
+    for (const card of pair) {
+      if (card.image === card.objectId) continue;
+      const text = this.viewer.querySelector(`[data-card="${card.id}"]:not(.leaving) .view-text`);
+      if (text) text.textContent = `= ${OBJECTS[card.objectId].name}`;
+    }
+    this.fitLabels();
+  }
+
+  private clearViewer(): void {
+    this.tray.classList.remove('dimmed');
+    for (const view of this.viewer.children) {
+      view.classList.add('leaving');
+      setTimeout(() => view.remove(), 300);
+    }
+  }
+
+  /** Names are small, so the picture gets the room; smaller still if they don't fit. */
+  private fitLabels(): void {
+    for (const text of this.viewer.querySelectorAll<HTMLElement>('.view-text')) {
+      fitText(text, text.parentElement!, 24);
+    }
   }
 
   private setState(card: Card): void {
@@ -452,11 +499,13 @@ class GameView {
     this.setState(card);
     this.sound.flip();
     this.store.setCurrent(this.game);
+    this.showInViewer(card, result === 'first' ? 'first' : 'second');
     if (result === 'first') return;
 
     this.busy = true;
     const pair = this.game.flipped.map((fid) => this.game.cards.find((c) => c.id === fid)!);
     if (result === 'match') {
+      if (this.game.mode === 'sums') this.showAnswer(pair);
       await wait(T.flip + T.lookAtMatch);
       if (!this.alive) return;
       this.sound.match();
@@ -467,6 +516,7 @@ class GameView {
       pair.forEach((c) => this.setState(c));
       this.sound.say(OBJECTS[objectId].name);
       this.store.setCurrent(this.game);
+      this.clearViewer();
       await this.flyToTray(pair, objectId);
       if (!this.alive) return;
       if (isWon(this.game)) {
@@ -486,6 +536,7 @@ class GameView {
         }
       }
       settle(this.game);
+      this.clearViewer();
       pair.forEach((c) => this.setState(c));
       this.store.setCurrent(this.game);
       await wait(T.flip);

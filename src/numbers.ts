@@ -92,7 +92,7 @@ const OP_COLOURS: Record<Operator, string> = {
 
 /** A card face for a number or sum, drawn as text in a 200×200 viewBox. */
 export function numberSvg(expr: string): string {
-  const size = [0, 130, 120, 84, 60, 54][expr.length] ?? 48;
+  const size = [0, 130, 120, 84, 60, 50][expr.length] ?? 48;
   const parts = expr
     .split(/([+−×÷])/)
     .map((p, i) => {
