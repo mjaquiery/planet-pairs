@@ -19,12 +19,15 @@ import { BIRDS_D } from './drawings/birds-d';
  * (MIT licensed with the rest of the code). Each drawing uses a 200×200
  * viewBox; `u` makes gradient/clip ids unique per copy on the page.
  * The newer sea and bird drawings live in `drawings/`.
+ *
+ * The game shows crayon versions of these: run `npm run make-crayons` after
+ * changing one.
  */
 
 const BASE: Partial<Record<PictureId, Drawing>> = {
   sun: (u) => `
     <defs>${ball(u, '#fff59a', '#ffb300')}</defs>
-    <g class="spin" style="transform-origin:100px 100px">
+    <g>
       ${Array.from({ length: 12 }, (_, i) => {
         const fill = i % 2 ? '#ff9800' : '#ffc107';
         return `<path d="M100 8 L114 40 L86 40 Z" fill="${fill}" stroke="${fill}" stroke-width="6" stroke-linejoin="round" transform="rotate(${i * 30} 100 100)"/>`;

@@ -48,10 +48,10 @@ const SCOPE = new URL(self.registration.scope);
 const CACHE = 'planet-pairs:' + SCOPE.pathname + ':' + VERSION;
 const STAGE = SCOPE.pathname + 'stage/';
 
-// The app itself must be cached for an update to install; photos are cached
+// The app itself must be cached for an update to install; pictures are cached
 // one by one, best effort, so one failed download (out of hundreds) can't
 // stop a new version installing and leave the old one in place for good.
-const isPhoto = (f) => f.startsWith('photos/');
+const isPicture = (f) => f.startsWith('photos/') || f.startsWith('crayons/');
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE).then(async (cache) => {
@@ -59,8 +59,8 @@ self.addEventListener('install', (event) => {
       // minutes, and caching a stale index.html here would pin the old
       // version until the next deploy.
       const req = (f) => new Request(new URL(f, SCOPE).href, { cache: 'reload' });
-      await cache.addAll(FILES.filter((f) => !isPhoto(f)).map(req));
-      await Promise.allSettled(FILES.filter(isPhoto).map((f) => cache.add(req(f))));
+      await cache.addAll(FILES.filter((f) => !isPicture(f)).map(req));
+      await Promise.allSettled(FILES.filter(isPicture).map((f) => cache.add(req(f))));
     }),
   );
   self.skipWaiting();

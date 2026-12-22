@@ -78,6 +78,11 @@ source list changes on a branch and commits the result back.
 The cartoon artwork (`src/cartoons.ts` and `src/drawings/`) is original SVG drawn for this
 project and is covered by the MIT licence with the rest of the code.
 
+The game shows them as crayon drawings, wobbly lines and all.
+`npm run make-crayons` colours in every drawing and saves it to
+`public/crayons/`; run it after changing a drawing (or
+`npm run make-crayons -- robin` for just one) and commit the result.
+
 ## Deployment
 
 `.github/workflows/deploy.yml` publishes to GitHub Pages via the

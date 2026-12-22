@@ -61,6 +61,12 @@ svg {
   display: block;
 }
 
+img.cartoon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 #app {
   position: fixed;
   inset: 0;
@@ -162,7 +168,7 @@ svg {
   animation: rise 1.2s var(--ease) both 0.3s;
 }
 
-.cartoon .spin {
+.splash-sun .cartoon {
   animation: spin 24s linear infinite;
 }
 
@@ -805,6 +811,8 @@ svg {
   width: 100%;
   flex: 1;
   min-height: 0;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .face.front.sums {

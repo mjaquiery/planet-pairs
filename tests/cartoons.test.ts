@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DRAWINGS } from '../src/cartoons';
 import { THEME_OBJECTS } from '../src/objects';
@@ -6,6 +7,11 @@ describe('cartoons', () => {
   it.each(['space', 'sea', 'fish', 'birds'] as const)('draws every %s object', (theme) => {
     const missing = THEME_OBJECTS[theme].filter((id) => !DRAWINGS[id]);
     expect(missing).toEqual([]);
+  });
+
+  it('has a crayon picture for every drawing (npm run make-crayons)', () => {
+    const files = readdirSync('public/crayons').sort();
+    expect(files).toEqual(Object.keys(DRAWINGS).map((id) => `${id}.webp`).sort());
   });
 
   it('has at least 100 sea creatures, 100 birds and enough space objects for the biggest game', () => {
