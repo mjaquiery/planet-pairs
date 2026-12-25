@@ -87,6 +87,19 @@ describe('createGame', () => {
     }
   });
 
+  it('deals letter pairs as the capital and the small letter', () => {
+    expect(canPlay('letters', 'letters', 30, {})).toBe(true);
+    expect(canPlay('letters', 'cartoon', 4, photos)).toBe(false);
+    expect(canPlay('space', 'letters', 4, photos)).toBe(false);
+    for (let seed = 1; seed < 50; seed++) {
+      const game = createGame(30, 'letters', 'letters', {}, seeded(seed));
+      for (const card of game.cards) {
+        const images = [card.image, pairOf(game, card.id).image].sort();
+        expect(images).toEqual([card.objectId.toUpperCase(), card.objectId]);
+      }
+    }
+  });
+
   it('shuffles differently with different seeds', () => {
     const a = createGame(12, 'space', 'cartoon', {}, seeded(1)).cards.map((c) => c.id);
     const b = createGame(12, 'space', 'cartoon', {}, seeded(99)).cards.map((c) => c.id);

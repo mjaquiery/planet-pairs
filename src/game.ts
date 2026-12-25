@@ -1,12 +1,15 @@
+import { letterPair } from './letters';
 import { expressionPair } from './numbers';
 import { THEME_OBJECTS, type ObjectId, type ThemeId } from './objects';
 
-/** Pictures as cartoons or photos; numbers as numerals and sums. */
-export type DeckMode = 'cartoon' | 'photo' | 'sums';
+/** Pictures as cartoons or photos; numbers as numerals and sums; letters as capital and small. */
+export type DeckMode = 'cartoon' | 'photo' | 'sums' | 'letters';
 
 /** The decks each theme offers. */
 export function themeModes(theme: ThemeId): DeckMode[] {
-  return theme === 'numbers' ? ['sums'] : ['cartoon', 'photo'];
+  if (theme === 'numbers') return ['sums'];
+  if (theme === 'letters') return ['letters'];
+  return ['cartoon', 'photo'];
 }
 /**
  * Sizes whose grids (2×2, 3×2, 4×3, 5×4, 6×5) fill the board next to the
@@ -20,7 +23,7 @@ export type CardState = 'down' | 'up' | 'matched';
 export interface Card {
   id: string;
   objectId: ObjectId;
-  /** What to show: a cartoon id, a photo file name or a sum such as `4×5`. */
+  /** What to show: a cartoon id, a photo file name, a sum such as `4×5` or a letter. */
   image: string;
   state: CardState;
 }
@@ -101,14 +104,17 @@ export function createGame(
   const chosen = shuffle(pool, rng).slice(0, pairs);
   const cards: Card[] = [];
   for (const objectId of chosen) {
-    // Photo pairs use two different pictures of the same object, and
-    // number pairs two different ways of writing the number.
+    // Photo pairs use two different pictures of the same object,
+    // number pairs two different ways of writing the number, and letter
+    // pairs the capital and the small letter.
     const images =
       mode === 'photo'
         ? shuffle(photos[objectId]!, rng).slice(0, 2)
         : mode === 'sums'
           ? expressionPair(Number(objectId), rng)
-          : [objectId, objectId];
+          : mode === 'letters'
+            ? letterPair(objectId)
+            : [objectId, objectId];
     images.forEach((image, i) => {
       cards.push({ id: `${objectId}-${i}`, objectId, image, state: 'down' });
     });

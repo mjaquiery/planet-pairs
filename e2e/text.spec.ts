@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { GAME_SIZES } from '../src/game';
+import { letterPair, letterSvg, RULES } from '../src/letters';
 import { expressionsFor, MAX, MIN, numberSvg } from '../src/numbers';
-import { OBJECTS } from '../src/objects';
+import { OBJECTS, THEME_OBJECTS } from '../src/objects';
 
 const NAMES = [...new Set(Object.values(OBJECTS).map((o) => o.name))];
 
@@ -102,4 +103,44 @@ for (const font of ['', 'DejaVu Sans, sans-serif']) test(`every number and sum f
     [[...exprs].map((e) => [e, numberSvg(e)] as const), font] as const,
   );
   expect(bad).toEqual([]);
+});
+
+test('every letter fits its card and sits on the ruled lines', async ({ page }) => {
+  await page.goto('./');
+  const letters = THEME_OBJECTS.letters.flatMap(letterPair);
+  const ink = await page.evaluate(async (cards) => {
+    await document.fonts.load('100px "Playwrite GB S"');
+    const div = document.createElement('div');
+    const ctx = document.createElement('canvas').getContext('2d')!;
+    document.body.append(div);
+    return cards.map(([letter, svg]) => {
+      div.innerHTML = svg;
+      const text = div.querySelector('text')!;
+      const { fontFamily, fontSize } = getComputedStyle(text);
+      ctx.font = `${fontSize} ${fontFamily}`;
+      ctx.textAlign = 'center';
+      const m = ctx.measureText(letter);
+      const [x, y] = [Number(text.getAttribute('x')), Number(text.getAttribute('y'))];
+      return {
+        letter,
+        left: x - m.actualBoundingBoxLeft,
+        right: x + m.actualBoundingBoxRight,
+        top: y - m.actualBoundingBoxAscent,
+        bottom: y + m.actualBoundingBoxDescent,
+      };
+    });
+  }, letters.map((l) => [l, letterSvg(l)] as const));
+
+  expect(ink).toHaveLength(52);
+  const near = (y: number, rule: number) => Math.abs(y - rule) < 5;
+  for (const { letter, left, right, top, bottom } of ink) {
+    expect(left, letter).toBeGreaterThan(0);
+    expect(right, letter).toBeLessThan(200);
+    // Q's little tail only dips below the line; i, j and t stop short of the top.
+    if (letter !== 'Q') expect(near(bottom, 'fgjpqy'.includes(letter) ? RULES.tail : RULES.base), letter).toBe(true);
+    if (!'ijt'.includes(letter)) {
+      const tall = letter < 'a' || 'bdfhkl'.includes(letter);
+      expect(near(top, tall ? RULES.tall : RULES.small), letter).toBe(true);
+    }
+  }
 });

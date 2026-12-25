@@ -2,7 +2,7 @@ import { ring } from '../cartoon-parts';
 import type { ThemeId } from '../objects';
 
 /**
- * The backs of the crayon decks and the numbers deck, in a 200×250 viewBox:
+ * The backs of the crayon decks and the numbers and letters decks, in a 200×250 viewBox:
  * places and textures rather than things, so a back is never mistaken for a
  * front. `paper` is the colour of the paper that shows through the crayon.
  *
@@ -109,6 +109,15 @@ const squares = () => {
 };
 const strokes = (colour: string, ...ds: string[]) =>
   ds.map((d) => `<path d="${d}" stroke="${colour}" stroke-width="13" stroke-linecap="round" fill="none"/>`).join('');
+/** Handwriting practice: rows of ruled lines with a pattern along each. */
+const ruled = (row: number) => {
+  const y = row * 62 + 22;
+  const line = (dy: number, width: number) =>
+    `<path d="M-10 ${y + dy} H210" stroke="#8fbce8" stroke-width="${width}"/>`;
+  return line(0, 1.5) + line(40, 3);
+};
+const pattern = (colour: string, d: string) =>
+  `<path d="${d}" stroke="${colour}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
 const dot = (x: number, y: number, fill: string) => `<circle cx="${x}" cy="${y}" r="8" fill="${fill}"/>`;
 
 export const BACK_DRAWINGS: Record<ThemeId, BackDrawing> = {
@@ -133,5 +142,13 @@ export const BACK_DRAWINGS: Record<ThemeId, BackDrawing> = {
       strokes('#7a4fc9', 'M78 115H122', 'M78 135H122') +
       strokes('#1f9e6e', 'M33.5 183.5L66.5 216.5', 'M66.5 183.5L33.5 216.5') +
       strokes('#e07b00', 'M128 200H172') + dot(150, 181, '#e07b00') + dot(150, 219, '#e07b00'),
+  ),
+  letters: back(
+    '#fff3c9',
+    [0, 1, 2, 3].map(ruled).join('') +
+      pattern('#e0457b', `M-14 62${' q14 -76 28 0'.repeat(8)}`) +
+      pattern('#2b7fd6', `M-14 124${' l14 -38 l14 38'.repeat(8)}`) +
+      pattern('#1f9e6e', `M-20 186${' c34 0 36 -40 18 -40 c-18 0 -16 40 18 40'.repeat(6)}`) +
+      pattern('#7a4fc9', `M-14 208${' q14 76 28 0'.repeat(8)}`),
   ),
 };

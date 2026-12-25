@@ -4,6 +4,7 @@ for (const [deck, file] of [
   ['Space cartoons', 'space-crayon'],
   ['Birds photos', 'birds-photo'],
   ['Numbers', 'numbers-crayon'],
+  ['Letters', 'letters-crayon'],
 ]) {
   test(`${deck} cards have the back shown in the deck menu`, async ({ page }) => {
     await page.goto('./');

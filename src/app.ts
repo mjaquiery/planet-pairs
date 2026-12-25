@@ -20,6 +20,7 @@ import {
 import { History } from './history';
 import { ICONS } from './icons';
 import { fitGrid, gameLayout } from './layout';
+import { LETTER_FONT, letterSvg } from './letters';
 import { numberSvg } from './numbers';
 import { OBJECTS, THEME_IDS, THEMES, type ObjectId, type ThemeId } from './objects';
 import { framePhoto } from './framing';
@@ -220,8 +221,8 @@ export class App {
     el.append(h('div', { class: 'menu-spacer' }));
     const choices = h('div', { class: 'choices decks' });
     // Cartoons on the top row, photos below, one column per picture theme;
-    // the numbers deck has a column of its own at the end.
-    for (const mode of ['cartoon', 'photo', 'sums'] as const) {
+    // the numbers and letters decks share a column at the end.
+    for (const mode of ['cartoon', 'photo', 'sums', 'letters'] as const) {
       for (const theme of THEME_IDS) {
         if (themeModes(theme).includes(mode)) choices.append(this.deckButton(size, theme, mode));
       }
@@ -233,7 +234,7 @@ export class App {
   private deckButton(size: GameSize, theme: ThemeId, mode: DeckMode): HTMLElement {
     const { name } = THEMES[theme];
     const ok = canPlay(theme, mode, size, PHOTO_LIBRARY);
-    const kind = { cartoon: ' cartoons', photo: ' photos', sums: '' }[mode];
+    const kind = { cartoon: ' cartoons', photo: ' photos', sums: '', letters: '' }[mode];
     const btn = h('button', {
       class: `choice mode mode-${mode}${ok ? '' : ' disabled'}`,
       'aria-label': `${name}${kind}`,
@@ -256,6 +257,7 @@ export class App {
     body.append(
       h('h2', {}, 'Pictures'),
       h('p', {}, 'The crayon pictures were drawn for Planet Pairs.'),
+      h('p', {}, 'The letters are in Playwrite GB S by TypeTogether, under the SIL Open Font License.'),
     );
     if (PHOTOS.length) {
       const list = h('ul');
@@ -468,6 +470,12 @@ class GameView {
       face.innerHTML = numberSvg(card.image);
       return face;
     }
+    if (this.game.mode === 'letters') {
+      face.classList.add('letters');
+      face.style.background = obj.colour;
+      face.innerHTML = letterSvg(card.image);
+      return face;
+    }
     if (this.game.mode === 'photo') {
       face.classList.add('photo');
       // Planets sit on black space; animal photos look better filling the card.
@@ -526,7 +534,10 @@ class GameView {
     const face = this.faceEl(card, false);
     face.classList.remove('face', 'front');
     face.classList.add('view-face');
-    face.append(h('div', { class: 'view-label' }, h('span', { class: 'view-text' }, text)));
+    // A letter speaks for itself, so it gets the whole view.
+    if (this.game.mode !== 'letters') {
+      face.append(h('div', { class: 'view-label' }, h('span', { class: 'view-text' }, text)));
+    }
     this.viewer.append(h('div', { class: `view ${place}`, 'data-card': card.id }, face));
     this.tray.classList.add('dimmed');
     this.fitLabels();
@@ -561,7 +572,8 @@ class GameView {
     const el = this.cardEls.get(card.id)!;
     el.classList.remove('down', 'up', 'matched');
     el.classList.add(card.state);
-    const name = this.game.mode === 'sums' ? card.image : OBJECTS[card.objectId].name;
+    const isText = this.game.mode === 'sums' || this.game.mode === 'letters';
+    const name = isText ? card.image : OBJECTS[card.objectId].name;
     el.setAttribute('aria-label', card.state === 'down' ? 'Card' : name);
   }
 
@@ -802,6 +814,8 @@ function restingPose(transform: string, box: DOMRect): Pose {
 
 function preloadPhotos(): Promise<unknown> {
   const backs = THEME_IDS.flatMap((theme) => themeModes(theme).map((mode) => backUrl(theme, mode)));
+  // The letters deck's font, so that its first card doesn't start in another.
+  const font = document.fonts.load(`100px ${LETTER_FONT}`).catch(() => {});
   const loads = [...backs, ...PHOTOS.map((p) => photoUrl(p.file))].map(
     (src) =>
       new Promise<void>((resolve) => {
@@ -811,7 +825,7 @@ function preloadPhotos(): Promise<unknown> {
       }),
   );
   // Don't hold the splash forever on a slow first load.
-  return Promise.race([Promise.all(loads), wait(6000)]);
+  return Promise.race([Promise.all([font, ...loads]), wait(6000)]);
 }
 
 function requestFullscreen(): void {
