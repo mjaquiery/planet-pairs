@@ -59,8 +59,48 @@ const scales = () => {
   return out;
 };
 
-const cloud = (x: number, y: number, scale: number) =>
-  `<path transform="translate(${x} ${y}) scale(${scale})" d="M-44 16 C-62 14 -60 -10 -40 -10 C-38 -32 -10 -36 -2 -20 C10 -34 36 -26 34 -8 C56 -10 58 16 40 16 Z" fill="#ffffff"/>`;
+const GREENS = ['#1f9d55', '#5cbf3a', '#12877a'];
+/**
+ * A peacock feather with its eye at (x, y), leaning over by `lean` degrees:
+ * a long, slightly bent quill with wisps either side, and more wisps fanning
+ * out round the eye.
+ */
+const peacockFeather = (x: number, y: number, lean: number, length: number) => {
+  const line = (d: string, colour: string, width: number) =>
+    `<path d="${d}" stroke="${colour}" stroke-width="${width}" fill="none" stroke-linecap="round"/>`;
+  const bend = (down: number) => 9 * Math.sin((down / length) * Math.PI);
+  const count = Math.round((length - 50) / 6);
+  const sides = Array.from({ length: count }, (_, i) => {
+    const down = length - 22 - i * 6;
+    const reach = 17 + 13 * (i / count);
+    const from = bend(down);
+    return [-1, 1]
+      .map((side) =>
+        line(
+          `M${from.toFixed(1)} ${down} q${(side * reach * 0.6).toFixed(1)} -3 ${(side * reach).toFixed(1)} ${i % 2 ? -23 : -19}`,
+          GREENS[i % GREENS.length],
+          3,
+        ),
+      )
+      .join('');
+  }).join('');
+  const fringe = Array.from({ length: 21 }, (_, i) => {
+    const a = ((-205 + i * 11.5) * Math.PI) / 180;
+    const p = (r: number) => `${(r * Math.cos(a)).toFixed(1)} ${(r * 1.1 * Math.sin(a)).toFixed(1)}`;
+    return line(`M${p(26)} L${p(i % 2 ? 43 : 38)}`, GREENS[i % GREENS.length], 3);
+  }).join('');
+  const quill = Array.from({ length: 9 }, (_, i) => {
+    const down = 24 + ((length - 24) * i) / 8;
+    return `${bend(down).toFixed(1)} ${down.toFixed(1)}`;
+  });
+  return `<g transform="translate(${x} ${y}) rotate(${lean})">
+    ${sides}${fringe}${line(`M${quill.join(' L')}`, '#a8743a', 4)}
+    <ellipse cx="0" cy="0" rx="28" ry="32" fill="#7cc242"/>
+    <ellipse cx="0" cy="1" rx="22" ry="26" fill="#d98a2b"/>
+    <ellipse cx="0" cy="4" rx="16" ry="18.5" fill="#1fc0d0"/>
+    <path d="M0 13 C-4 18 -11 13 -10 5 C-10 -4 -5 -7 0 -7 C5 -7 10 -4 10 5 C11 13 4 18 0 13 Z" fill="#2b2f96"/>
+  </g>`;
+};
 
 const squares = () => {
   const lines = Array.from({ length: 11 }, (_, i) => i * 25);
@@ -82,9 +122,8 @@ export const BACK_DRAWINGS: Record<ThemeId, BackDrawing> = {
   sea: back('#d9f3fb', cover('#a5e3f3') + ['#6fd0e6', '#46b9dc', '#2b9fd0', '#1f86c0', '#1a6eac', '#16589a'].map(wave).join('')),
   fish: back('#ffe3b8', cover('#ff9f55') + scales()),
   birds: back(
-    '#d6efff',
-    cover('#6cc0f5') +
-      cloud(58, 52, 1) + cloud(158, 98, 0.78) + cloud(46, 150, 0.7) + cloud(136, 200, 1.1) + cloud(172, 20, 0.45) + cloud(20, 232, 0.5),
+    '#fff6d6',
+    cover('#ffe07a') + peacockFeather(50, 54, 9, 222) + peacockFeather(154, 158, 55, 180) + peacockFeather(138, 68, 33, 238),
   ),
   numbers: back(
     '#fffdf4',
