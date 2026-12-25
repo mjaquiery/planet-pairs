@@ -2,7 +2,7 @@
 
 A gentle card-matching game for toddlers. There are three themes (space,
 sea creatures and birds), each with a cartoon deck and a photo deck, plus a
-numbers deck. Space has the planets, dwarf planets, a few moons, comets,
+numbers deck and a letters deck. Space has the planets, dwarf planets, a few moons, comets,
 nebulae, galaxies and famous spacecraft; the sea and bird themes have
 over 100 creatures each, chosen from the ones British children are most
 likely to know. A fish theme deals only the fish-shaped sea creatures
@@ -10,7 +10,7 @@ likely to know. A fish theme deals only the fish-shaped sea creatures
 screen on an iPad, and it works offline once it has loaded.
 
 - Pick **4, 6, 12, 20 or 30** cards, then a deck: space, sea, fish or birds, as
-  **cartoons** (top row) or **photos** (bottom row), or **numbers**.
+  **cartoons** (top row) or **photos** (bottom row), or **numbers** or **letters**.
 - Tap a card to turn it over, then tap another. Each turned card is also
   shown large with its name in the side panel, the first at the top and the
   second below (left and right, under the board, in portrait). A matching
@@ -22,8 +22,11 @@ screen on an iPad, and it works offline once it has loaded.
   + − × ÷, so `20` goes with `10×2`. The sums are made up fresh for every
   game. Additions, subtractions, multiplications and divisions come up
   roughly 6 : 3 : 1 : 1.
+- In the letters deck each pair is a capital and its small letter, `G` with
+  `g`. They are in school-style handwriting on ruled lines, which show how
+  tall each letter is and which ones have tails below the line.
 - Each deck has its own card back (stars, waves, fish scales or feathers,
-  and squared paper for the numbers), which is also its picture in the deck
+  squared paper for the numbers and handwriting patterns for the letters), which is also its picture in the deck
   menu.
 - When every pair is found they dance, then you can play again or go home.
 
@@ -100,9 +103,16 @@ The game shows them as crayon drawings, wobbly lines and all.
 `public/crayons/`; run it after changing a drawing (or
 `npm run make-crayons -- robin` for just one) and commit the result.
 
+### Letters
+
+The letters are in [Playwrite GB S](https://github.com/TypeTogether/Playwrite),
+based on the handwriting taught in British schools. It is bundled in
+`src/fonts/` under the SIL Open Font License (`src/fonts/OFL.txt`), and the
+ruled lines in `src/letters.ts` are placed from its measurements.
+
 ### Card backs
 
-The crayon backs, and the numbers one, are drawn in `src/drawings/backs.ts`;
+The crayon backs, and the numbers and letters ones, are drawn in `src/drawings/backs.ts`;
 run `npm run make-crayons -- backs` after changing one. The photo backs are
 cropped from full-size Commons photos: `src/photo-backs.json` has each one's
 credit and `crop` (left, top and height, as percentages of the photo), and

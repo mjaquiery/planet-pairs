@@ -16,7 +16,7 @@ export function playTime(r: RunRecord): number | null {
 
 export function deckName(theme: ThemeId | undefined, mode: DeckMode): string {
   const { name } = THEMES[theme ?? 'space'] ?? THEMES.space;
-  return name + { cartoon: ' cartoons', photo: ' photos', sums: '' }[mode];
+  return name + { cartoon: ' cartoons', photo: ' photos', sums: '', letters: '' }[mode];
 }
 
 export interface SizeStats {

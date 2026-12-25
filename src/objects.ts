@@ -46,13 +46,18 @@ export const THEME_OBJECTS = {
     '1', '2', '3', '4', '5', '6', '7', '8', '9', '10',
     '11', '12', '13', '14', '15', '16', '17', '18', '19', '20',
   ],
+  letters: [
+    'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+    'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+  ],
 } as const;
 
 export type ThemeId = keyof typeof THEME_OBJECTS;
 export type ObjectId = (typeof THEME_OBJECTS)[ThemeId][number];
 export type NumberId = (typeof THEME_OBJECTS)['numbers'][number];
-/** Objects with a picture (a cartoon and maybe photos), i.e. not numbers. */
-export type PictureId = Exclude<ObjectId, NumberId>;
+export type LetterId = (typeof THEME_OBJECTS)['letters'][number];
+/** Objects with a picture (a cartoon and maybe photos), i.e. not numbers or letters. */
+export type PictureId = Exclude<ObjectId, NumberId | LetterId>;
 
 export const THEME_IDS = Object.keys(THEME_OBJECTS) as ThemeId[];
 /** Every object once (the fish theme reuses sea objects). */
@@ -64,6 +69,7 @@ export const THEMES: Record<ThemeId, { name: string }> = {
   fish: { name: 'Fish' },
   birds: { name: 'Birds' },
   numbers: { name: 'Numbers' },
+  letters: { name: 'Letters' },
 };
 
 export interface SpaceObject {
@@ -75,14 +81,20 @@ export interface SpaceObject {
 
 const obj = (id: ObjectId, name: string, colour: string): SpaceObject => ({ id, name, colour });
 
-const NUMBER_COLOURS = ['#ffe9a8', '#cdeffd', '#ffd6e0', '#d8f3d0', '#e6dbff', '#ffe0cc', '#d0f5ee'];
+/** Backgrounds for cards of text. */
+const TEXT_COLOURS = ['#ffe9a8', '#cdeffd', '#ffd6e0', '#d8f3d0', '#e6dbff', '#ffe0cc', '#d0f5ee'];
 
 const NUMBERS = Object.fromEntries(
-  THEME_OBJECTS.numbers.map((id, i) => [id, obj(id, id, NUMBER_COLOURS[i % NUMBER_COLOURS.length])]),
+  THEME_OBJECTS.numbers.map((id, i) => [id, obj(id, id, TEXT_COLOURS[i % TEXT_COLOURS.length])]),
 ) as Record<NumberId, SpaceObject>;
+
+const LETTERS = Object.fromEntries(
+  THEME_OBJECTS.letters.map((id, i) => [id, obj(id, id.toUpperCase(), TEXT_COLOURS[i % TEXT_COLOURS.length])]),
+) as Record<LetterId, SpaceObject>;
 
 export const OBJECTS: Record<ObjectId, SpaceObject> = {
   ...NUMBERS,
+  ...LETTERS,
   sun: obj('sun', 'The Sun', '#ffe9a8'),
   mercury: obj('mercury', 'Mercury', '#e6dcd2'),
   venus: obj('venus', 'Venus', '#fff1c9'),

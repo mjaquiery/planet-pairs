@@ -63,6 +63,23 @@ for (const theme of ['Space', 'Sea', 'Fish', 'Birds']) test(`${theme} photo pair
   }
 });
 
+test('a letters game matches capitals with small letters', async ({ page }) => {
+  await chooseGame(page, 6, 'Letters');
+  expect(await page.evaluate(() => document.fonts.check('100px "Playwrite GB S"'))).toBe(true);
+  for (const [a, b] of await cardPairs(page)) {
+    const texts = await page.$$eval(`[data-id="${a}"] .front text, [data-id="${b}"] .front text`, (els) =>
+      els.map((e) => e.textContent!),
+    );
+    const [small, capital] = [texts[0].toLowerCase(), texts[0].toUpperCase()];
+    expect(texts.sort()).toEqual([capital, small]);
+    await page.click(`[data-id="${a}"]`);
+    await page.click(`[data-id="${b}"]`);
+    await expect(page.locator(`[data-id="${a}"]`)).toHaveClass(/matched/, { timeout: 5000 });
+    await expect(page.locator('.board.busy')).toHaveCount(0, { timeout: 10_000 });
+  }
+  await expect(page.locator('.win .dancer')).toHaveCount(3, { timeout: 5000 });
+});
+
 test('a numbers game matches sums on their value', async ({ page }) => {
   await chooseGame(page, 12, 'Numbers');
   const pairs = await cardPairs(page);
